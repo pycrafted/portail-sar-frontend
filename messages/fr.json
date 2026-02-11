@@ -1,0 +1,1180 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "readMore": "Lire la suite",
+    "seeMore": "Voir plus",
+    "contact": "Contact",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "Email",
+    "viewOpportunities": "Voir les opportunités"
+  },
+  "navbar": {
+    "home": "Accueil",
+    "company": "Entreprise",
+    "presentation": "Présentation",
+    "organigram": "Organigramme",
+    "activities": "Activités",
+    "projetSar20": "Projet",
+    "news": "Actualités",
+    "mediatheque": "Médiathèques",
+    "rse": "Responsabilité Sociale",
+    "visiteGuidee": "Centre d'Information",
+    "opportunities": "Opportunités",
+    "tenders": "Appel d'Offres",
+    "recruitment": "Recrutement",
+    "partnership": "Demande d'Agrément",
+    "contact": "Contact",
+    "greenNumber": "Numéro vert:",
+    "greenNumberDesc": "- Pour signaler les incidents",
+    "contactUs": "Contactez nous:",
+    "address": "Km 18, Route de Rufisque",
+    "addressShort": "Km 18, Rufisque",
+    "language": {
+      "select": "Langue"
+    }
+  },
+  "footer": {
+    "aboutDescription": "Société Africaine de Raffinage - acteur clé de la transformation énergétique du Sénégal",
+    "usefulLinksTitle": "Liens utiles",
+    "ministryLink": "Ministère des Energies, du Pétrole et des Mines",
+    "petrosenGroupLink": "Groupe Petrosen",
+    "cospretrogazLink": "Cospretrogaz",
+    "headquartersAddress": "Siège: 15 Bd de la République, Dakar",
+    "factoryAddress": "Usine: Km 18, Route de Rufisque",
+    "copyright": "SAR - Société Africaine de Raffinage. Tous droits réservés."
+  },
+  "hero": {
+    "title": "Bienvenue à la SAR",
+    "subtitle": "Société Africaine de Raffinage",
+    "tagline": "La seule raffinerie du Sénégal. Au service de la nation depuis 1963.",
+    "supporting": "1,5 million de tonnes raffinées par an — la moitié des besoins du pays en hydrocarbures.",
+    "cta": "Découvrir nos activités"
+  },
+  "statsBanner": {
+    "loadingNews": "Chargement des actualités..."
+  },
+  "ceoMessage": {
+    "title": "message du directeur général",
+    "greeting": "Chers clients et partenaires",
+    "paragraph1": "Au service de l'économie sénégalaise, la Société Africaine de Raffinage (SAR) a pour mission d'approvisionner en produits pétroliers les entreprises et les distributeurs du pays de manière régulière et aux moindres coûts. Ainsi la SAR contribue activement à assurer la sécurité d'approvisionnement en énergie du Sénégal.",
+    "paragraph2": "Cette fonction s'amplifie avec les perspectives de valorisation du pétrole brut de Sangomar. La SAR prendra toutes les dispositions pour relever les nouveaux défis ainsi posés et ceci avec le soutien et l'accompagnement des pouvoirs publics.",
+    "paragraph3": "La transparence, la responsabilité sociale, la forte exigence de qualité, et la sécurité sont au cœur de la gouvernance de la SAR. La plateforme sur laquelle nous nous réjouissons de vous accueillir est une porte ouverte sur nos activités, les services et les opportunités de stages et d'emplois. N'hésitez pas à transmettre vos suggestions et à tirer le meilleur profit de cet outil.",
+    "paragraph4": "Nous prenons l'engagement d'améliorer de façon continue le site pour vous servir toujours mieux.",
+    "paragraph5": "Visitez-le régulièrement, communiquez avec nous et partagez dans vos réseaux sociaux les informations sur l'actualité des hydrocarbures au Sénégal; vous contribuerez ainsi à faire de la SAR une entreprise ouverte sur la société, un instrument précieux des transformations économiques et sociales en cours.",
+    "signature": "Le Directeur général",
+    "directorGeneral": "Directeur général",
+    "dgName": "Mamadou Abib DIOP"
+  },
+  "activities": {
+    "title": "nos activités",
+    "refining": {
+      "title": "Raffinage",
+      "description": "Transformation du pétrole brut en produits finis avec une capacité de 1,5M tonnes/an",
+      "stats": "180 t/h"
+    },
+    "safety": {
+      "title": "Sécurité",
+      "description": "{count} jours sans accident. 4 services dédiés à la prévention et la protection",
+      "stats": "{count} jours"
+    },
+    "laboratory": {
+      "title": "Laboratoire",
+      "description": "Accrédité ISO 17025. Analyses physico-chimiques de haute précision",
+      "stats": "ISO 17025"
+    },
+    "products": {
+      "title": "Produits",
+      "description": "Butane, Essence Super, Essence Pirogue, Kérosène, Pétrole lampant, Gasoil, Diesel, Fuel Oil",
+      "stats": "8 produits"
+    }
+  },
+  "certifications": {
+    "title": "Certifications",
+    "iso9001": {
+      "title": "ISO 9001",
+      "subtitle": "Management de la qualité",
+      "description": "Système de management de la qualité certifié, garantissant la satisfaction client et l'amélioration continue."
+    },
+    "iso14001": {
+      "title": "ISO 14001",
+      "subtitle": "Management environnemental",
+      "description": "Engagement pour la protection de l'environnement et la réduction de notre empreinte écologique."
+    },
+    "iso45001": {
+      "title": "ISO 45001",
+      "subtitle": "Santé et sécurité",
+      "description": "Système de management de la santé et sécurité au travail pour protéger nos collaborateurs."
+    },
+    "iso17025": {
+      "title": "ISO 17025",
+      "subtitle": "Compétence laboratoire",
+      "description": "Accréditation confirmant la compétence technique de notre laboratoire d'analyses."
+    }
+  },
+  "timeline": {
+    "title": "dates clés",
+    "events": {
+      "1961": {
+        "title": "Création de la SAR",
+        "description": "Fondation de la Société Africaine de Raffinage"
+      },
+      "1963": {
+        "title": "Démarrage des opérations",
+        "description": "Démarrage effectif des opérations le 31 octobre avec une capacité initiale de 600 000 tonnes par an"
+      },
+      "1964": {
+        "title": "Inauguration officielle",
+        "description": "Inauguration officielle le 27 janvier par le Président Léopold Sédar Senghor"
+      },
+      "2004": {
+        "title": "Certification ISO 9001",
+        "description": "Obtention de la certification qualité internationale ISO 9001"
+      },
+      "1983": {
+        "title": "Augmentation de capacité",
+        "description": "Augmentation de capacité de 600 000 tonnes à 1,2 MT par an"
+      },
+      "2009": {
+        "title": "Prise de participation dans SENSTOCK",
+        "description": "Prise de participation dans SENSTOCK"
+      },
+      "2016": {
+        "title": "Mise en conformité et fiabilisation",
+        "description": "Mise en conformité et fiabilisation des équipements"
+      },
+      "2022": {
+        "title": "Augmentation de capacité ACATBS",
+        "description": "Augmentation de capacité pour atteindre 1,5 MT de production (ACATBS). Sécurisation et rénovation du poste électrique P1"
+      },
+      "2025": {
+        "title": "Construction d'un nouveau Sealine",
+        "description": "Construction d'un nouveau Sealine Brut/FO"
+      },
+      "2028": {
+        "title": "PROJET SAR2",
+        "description": "Augmentation de capacité pour atteindre 5,5 MT de production. Mise en conformité avec les nouvelles normes AFRI-6"
+      },
+      "2030": {
+        "title": "Complexe pétrochimique",
+        "description": "Installation d'un complexe pétrochimique"
+      }
+    }
+  },
+  "strategicProjects": {
+    "title": "projet stratégique",
+    "description": "Ces projets stratégiques positionnent la SAR comme un acteur clé de la transformation énergétique du Sénégal",
+    "readMore": "En savoir plus",
+    "budget": "Budget",
+    "projects": {
+      "sar-2-0": {
+        "name": "SAR 2",
+        "shortDescription": "Création d'une deuxième usine de raffinage pour l'autosuffisance énergétique et l'exportation régionale",
+        "status": "Études en cours"
+      },
+      "acatbs": {
+        "name": "ACATBS",
+        "shortDescription": "Modernisation de la raffinerie : adaptation au brut Sangomar et augmentation de capacité de 1,2 à 1,5 Mt/an",
+        "status": "Terminé juin 2022"
+      },
+      "hds-gasoil": {
+        "name": "HDS gasoil",
+        "shortDescription": "Unité d'hydrodésulfuration pour traiter les bruts soufrés à moindre coût",
+        "status": "Planifié"
+      },
+      "nouveau-bac-50000": {
+        "name": "Nouveau bac 50 000 m³",
+        "shortDescription": "Extension des capacités de stockage avec un nouveau réservoir de 50 000 m³",
+        "status": "En projet"
+      },
+      "sangomar": {
+        "name": "Projet Sangomar",
+        "shortDescription": "Gisement pétrolier offshore avec 630 millions de barils de réserves récupérables et production de 100 000 barils/jour",
+        "status": "En production"
+      },
+      "gta": {
+        "name": "Projet Grand Tortue Ahmeyin (GTA)",
+        "shortDescription": "Gisement gazier transfrontalier avec 20 TCF de réserves et production de 2,5 Mt/an de GNL en Phase 1",
+        "status": "En production"
+      }
+    }
+  },
+  "sar20": {
+    "heroTitle": "Projet SAR 2",
+    "heroParagraph1": "Avec la libéralisation du secteur de l'énergie en 1998, le marché sénégalais est devenu plus concurrentiel, marqué par l'arrivée de nouveaux opérateurs nationaux et internationaux.",
+    "heroParagraph2": "Dans ce contexte, la SAR continue d'exploiter sa raffinerie de Mbao, qui traite 180 tonnes de brut par heure et couvre environ la moitié des besoins du pays en hydrocarbures, obligeant toutefois à recourir à des importations pour compléter l'approvisionnement.",
+    "heroParagraph3": "Les récentes découvertes de pétrole et de gaz au Sénégal offrent une opportunité majeure pour renforcer l'autonomie énergétique et améliorer la disponibilité des produits en quantité et en qualité.",
+    "heroParagraph4": "Le projet SAR 2 s'inscrit ainsi dans une dynamique de modernisation, visant à aligner la production sur les standards AFRI-6 et à stimuler le développement d'activités pétrochimiques pour répondre aux exigences du marché local et régional.",
+    "enjeuxTitle": "Enjeux du Projet",
+    "enjeux": {
+      "autosuffisance": {
+        "title": "Autosuffisance nationale",
+        "text": "Couvrir la totalité des besoins du Sénégal d'ici 2029, en produits pétroliers et traitement de la totalité de la production du champ de brut SANGOMAR."
+      },
+      "normes": {
+        "title": "Normes AFRI 6",
+        "text": "Garantir la production de produits pétroliers aux normes AFRI 6 : Essence à 10 ppm de souffre et max 1% de benzène et Gasoil à 10 ppm de souffre."
+      },
+      "diversification": {
+        "title": "Diversification pétrochimique",
+        "text": "Diversification vers la pétrochimie, en bénéficiant des synergies importantes avec l'activité de raffinage actuelle."
+      },
+      "transition": {
+        "title": "Transition énergétique",
+        "text": "Passage des combustibles de la raffinerie au GNL et déploiement de la capacité de stockage dans l'ensemble du territoire sénégalais."
+      }
+    },
+    "composantesTitle": "Composantes du projet",
+    "raffinage": {
+      "title": "Raffinage",
+      "processTitle": "Processus:",
+      "process1": "Distillation atmosphérique et sous vide : Séparation du brut en différentes fractions.",
+      "process2": "Conversion profonde : (hydrocraqueur, FCC, ….) pour maximiser la production de carburants à haute valeur ajoutée.",
+      "process3": "Traitement : (désulfuration, hydrotraitement) pour garantir des carburants propres respectant la norme AFRI-6.",
+      "products": "Produits"
+    },
+    "petrochimie": {
+      "title": "Pétrochimie",
+      "text": "Unités de production dédiées à la transformation de fractions pétrolières en produits pétrochimiques variés."
+    },
+    "territorialisation": {
+      "title": "Territorialisation",
+      "text1": "Mise à disposition et facilitation de l'accès aux produits pétroliers sur l'ensemble du territoire.",
+      "text2": "Le redéploiement des capacités de stockage de produits pétroliers dans les 8 Pôles territoires avec un réseau de pipeline et une flotte de barges tankers pour alimenter les dépôts territoriaux."
+    },
+    "technologieTitle": "Technologie",
+    "technologie": {
+      "1": "Procédés performants et à haut rendement",
+      "2": "Automatisation et contrôle numérique",
+      "3": "Intégration du digital (IoT, data analytics) pour une gestion optimisée"
+    },
+    "products": {
+      "raffinage": ["Essence", "Diesel", "Bitumes", "Huiles moteurs", "Soufres", "Jet", "Fioul lourd", "GPL", "Polypropylène"],
+      "petrochimie": ["Urée", "Polyéthylène", "Ammoniac", "Engrais NPK"]
+    }
+  },
+  "institutionalVideo": {
+    "sectionTitle": "Vidéos",
+    "views": "vues",
+    "youtubeBlocked": {
+      "title": "YouTube indisponible",
+      "message": "Les vidéos YouTube sont bloquées sur ce réseau. Vous pouvez les consulter depuis un autre accès internet (domicile, 4G, etc.).",
+      "cardLabel": "YouTube bloqué",
+      "watchLater": "Voir la vidéo sur YouTube"
+    },
+    "videos": {
+      "video1": {
+        "title": "Vidéos SAR",
+        "description": "Découvrez notre histoire, nos valeurs et notre vision pour l'avenir énergétique du Sénégal",
+        "category": "Institutionnel",
+        "channel": "SAR - Société Africaine de Raffinage",
+        "publishedDate": "Il y a 2 semaines"
+      },
+      "video2": {
+        "title": "61e Anniversaire de la date d'inauguration de la SAR",
+        "description": "Plus de 60 ans d'excellence dans le raffinage pétrolier",
+        "category": "Inauguration",
+        "channel": "SAR - Société Africaine de Raffinage",
+        "publishedDate": "Il y a 1 mois"
+      },
+      "video3": {
+        "title": "Réaction de M. DIOP après la visite du DG de l'APIX à la SAR",
+        "description": "Réaction de M. Mamadou Abib DIOP après la visite du DG de l'APIX à la SAR",
+        "category": "Visite",
+        "channel": "SAR - Société Africaine de Raffinage",
+        "publishedDate": "Il y a 3 semaines"
+      },
+      "video4": {
+        "title": "Intervention M. Mamadou Abib DIOP DG SAR SIEPA 2025",
+        "description": "SAR 2 - Leader régional de demain",
+        "category": "SIEPA 2025",
+        "channel": "SAR - Société Africaine de Raffinage",
+        "publishedDate": "Il y a 5 jours"
+      },
+      "video5": {
+        "title": "Notre engagement",
+        "description": "Engagement envers l'excellence et l'innovation",
+        "category": "Engagement",
+        "channel": "SAR - Société Africaine de Raffinage",
+        "publishedDate": "Il y a 2 mois"
+      },
+      "video6": {
+        "title": "Notre impact",
+        "description": "Impact positif sur l'économie sénégalaise",
+        "category": "Impact",
+        "channel": "SAR - Société Africaine de Raffinage",
+        "publishedDate": "Il y a 1 mois"
+      }
+    }
+  },
+  "news": {
+    "title": "actualités"
+  },
+  "valuesSection": {
+    "titlePart1": "Nos",
+    "titlePart2": "Valeurs",
+    "description": "Les principes qui guident notre action quotidienne",
+    "safety": {
+      "title": "Sécurité",
+      "description": "La sécurité est notre priorité absolue dans toutes nos opérations"
+    },
+    "integrity": {
+      "title": "Intégrité",
+      "description": "Nous bannissons toute forme de fraude et agissons avec transparence"
+    },
+    "teamwork": {
+      "title": "Esprit d'équipe",
+      "description": "La collaboration et l'entraide sont au cœur de notre réussite"
+    },
+    "responsibility": {
+      "title": "Responsabilité",
+      "description": "Nous assumons pleinement nos engagements envers nos parties prenantes"
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "L'excellence opérationnelle guide toutes nos actions"
+    }
+  },
+  "keyFigures": {
+    "title": "chiffres clés",
+    "production": {
+      "title": "Production",
+      "value": "1,5 k tonnes",
+      "source": "Sources : Données CRSE"
+    },
+    "revenue": {
+      "title": "Chiffre d'affaires 2024",
+      "value": "923 milliards FCFA",
+      "subValue": "= 1,6 milliards de dollars"
+    },
+    "employment": {
+      "title": "Emplois",
+      "value": "301 collaborateurs"
+    },
+    "taxContribution": {
+      "title": "Contribution fiscale",
+      "value": "209 milliards FCFA",
+      "period": "(2022-2024)"
+    },
+    "certifications": {
+      "title": "Certifications"
+    },
+    "charts": {
+      "consumptionTitle": "Consommation intérieure d'hydrocarbures",
+      "sourceLabel": "Source : Données CRSE",
+      "volumePerYear": "Volume en tonnes par année",
+      "marketShareTitle": "Répartition des parts de marché",
+      "otherImporters": "Autres importateurs",
+      "sarIndustrial": "SAR – activité industrielle",
+      "sarCommercial": "SAR – activité commerciale"
+    }
+  },
+  "visiteGuideeBlock": {
+    "introMessage": "Bonjour ! Je suis Maï, votre assistante virtuelle du Centre d'Information SAR. Choisissez une question ci-dessous et je vous répondrai. Vous pourrez ensuite en poser une autre parmi les propositions.",
+    "loading": "Chargement...",
+    "avatarAlt": "Maï – Assistante virtuelle SAR",
+    "guideName": "Maï",
+    "guideRole": "Votre guide virtuelle SAR",
+    "chooseQuestion": "Choisissez une question",
+    "noAnswerFound": "Je n'ai pas trouvé de réponse précise à cette question. Choisissez une autre question ci-dessous.",
+    "otherQuestion": "Autre question ?",
+    "backToIntro": "Revoir l'introduction"
+  },
+  "partners": {
+    "title": "nos partenaires",
+    "subtitle": "Des collaborations stratégiques avec les leaders mondiaux de l'énergie"
+  },
+  "recruitment": {
+    "title": "Rejoignez l'équipe SAR",
+    "subtitle": "Explorez de nouvelles perspectives professionnelles dans le secteur de l'énergie. Développez vos compétences au sein d'une entreprise leader du raffinage pétrolier.",
+    "whyJoin": "Pourquoi rejoindre SAR",
+    "benefits": {
+      "careerOpportunities": {
+        "title": "Opportunités de carrière",
+        "description": "Évolution professionnelle dans un secteur stratégique"
+      },
+      "continuousTraining": {
+        "title": "Formation continue",
+        "description": "Développement des compétences et expertise technique"
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "Participation à des projets d'envergure nationale"
+      },
+      "teamwork": {
+        "title": "Esprit d'équipe",
+        "description": "Environnement collaboratif et bienveillant"
+      }
+    },
+    "internships": {
+      "title": "Stages et Formations",
+      "description": "La SAR accueille régulièrement des stagiaires et offre des opportunités de formation pratique dans tous les domaines du raffinage pétrolier.",
+      "technicalInternships": "Stages techniques et ingénierie",
+      "laboratoryInternships": "Stages en laboratoire d'analyses",
+      "safetyInternships": "Stages en sécurité et environnement",
+      "administrativeInternships": "Stages administratifs et support",
+      "internshipRequest": {
+        "title": "Demande de stage",
+        "description": "Étudiants et jeunes diplômés, envoyez votre demande de stage en précisant votre domaine d'études et la période souhaitée.",
+        "button": "Postuler pour un stage"
+      }
+    },
+    "applicationForm": {
+      "title": "Candidature spontanée SAR"
+    },
+    "noPositions": {
+      "title": "Offres d'emploi",
+      "message": "Aucun poste vacant actuellement",
+      "subtitle": "Nous n'avons pas d'offre à pourvoir pour le moment. Consultez régulièrement cette page ou notre site pour être informé des prochaines opportunités."
+    }
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "subtitle": "Notre équipe est à votre disposition pour répondre à toutes vos questions concernant nos activités, nos produits ou nos services.",
+    "phone": "Téléphone",
+    "standard": "Standard",
+    "greenNumber": "Numéro vert",
+    "email": "Email",
+    "address": "Adresse",
+    "addresses": "Adresses",
+    "headquarters": "Siège social",
+    "headquartersAddress": "15 Boulevard de la République, Dakar",
+    "headquartersFull": "15 Boulevard de la République, Dakar, Sénégal",
+    "factory": "Usine",
+    "refinery": "Usine de raffinage",
+    "factoryAddress": "Km 18, Route de Rufisque",
+    "factoryFull": "Km 18, Route de Rufisque, Dakar, Sénégal",
+    "hours": "Horaires",
+    "officeHours": "Horaires de bureau",
+    "hoursText": "Lundi - jeudi: 8h00 - 17h00",
+    "fridayHours": "Vendredi: 8h00 - 12h00",
+    "plantHours": "L'usine fonctionne 24h/24 et 7j/7",
+    "mondayThursday": "Lundi - jeudi",
+    "mondayFriday": "Lundi - vendredi",
+    "friday": "Vendredi",
+    "saturdaySunday": "Samedi - dimanche",
+    "closed": "Fermé",
+    "dakarSenegal": "Dakar, Sénégal",
+    "generalContact": "Contact général",
+    "locations": "Nos localisations",
+    "openInMaps": "Ouvrir dans Maps",
+    "getDirections": "Obtenir l'itinéraire",
+    "sendMessage": "Envoyez-nous un message",
+    "form": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "firstNamePlaceholder": "Votre prénom",
+      "lastNamePlaceholder": "Votre nom",
+      "name": "Nom complet",
+      "email": "Email",
+      "emailPlaceholder": "votre.email@exemple.com",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+221 XX XXX XX XX",
+      "subject": "Sujet",
+      "subjectPlaceholder": "Objet de votre message",
+      "message": "Message",
+      "messagePlaceholder": "Décrivez votre demande en détail...",
+      "send": "Envoyer le message",
+      "sending": "Envoi en cours...",
+      "success": "Message envoyé avec succès!",
+      "error": "Erreur lors de l'envoi du message.",
+      "requiredFields": "Champs obligatoires. Nous vous répondrons dans les plus brefs délais.",
+      "required": "requis"
+    }
+  },
+  "entreprise": {
+    "hero": {
+      "title": "L'Entreprise",
+      "description": ""
+    },
+    "missionVision": {
+      "sectionTitle": "Mission & Vision",
+      "mission": {
+        "title": "Notre mission",
+        "description": "Approvisionner régulièrement le marché sénégalais en produits pétroliers de qualité, au meilleur coût, afin de contribuer à la sécurité énergétique du pays.",
+        "point1": "Approvisionnement régulier et fiable",
+        "point2": "Produits de qualité aux meilleurs coûts",
+        "point3": "Contribution à la sécurité énergétique nationale"
+      },
+      "vision": {
+        "title": "Notre vision",
+        "description": "Devenir le leader régional en raffinage et pétrochimie avec le projet SAR 2.",
+        "sar20": "SAR 2",
+        "sar20Subtitle": "5,5 Mt/an + Diversification pétrochimie",
+        "point1": "Capacité portée à 5,5 millions de tonnes/an",
+        "point2": "Diversification vers la pétrochimie",
+        "point3": "Leader régional de demain"
+      }
+    },
+    "stateOfPlay": {
+      "sectionTitle": "État des lieux",
+      "sites": "Sites",
+      "equipements": "Equipements",
+      "capacite": "Capacité",
+      "zoneBruts": {
+        "title": "Zone de stockage de produits bruts",
+        "equipements": [
+          "7 réservoirs de stockage de brut",
+          "1 nouveau réservoir de 50.000 m³"
+        ],
+        "capacite": [
+          "Capacité de stockage: 275 000 m³"
+        ]
+      },
+      "raffinerie": {
+        "title": "Raffinerie de Mbao",
+        "intro": "Un Complexe industriel intégré qui s'étend sur une superficie de 32 ha à Mbao, au Sud de Dakar et comprend:",
+        "equipements": [
+          "Une colonne de distillation atmosphérique;",
+          "Une unité de reforming (Supercaburant);",
+          "Une unité MEROX (GPL, essence légère et kérosène);",
+          "Une unité de distillation sous vide;",
+          "Une unité de récupération du butane;",
+          "Chaudière (H341N);",
+          "Chaudière (H302N);",
+          "6 groupes électrogènes avec une puissance totale de 6000 kw;",
+          "Une colonne Pré-Flash et un fou."
+        ],
+        "capacite": [
+          "Unité de distillation atmosphérique : 1500 000 T/an;",
+          "Unité de distillation sous vide: 950 000 T/an;",
+          "Unité de reforming: 18T/h;",
+          "Unité de Merox: 25T/h."
+        ]
+      },
+      "zoneFinis": {
+        "title": "Zone de stockage de produits fini",
+        "equipements": [
+          "25 réservoirs de stockage de produits raffinés;",
+          "8 ballons de stockage de butane;",
+          "3 nouveaux réservoirs de stockage : 1 de gasoil, 1 de super et 1 de Fuel Oil."
+        ],
+        "capacite": [
+          "Capacité de stockage combinée: 62.200 m³;",
+          "Capacité de stockage: 3.700 T pour le butane."
+        ]
+      }
+    },
+    "visiteGuidee": {
+      "subtitle": "Découvrez la SAR avec Maï",
+      "description": "Maï, votre assistante virtuelle, vous accompagne pour explorer notre entreprise à travers des questions et réponses. Accédez au centre d'information pour en savoir plus.",
+      "cta": "Accéder au centre d'information"
+    },
+    "governance": {
+      "sectionTitle": "Gouvernance",
+      "president": {
+        "role": "Président du Conseil d'Administration",
+        "name": "Adama Faye",
+        "description": "Gestionnaire de formation, nommé le 17 septembre 2025. Cadre gestionnaire avec une expertise en gestion au sein du ministère de l'Énergie, du Pétrole et des Mines. Responsable de la gouvernance et de la stratégie de la raffinerie."
+      },
+      "directorGeneral": {
+        "role": "Directeur général",
+        "name": "Mamadou Abib Diop",
+        "description": "Ingénieur en génie des procédés. Nommé par le décret n° 2024-1020 en mai 2024.",
+        "quote": "Notre engagement envers la transparence, la responsabilité sociale et environnementale, ainsi que la qualité et la sécurité, guide toutes nos actions."
+      },
+      "tutelle": {
+        "label": "Tutelle",
+        "title": "Ministère des Énergies, du Pétrole et des Mines",
+        "description": "Autorité gouvernementale assurant la tutelle de la SAR"
+      },
+      "ministre": {
+        "label": "Ministre",
+        "title": "Birame Souleye DIOP",
+        "description": "Monsieur Birame Souleye DIOP a été nommé à la tête du très stratégique département de l'Energie, du Pétrole et des Mines par Son Excellence le Président Bassirou Diomaye Diakhar FAYE."
+      },
+      "shareholding": {
+        "label": "Actionnariat",
+        "title": "Répartition du Capital"
+      }
+    },
+    "orgChart": {
+      "sectionTitle": "Organigramme"
+    },
+    "infrastructure": {
+      "sectionTitle": "Photos"
+    },
+    "strategicRole": {
+      "title": "Rôle Stratégique National",
+      "description": "La SAR est un acteur essentiel de la sécurité énergétique du Sénégal. Elle garantit un approvisionnement continu et fiable en hydrocarbures sur le marché national, contribuant ainsi aux transformations économiques et sociales du pays.",
+      "energySecurity": {
+        "title": "Sécurité Énergétique",
+        "description": "Approvisionnement constant et fiable"
+      },
+      "economicDevelopment": {
+        "title": "Développement Économique",
+        "description": "Création d'emplois et développement de compétences"
+      },
+      "socialTransformation": {
+        "title": "Transformation sociale",
+        "description": "Contributions sociales et environnementales"
+      }
+    }
+  },
+  "activites": {
+    "hero": {
+      "title": "Nos activités",
+      "description": "Découvrez comment la SAR transforme le pétrole brut en produits pétroliers de qualité grâce à un processus de raffinage sophistiqué et des installations de pointe."
+    },
+    "refiningProcess": {
+      "sectionTitle": "Processus de Raffinage",
+      "step": "Étape",
+      "productsObtained": "Produits obtenus :",
+      "steps": {
+        "step1": {
+          "title": "Réception et Préparation du Pétrole Brut",
+          "description": "Le pétrole brut arrive par navires via 2 sea-lines de 3,5 km chacune et est stocké dans des réservoirs d'une capacité totale de 330 000 m³. Le brut chauffé passe dans l'unité de Préflash qui produit l'Essence Totale, puis est stabilisé et traité dans le Dépropaniseur pour séparer le GPL et l'Essence Légère",
+          "details": "Le processus commence par l'arrivée du pétrole brut transporté par un Tanker. Le brut est acheminé via une Sea line vers des Bacs de brut (réservoirs de stockage). Le brut chauffé par le Four distillation atmosphérique passe d'abord dans une unité de Préflash, qui produit de l'Essence Totale. L'Essence Totale est acheminée vers une unité de Stabilisation, puis l'effluent stabilisé est traité dans un Dépropaniseur pour séparer le GPL (Gaz de Pétrole Liquéfié) et l'Essence Légère. Le produit de fond du Préflash est le Brut étêté.",
+          "products": ["Essence Totale", "GPL", "Essence Légère", "Brut étêté"]
+        },
+        "step2": {
+          "title": "Distillation atmosphérique",
+          "description": "Séparation des fractions légères et intermédiaires du Brut étêté à pression normale. Capacité : 180 tonnes/heure. Température : jusqu'à 370°C. Produit le Butane directement commercialisable, l'Essence légère, le Naphta, le Kérosène et le Gasoil Atmosphérique",
+          "details": "L'unité de Distillation est composée de la distillation Atmosphérique et celle sous vide. Cette unité d'une capacité de 180 t/h sépare les fractions du pétrole brut. La Distillation Atmosphérique utilise le Brut étêté comme alimentation et sépare les fractions légères et intermédiaires à pression normale (température jusqu'à 370°C). Elle produit : Butane directement commercialisable, Essence Légère, Naphta (alimentation de l'unité de Reformage), Kérosène (Léger et Lourd), Gasoil Atmosphérique. Le produit de fond est le Résidu Atmosphérique.",
+          "products": ["Butane", "Essence Légère", "Naphta", "Kérosène", "Gasoil Atmosphérique", "Résidu Atmosphérique"]
+        },
+        "step3": {
+          "title": "Distillation sous vide",
+          "description": "Extraction des fractions lourdes sans dégradation thermique, en utilisant une pression réduite. L'alimentation provient du Résidu Atmosphérique via le Four distillation sous vide. Produit le Gasoil Sous Vide, le Gasoil Lourd et le Feoul (Résidu Sous Vide)",
+          "details": "La Distillation Sous Vide extrait les fractions lourdes sans dégradation thermique, en utilisant une pression réduite. L'alimentation de cette unité provient du Résidu Atmosphérique (via le Four distillation sous vide). L'unité de Distillation Sous Vide produit : Gasoil Sous Vide, Gasoil Lourd, et Résidu Sous Vide (Feoul - le produit le plus lourd).",
+          "products": ["Gasoil Sous Vide", "Gasoil Lourd", "Résidu Sous Vide (Feoul)"]
+        },
+        "step4": {
+          "title": "Reformage catalytique",
+          "description": "D'une capacité de 18 t/h, cette unité permet de transformer le Naphta venant de la Distillation qui a un indice d'octane faible en Reformat à haut indice d'octane obéissant à certaines spécifications",
+          "details": "L'unité de Reformage Catalytique, d'une capacité de 18 t/h, reçoit le Naphta (une fraction de la Distillation Atmosphérique). Elle transforme ce naphta à faible indice d'octane en Reformat à haut indice d'octane obéissant à certaines spécifications. Le Réformat est ensuite mélangé aux autres essences pour produire l'Essence Super et l'Essence Ordinaire.",
+          "products": ["Réformat", "Essence Super", "Essence Ordinaire"]
+        },
+        "step5": {
+          "title": "Unité Mérox",
+          "description": "Cette unité permet de transformer le kérosène recueilli de la Distillation en JET ou carburéacteur avec des spécifications spécifiques",
+          "details": "L'unité Mérox effectue un traitement spécifique sur le kérosène recueilli de la Distillation. Cette unité permet de transformer le kérosène en JET ou carburéacteur (Lampant/Jet A-1) avec des spécifications spécifiques. Ce traitement est essentiel pour produire le carburéacteur conforme aux normes internationales strictes, garantissant la conformité aux standards mondiaux de carburant pour l'aviation civile.",
+          "products": ["JET / Carburéacteur", "Lampant/Jet A-1"]
+        },
+        "step6": {
+          "title": "Contrôle Qualité et Produits Finis",
+          "description": "Le laboratoire certifie la conformité de chaque produit fini aux spécifications requises avant mise sur le marché. Les produits finis comprennent : Butane, Essence Super, Essence Ordinaire, Lampant/Jet A1, Gasoil, Diesel Oil et Fuel Oil",
+          "details": "Après les traitements nécessaires, le laboratoire certifie la conformité de chaque produit fini. Les produits finis identifiés, stockés et prêts pour la mise sur le marché, comprennent : Butane, Essence Super, Essence Ordinaire, Lampant/Jet A1, Gasoil et Diesel Oil (provenant des coupes de gasoil atmosphérique et sous vide), et Fuel Oil. Le processus génère également du Fuel gaz qui est soit acheminé vers le Ballon de combustibles gazeux des fours & chaudières (pour usage interne) soit brûlé à la Torche. Accrédité ISO 17025, garantit la fiabilité des analyses.",
+          "products": ["Butane", "Essence Super", "Essence Ordinaire", "Lampant/Jet A1", "Gasoil", "Diesel Oil", "Fuel Oil", "Fuel gaz"]
+        }
+      }
+    },
+    "finalProducts": {
+      "sectionTitle": "Produits finis",
+      "intro": "Les 8 produits finis produits par la SAR.",
+      "usage": "Usage:",
+      "source": "Source:",
+      "norm": "Norme:",
+      "certifiedProduct": "Produit certifié",
+      "products": {
+        "butane": {
+          "name": "Butane",
+          "usage": "Cuisson domestique",
+          "source": "Dépropaniseur (séparation du GPL)",
+          "commercial": "Gaz de Pétrole Liquéfié - Commercialisable directement"
+        },
+        "essenceSuper": {
+          "name": "Essence Super",
+          "usage": "Véhicules",
+          "source": "Réformat (Reformage catalytique du Naphta)",
+          "commercial": "Haut indice d'octane - Essence haute performance"
+        },
+        "essencePirogue": {
+          "name": "Essence Pirogue",
+          "usage": "Bateaux et embarcations",
+          "source": "Réformat (Reformage catalytique du Naphta)",
+          "commercial": "Essence pour moteurs marins"
+        },
+        "kerosene": {
+          "name": "Kérosène",
+          "usage": "Éclairage, chauffage",
+          "source": "Distillation Atmosphérique",
+          "commercial": "Kérosène léger et lourd"
+        },
+        "lampant": {
+          "name": "Pétrole lampant",
+          "usage": "Aviation civile / Éclairage rural",
+          "source": "Unité Mérox (traitement du Kérosène Léger)",
+          "commercial": "Normes ISO strictes - Carburéacteur conforme"
+        },
+        "gasoil": {
+          "name": "Gasoil",
+          "usage": "Transport routier",
+          "source": "Gasoil Atmosphérique et coupes sous vide (Gasoil Sous Vide, Gasoil Lourd)",
+          "commercial": "Mélange des coupes de gasoil atmosphérique et sous vide"
+        },
+        "diesel": {
+          "name": "Diesel",
+          "usage": "Moteurs diesel",
+          "source": "Gasoil Atmosphérique et coupes sous vide",
+          "commercial": "Diesel Oil pour véhicules et équipements"
+        },
+        "fuelOil": {
+          "name": "Fuel Oil",
+          "usage": "SENELEC, industrie",
+          "source": "Résidu Sous Vide (Distillation Sous Vide)",
+          "commercial": "Principal débouché - Produit le plus lourd"
+        }
+      }
+    },
+    "security": {
+      "sectionTitle": "Sécurité",
+      "mainActivities": "Activités principales :",
+      "accidentFreeDays": {
+        "label": "Jours sans accident",
+        "subtitle": "Performance exceptionnelle en matière de sécurité",
+        "days": "jours",
+        "certified": "Certifié"
+      },
+      "services": {
+        "service1": {
+          "title": "Service sécurité",
+          "description": "{count} jours sans accident. Évaluation et maîtrise des risques, surveillance des travaux, gestion des incidents et exercices de simulation pour prévenir les accidents",
+          "details": "Le Service Sécurité a pour mission d'évaluer les risques liés à nos activités et de les maîtriser dans une démarche participative avec les acteurs. Il surveille sur site le déroulement des travaux et des activités pour prévenir les incidents et accidents, tient à jour le reporting des incidents et accidents pour produire des statistiques fiables, et veille à la mise en œuvre des actions du CHS-CT et du programme de management des risques.",
+          "activities": [
+            "Évaluer les risques liés à nos activités et les maîtriser dans une démarche participative",
+            "Surveiller sur site le déroulement des travaux et des activités pour prévenir les incidents",
+            "Tenir à jour le reporting des incidents et accidents pour produire des statistiques fiables",
+            "Veiller à la mise en œuvre des actions du CHS-CT et du programme de management des risques",
+            "Vérifier le bon fonctionnement des installations de détection feu et gaz",
+            "Communiquer régulièrement sur les risques pour sensibiliser les collaborateurs et les sous-traitants",
+            "Faire des exercices de simulation des situations d'urgence notamment l'incendie (Exercice POI avec les pompiers)"
+          ]
+        },
+        "service2": {
+          "title": "Service inspection",
+          "description": "Inspection et contrôle des équipements sous pression, établissement de plans d'inspection, vérification de conformité réglementaire et coordination des expertises",
+          "details": "Le Service Inspection assure le respect aux exigences réglementaires des équipements sous pression. Il établit des plans d'inspection adaptés aux risques pré-évalués pour chaque ESP, contrôle et inspecte les équipements ainsi que leurs accessoires de sécurité suivant les plans d'inspection et procédures en vigueur, et préconise la nature et les dates d'interventions préventives pour maintenance ou remplacement.",
+          "activities": [
+            "Assurer le respect aux exigences réglementaires des équipements sous pression",
+            "Établir des plans d'inspection adaptés aux risques pré-évalués pour chaque ESP",
+            "Contrôler et inspecter les équipements, ainsi que leurs accessoires de sécurité, suivant les plans d'inspection et procédures en vigueur",
+            "Préconiser la nature et les dates d'interventions préventives pour maintenance ou remplacement",
+            "Vérifier la conformité, par rapport à la réglementation, aux codes et aux standards, des équipements à la mise en service et lors des interventions de réparation et de modification",
+            "Organiser et coordonner les expertises sur les équipements défaillants ou critiques",
+            "Définir les nouvelles conditions de fonctionnement des équipements pour lesquels une évolution a été constatée",
+            "Élaborer et mettre en œuvre des plans de surveillance sur les équipements pour lesquels nous avons un retour d'expérience le justifiant",
+            "Être l'interlocuteur de la DEEC dans le domaine des équipements sous pression",
+            "Identifier et répondre aux besoins de formation et de recyclage du personnel",
+            "Proposer à la Direction les décisions de non remise en service ou d'arrêt des équipements",
+            "Assurer une amélioration continue des plans d'inspection pour tenir en compte les évolutions de la réglementation, des standards et des retours d'expériences"
+          ]
+        },
+        "service3": {
+          "title": "Service environnement",
+          "description": "Évaluation des impacts environnementaux, intégration de la dimension environnement dans les projets, conformité réglementaire et gestion des déchets",
+          "details": "Le Service Environnement évalue les impacts environnementaux liés à nos activités et met en œuvre un programme de maîtrise de ces impacts à un niveau conforme avec la réglementation en vigueur. Il veille à l'intégration de la dimension environnement dans les projets depuis l'étape de la conception, participe aux plans de prévention avant travaux pour identifier et maîtriser les impacts potentiels, et vérifie la conformité des impacts de nos activités avec les prescriptions du code de l'environnement.",
+          "activities": [
+            "Évaluer les impacts environnementaux liés à nos activités et mettre en œuvre un programme de maitrise de ces impacts à un niveau conforme avec la réglementation en vigueur",
+            "Veiller à l'intégration de la dimension environnement dans les projets depuis l'étape de la conception",
+            "Participer aux plans de prévention avant travaux pour identifier et maitriser les impacts potentiels de ces derniers sur l'environnement",
+            "Vérifier la conformité des impacts de nos activités avec les prescriptions du code de l'environnement notamment rejets atmosphériques, rejets liquides et le bruit",
+            "Veiller à la salubrité des locaux et des unités de l'usine et ainsi que de sa devanture",
+            "Veiller au tri des déchets avec une sensibilisation régulière des collaborateurs",
+            "Tenir à jour les statistiques des atteintes à l'Environnement",
+            "Faire des exercices de simulation des situations d'urgence notamment pollution marine, pollution sol par déversement d'hydrocarbures"
+          ]
+        },
+        "service4": {
+          "title": "Service sûreté",
+          "description": "Surveillance permanente de l'usine, gestion des accès, contrôle des entrées/sorties, évaluation des menaces et coordination avec les forces de défense et de sécurité",
+          "details": "Le Service Sûreté assure une surveillance permanente de l'usine avec la vidéosurveillance, gère le système d'accès à la raffinerie et dans tous les locaux identifiés comme sensibles, contrôle les entrées et sorties de matériel conformément à la procédure en vigueur, et évalue les menaces d'actes malveillants contre le personnel ou le patrimoine de la SAR.",
+          "activities": [
+            "Assurer une surveillance permanente de l'usine avec la vidéosurveillance",
+            "Gérer le système d'accès à la raffinerie et dans tous les locaux identifiés comme sensibles",
+            "Contrôler les entrées et sorties de matériel conformément à la procédure en vigueur",
+            "Évaluer les menaces d'actes malveillants contre le personnel ou le patrimoine de la SAR",
+            "Sensibiliser le personnel organique et les sous-traitants sur les risques sûreté",
+            "Assurer l'interface entre la SAR et les forces de défense et de sécurité pour la gestion des risques",
+            "Faire des exercices de simulation, en relation avec les FDS, des situations d'urgence notamment attaque terroriste, prise d'otage, etc."
+          ]
+        }
+      }
+    },
+    "laboratory": {
+      "sectionTitle": "Laboratoire",
+      "title": "Laboratoire d'Analyses",
+      "accreditation": "Accrédité ISO 17025:2017 par le SOAC",
+      "description1": "Le laboratoire de la SAR est placé sous la tutelle de la Direction Qualité, Hygiène, Sécurité et Environnement. Il capitalise une longue expérience dans le domaine de l'analyse des produits pétroliers.",
+      "description2": "Le laboratoire de la Société Africaine de Raffinage utilise des équipements de pointe pour réaliser une large gamme d'analyses conformes aux spécifications nationales et internationales.",
+      "description3": "L'objectif du laboratoire est de fournir des résultats fiables, dans des délais maîtrisés, au service de la raffinerie et de ses clients au niveau national et sous-régional.",
+      "externalServices": {
+        "title": "Services d'Analyse pour Entreprises Externes",
+        "subtitle": "Services commerciaux disponibles",
+        "description": "Analyses de qualité pour vos produits pétroliers.",
+        "commercialBadge": "Service commercial disponible"
+      },
+      "butane": {
+        "title": "Butane",
+        "description": "Analyses de conformité du butane pour la commercialisation."
+      },
+      "essenceLeger": {
+        "title": "Essence léger",
+        "description": "Contrôle qualité complet de l'essence légère."
+      },
+      "essenceOrdinaire": {
+        "title": "Essence ordinaire",
+        "description": "Analyses et certification de l'essence ordinaire."
+      },
+      "nafta": {
+        "title": "Nafta",
+        "description": "Analyses de nafta pour la pétrochimie."
+      },
+      "jetFuel": {
+        "title": "Jet Fuel",
+        "description": "Contrôle qualité du carburéacteur Jet A-1."
+      },
+      "oil": {
+        "title": "Oil",
+        "description": "Analyses des huiles et produits pétroliers lourds."
+      }
+    },
+    "audit": {
+      "sectionTitle": "Audit & Conformité",
+      "badge": "Audit & Conformité",
+      "title": "Direction audit et conformité",
+      "description": "Notre Direction Audit et Conformité (DAC) évalue les risques et applique rigoureusement les normes internationales pour garantir l'excellence opérationnelle.",
+      "point1": "Application des normes ISO",
+      "point2": "Conformité SYSCOHADA",
+      "point3": "Évaluation continue des risques",
+      "point4": "Audits internes et externes réguliers",
+      "exercises": {
+        "title": "Exercices de Sécurité",
+        "poi": {
+          "title": "Plan d'Opération Interne (POI)",
+          "description": "Exercices réguliers avec la Marine Nationale et les services d'urgence"
+        },
+        "pollution": {
+          "title": "Lutte contre la pollution",
+          "description": "Partenariat avec Haasmar et la DEEC pour la protection environnementale"
+        }
+      }
+    },
+    "rse": {
+      "sectionTitle": "Responsabilité Sociale",
+      "skills": {
+        "title": "Développement des compétences",
+        "description": "La SAR investit dans l'éducation et la formation : soutien aux établissements scolaires et universitaires, formation continue et évolution de carrière pour ses collaborateurs."
+      },
+      "health": {
+        "title": "Santé et sécurité",
+        "description": "La SAR place la santé et la sécurité au cœur de ses priorités : prévention des accidents, actions de santé au bénéfice des employés et des communautés."
+      },
+      "environment": {
+        "title": "Protection environnementale",
+        "description": "La SAR s'engage pour un raffinage responsable : maîtrise des impacts, conformité réglementaire et prévention des risques environnementaux."
+      },
+      "social": {
+        "title": "Actions sociales",
+        "description": "La SAR agit en solidarité avec les communautés : soutien en cas de crise, initiatives locales et cadre de vie pour ses employés."
+      },
+      "discoverMore": "Découvrir nos actions"
+    }
+  },
+  "language": {
+    "select": "Sélectionner la langue",
+    "french": "Français",
+    "english": "English"
+  },
+  "actualite": {
+    "sectionLabel": "Actualités",
+    "hero": {
+      "title": "Actualités",
+      "subtitle": "Restez informé des dernières nouvelles, réalisations et événements de la Société Africaine de Raffinage"
+    },
+    "loading": "Chargement des actualités...",
+    "error": "Erreur",
+    "retry": "Réessayer",
+    "noNews": "Aucune actualité disponible",
+    "noResults": "Aucune actualité trouvée pour \"{query}\"",
+    "company": "Entreprise",
+    "share": "Partager",
+    "linkCopied": "Lien copié !",
+    "copyLink": "Copier le lien",
+    "seeMore": "Voir plus",
+    "seeLess": "Voir moins",
+    "viewLinkedInPost": "Voir le post LinkedIn",
+    "openOnLinkedIn": "Ouvrir sur LinkedIn",
+    "imageAlt": "Image de l'actualité",
+    "searchPlaceholder": "Rechercher une actualité...",
+    "resultsCount": "{count, plural, =0 {Aucun résultat trouvé} =1 {1 résultat trouvé} other {# résultats trouvés}}",
+    "loadMore": "Charger plus d'actualités",
+    "errors": {
+      "fetchError": "Erreur lors de la récupération des actualités",
+      "loadError": "Impossible de charger les actualités. Veuillez réessayer plus tard.",
+      "serverError": "Le serveur n'est pas disponible. Veuillez vérifier votre connexion."
+    }
+  },
+  "mai": {
+    "messages": {
+      "message1": "Bonjour ! 👋 Je suis Maï, ravie de vous accueillir sur le site de la SAR !",
+      "message2": "Je suis votre assistant virtuel et je serais très heureuse de vous présenter notre belle entreprise. 😊",
+      "message3": "Saviez-vous que SAR signifie Société Africaine de Raffinage ? Nous sommes fiers d'être la doyenne des raffineries d'Afrique de l'Ouest !",
+      "message4": "Laissez-moi vous raconter notre histoire : tout a commencé en 1961. Notre raffinerie a démarré le 31 octobre 1963 et a été inaugurée le 27 janvier 1964 par le Président Léopold Sédar Senghor. C'est une belle histoire, n'est-ce pas ?",
+      "message5": "Notre mission est très importante : nous assurons un approvisionnement régulier du marché sénégalais en produits pétroliers de qualité, au meilleur coût, pour contribuer à la sécurité énergétique de notre pays.",
+      "message6": "Je suis fière de vous dire que nous sommes un acteur essentiel de la sécurité énergétique du Sénégal et que nous contribuons activement aux transformations économiques et sociales du pays.",
+      "message7": "Nos installations sont impressionnantes ! Elles s'étendent sur 32 hectares à Mbao, près de Dakar, et nous disposons d'une capacité de stockage de 330 000 m³ pour le pétrole brut.",
+      "message8": "C'est incroyable de voir notre évolution : nous sommes passés de 600 000 tonnes par an en 1963 à 1,5 million de tonnes par an aujourd'hui !",
+      "message9": "Nous raffininons le pétrole brut pour produire une gamme complète de produits : gaz butane, essence super et ordinaire, kérosène, pétrole lampant, gasoil, diesel oil et fuel oil.",
+      "message10": "Le gasoil représente la plus grande part de notre production. Nous exportons aussi vers les pays de la sous-région, principalement le Mali, ce qui nous rend très fiers !",
+      "message11": "Je suis heureuse de vous présenter notre Directeur Général actuel : Mamadou Abib Diop, un ingénieur en génie des procédés, nommé en mai 2024.",
+      "message12": "Notre Président du Conseil d'administration est Adama Faye, un gestionnaire de formation, nommé le 17 septembre 2025. Il apporte son expertise en gestion au sein du secteur de l'énergie.",
+      "message13": "Notre processus de raffinage est fascinant ! Il comprend trois unités principales : distillation atmosphérique, distillation sous vide et reformage catalytique.",
+      "message14": "Nous avons aussi une unité Mérox très spécialisée qui traite le kérosène pour produire le carburéacteur Jet A-1, conforme aux standards internationaux de l'aviation civile.",
+      "message15": "Notre laboratoire de contrôle qualité est certifié ISO 17025:2017 et garantit la conformité de tous nos produits. La qualité, c'est notre priorité !",
+      "message16": "Nous sommes très fiers de nos certifications : ISO 9001 (Qualité), ISO 14001 (Environnement) et ISO 45001 (Santé et Sécurité au travail).",
+      "message17": "Nos valeurs sont au cœur de tout ce que nous faisons : Sécurité, Intégrité et Éthique, Esprit d'équipe, Sens des responsabilités et Performance.",
+      "message18": "La sécurité est notre priorité absolue ! Nous organisons régulièrement des exercices de simulation d'urgence et de pollution pour être toujours prêts.",
+      "message19": "Nous collaborons étroitement avec la Marine nationale, la HAASMAR et la DEEC pour garantir la sûreté de nos installations. C'est un travail d'équipe !",
+      "message20": "Un de nos défis passionnants est d'adapter nos installations pour raffiner le brut sénégalais issu du gisement de Sangomar. C'est un projet ambitieux !",
+      "message21": "Nous menons aussi de belles actions de responsabilité sociétale (RSE) pour soutenir les communautés locales et l'éducation. C'est important pour nous.",
+      "message22": "Notre vision d'avenir est de valoriser le pétrole de Sangomar avec le soutien des pouvoirs publics pour accroître l'autonomie énergétique du pays.",
+      "message23": "Le projet d'expansion 'SAR 2' est très excitant ! Il vise à porter notre capacité à 5,5 millions de tonnes par an et à nous diversifier vers la pétrochimie.",
+      "message24": "Nous sommes placés sous la tutelle du Ministère des Énergies, du Pétrole et des Mines et collaborons avec PETROSEN et le COS-Petrogaz.",
+      "message25": "Merci beaucoup de m'avoir écoutée ! 😊 Je suis Maï et je vous souhaite une excellente visite de notre site. N'hésitez pas à explorer toutes nos sections, il y a tant de choses intéressantes à découvrir ! Bonne visite ! 🚀"
+    },
+    "closeButton": "Fermer"
+  },
+  "tenders": {
+    "title": "Appels d'Offres",
+    "subtitle": "Consultez nos opportunités d'affaires et soumettez vos offres pour participer aux projets de la SAR",
+    "publicMarkets": "Appel d'offre",
+    "tabs": {
+      "active": "Appels d'offres actifs",
+      "closed": "Clôturés"
+    },
+    "urgent": "Urgent",
+    "estimatedBudget": "Budget estimé",
+    "deadline": "Date limite",
+    "publishedOn": "Publié le",
+    "documentsToDownload": "Documents à télécharger",
+    "daysRemaining": "jours restants",
+    "deadlinePassed": "Date limite dépassée",
+    "submitOffer": "Soumettre une offre",
+    "noActiveTenders": "Aucun appel d'offres actif pour le moment",
+    "submitSuccess": "Votre offre a été soumise avec succès.",
+    "submitError": "Une erreur est survenue lors de la soumission. Veuillez réessayer.",
+    "companyNamePlaceholder": "Nom de l'entreprise",
+    "contactNamePlaceholder": "Nom du contact",
+    "emailPlaceholder": "Email",
+    "phonePlaceholder": "Téléphone",
+    "uploadDocumentsLabel": "Documents de soumission (plusieurs fichiers possibles)",
+    "submitting": "Envoi...",
+    "modalIntro": "Complétez les informations ci-dessous pour soumettre votre offre à cet appel d'offres.",
+    "cancel": "Annuler",
+    "selectFilesLabel": "Sélectionner des fichiers",
+    "noFilesSelected": "Aucun fichier sélectionné pour le moment.",
+    "noFilesSelectedError": "Veuillez sélectionner au moins un fichier avant de soumettre.",
+    "howToSubmit": {
+      "title": "Comment soumettre une offre",
+      "step1": {
+        "title": "Téléchargez les documents",
+        "description": "Consultez et téléchargez tous les documents relatifs à l'appel d'offres"
+      },
+      "step2": {
+        "title": "Préparez votre dossier",
+        "description": "Constituez votre dossier selon les exigences du cahier des charges"
+      },
+      "step3": {
+        "title": "Soumettez avant la date limite",
+        "description": "Déposez votre offre physiquement ou par voie électronique avant l'échéance"
+      },
+      "step4": {
+        "title": "Suivez l'évaluation",
+        "description": "Les résultats seront communiqués après l'évaluation des offres"
+      },
+      "contact": "Contact:",
+      "contactText": "Pour toute question concernant les appels d'offres, contactez notre service des marchés publics à",
+      "contactPhone": "ou au"
+    },
+    "categories": {
+      "equipment": "Équipements",
+      "services": "Services",
+      "supplies": "Fournitures",
+      "works": "Travaux"
+    },
+    "tenderData": {
+      "tender1": {
+        "title": "Fourniture d'équipements de sécurité industrielle",
+        "description": "Appel d'offres pour la fourniture d'équipements de protection individuelle et collective pour les installations de raffinage. Comprend casques, gants, combinaisons ignifugées, détecteurs de gaz, etc."
+      },
+      "tender2": {
+        "title": "Maintenance des installations de distillation",
+        "description": "Contrat de maintenance préventive et corrective des unités de distillation atmosphérique et sous vide. Durée du contrat: 24 mois avec possibilité de renouvellement."
+      },
+      "tender3": {
+        "title": "Fourniture de produits chimiques pour le traitement",
+        "description": "Approvisionnement en produits chimiques pour les unités de traitement Merox et reformage catalytique. Quantités annuelles estimées avec livraisons mensuelles."
+      },
+      "tender4": {
+        "title": "Construction d'un nouveau bac de stockage 50 000 m³",
+        "description": "Conception, construction et mise en service d'un bac de stockage de brut de 50 000 m³ avec tous les équipements auxiliaires (pompes, vannes, instrumentation)."
+      },
+      "tender5": {
+        "title": "Audit énergétique des installations",
+        "description": "Réalisation d'un audit énergétique complet de la raffinerie avec recommandations d'optimisation et plan d'action pour réduction de la consommation énergétique."
+      }
+    }
+  },
+  "organigram": {
+    "title": "Organigramme de la SAR",
+    "subtitle": "",
+    "expandCollapse": "Utilisez les boutons pour développer/réduire la structure organisationnelle",
+    "expand": "Développer",
+    "collapse": "Réduire",
+    "titles": {
+      "directorGeneral": "Directeur général",
+      "executiveDirectorOperations": "Directeur EXECUTIVE OPERATIONS",
+      "directorRefining": "Directeur raffinage",
+      "directorSafetyEnvironment": "Directrice sécurité & environnement",
+      "directorMaintenance": "Directeur maintenance",
+      "director": "Directeur",
+      "executiveDirectorSupport": "Directeur EXECUTIVE - SUPPORT",
+      "directorHumanResources": "Directeur des ressources humaines",
+      "directorFinancial": "Directeur financier",
+      "directorInformationSystems": "Directeur systèmes d'information",
+      "assistantDirectorGeneral": "Assistant directeur général",
+      "manager": "Responsable",
+      "directorTechnical": "Directeur technique",
+      "directorQHSE": "Directeur QHSE",
+      "directorCommercialMarketing": "Directrice commerciale et marketing",
+      "directorFinancialAccounting": "Directeur financier et comptable",
+      "directorInformationSystemsTNI": "Directeur des systèmes d'information",
+      "directorStrategy": "Directrice Stratégie"
+    },
+    "departments": {
+      "generalManagement": "Direction générale",
+      "operations": "Opérations",
+      "production": "Production",
+      "hse": "HSE",
+      "maintenance": "Maintenance",
+      "department": "Département",
+      "support": "Support",
+      "hr": "RH",
+      "finance": "Finance",
+      "it": "IT",
+      "technical": "Technique",
+      "qhse": "QHSE",
+      "commercial": "Commercial et Marketing",
+      "strategy": "Stratégie"
+    }
+  },
+  "partnership": {
+    "title": "Demande d'Agrément Partenaire / Fournisseur",
+    "subtitle": "Devenez partenaire de la SAR et proposez vos produits et services dans le cadre de nos projets",
+    "information": {
+      "title": "Demande d'agrément",
+      "steps": {
+        "companyInfo": {
+          "title": "Informations générales",
+          "description": "Raison sociale, forme juridique, immatriculation et coordonnées de l'entreprise"
+        },
+        "contactInfo": {
+          "title": "Contact commercial",
+          "description": "Personne de contact principale pour la relation commerciale avec la SAR"
+        },
+        "services": {
+          "title": "Produits & services",
+          "description": "Description détaillée des biens ou services proposés, capacités et références"
+        },
+        "documents": {
+          "title": "Documents",
+          "description": "Statuts, certificats, références clients et autres documents requis"
+        }
+      }
+    },
+    "form": {
+      "title": "Formulaire de Demande d'Agrément",
+      "description": "",
+      "requiredFields": "Champs obligatoires",
+      "submit": "Envoyer la demande",
+      "step": "Étape",
+      "of": "sur",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "sections": {
+        "companyInfo": "1. Informations générales de l'entreprise",
+        "contactInfo": "2. Données de contact pour la relation commerciale",
+        "services": "3. Description des biens ou services proposés",
+        "documents": "4. Documents à fournir"
+      },
+      "fields": {
+        "companyName": "Raison sociale / Nom commercial",
+        "legalForm": "Forme juridique",
+        "registrationNumber": "Immatriculation registre du commerce",
+        "address": "Adresse complète",
+        "phone": "Téléphone",
+        "email": "E-mail",
+        "website": "Site web",
+        "legalRepresentative": "Représentant légal (nom, fonction)",
+        "contactName": "Contact principal",
+        "contactPhone": "Téléphone direct",
+        "contactEmail": "E-mail",
+        "category": "Catégorie",
+        "description": "Description détaillée des produits ou services",
+        "capabilities": "Capacités techniques",
+        "references": "Expériences et références pertinentes",
+        "certifications": "Certifications qualité (ISO, sécurité, etc.)"
+      },
+      "categories": {
+        "supplies": "Fournitures",
+        "services": "Services",
+        "maintenance": "Maintenance",
+        "logistics": "Logistique",
+        "equipment": "Équipements",
+        "works": "Travaux",
+        "other": "Autre"
+      },
+      "placeholders": {
+        "companyName": "SAR Services Sénégal",
+        "legalForm": "SA, SARL, SAS",
+        "registrationNumber": "SN DKR 2024 A 12345",
+        "address": "15 Boulevard de la République, Dakar",
+        "phone": "+221 33 849 05 05",
+        "email": "contact@entreprise.sn",
+        "website": "https://www.entreprise.sn",
+        "legalRepresentative": "M. Abdoulaye DIOP, Directeur Général",
+        "contactName": "M. Amadou DIOUF",
+        "contactPhone": "+221 77 123 45 67",
+        "contactEmail": "a.diouf@entreprise.sn",
+        "category": "Sélectionnez une catégorie",
+        "description": "Décrivez en détail vos produits ou services...",
+        "capabilities": "Décrivez vos capacités techniques et opérationnelles...",
+        "references": "Listez vos principales références clients...",
+        "certifications": "ISO 9001, ISO 14001, etc."
+      },
+      "documents": {
+        "description": "Joignez les documents requis au format PDF ou Word (taille max: 10 MB par fichier)",
+        "selectFiles": "Sélectionner les fichiers",
+        "list": {
+          "statutes": "Statuts de l'entreprise",
+          "registration": "Certificat d'enregistrement",
+          "tax": "Certificat de conformité fiscale",
+          "references": "Références clients / Attestations de capacité",
+          "catalog": "Catalogue des produits / services",
+          "insurance": "Assurances / Certificats de qualité"
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "email": "E-mail",
+      "phone": "Téléphone"
+    }
+  },
+  "rse": {
+    "title": "Responsabilité Sociale d'Entreprise",
+    "sectionLabel": "Nos actions sociales",
+    "description": "La SAR s'engage activement dans des actions sociales et communautaires pour contribuer au développement durable de la région. Découvrez nos initiatives en matière d'éducation, de santé, d'environnement et de développement communautaire.",
+    "categories": {
+      "education": "Éducation",
+      "sante": "Santé",
+      "environnement": "Environnement",
+      "communautaire": "Communautaire"
+    },
+    "paginationPrevious": "Précédent",
+    "paginationNext": "Suivant",
+    "paginationPage": "Page"
+  }
+}
+

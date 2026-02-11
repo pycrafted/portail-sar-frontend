@@ -1,0 +1,1179 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "readMore": "Read more",
+    "seeMore": "See more",
+    "contact": "Contact",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "viewOpportunities": "View opportunities"
+  },
+  "navbar": {
+    "home": "Home",
+    "company": "Company",
+    "presentation": "Presentation",
+    "organigram": "Organizational chart",
+    "activities": "Activities",
+    "projetSar20": "Project",
+    "news": "News",
+    "mediatheque": "Media library",
+    "rse": "Social responsibility",
+    "visiteGuidee": "Information Center",
+    "opportunities": "Opportunities",
+    "tenders": "Tenders",
+    "recruitment": "Recruitment",
+    "partnership": "Partnership request",
+    "contact": "Contact",
+    "greenNumber": "Toll-free number:",
+    "greenNumberDesc": "- To report incidents",
+    "contactUs": "Contact us:",
+    "address": "Km 18, Rufisque Road",
+    "addressShort": "Km 18, Rufisque"
+  },
+  "footer": {
+    "aboutDescription": "African Refining Company - key player in Senegal's energy transformation",
+    "usefulLinksTitle": "Useful links",
+    "ministryLink": "Ministry of Energy, Petroleum and Mines",
+    "petrosenGroupLink": "Petrosen Group",
+    "cospretrogazLink": "Cospretrogaz",
+    "headquartersAddress": "Headquarters: 15 Bd de la République, Dakar",
+    "factoryAddress": "Factory: Km 18, Rufisque Road",
+    "copyright": "SAR - African Refining Company. All rights reserved."
+  },
+  "hero": {
+    "title": "Welcome to SAR",
+    "subtitle": "African Refining Company",
+    "tagline": "Senegal's only refinery. Serving the nation since 1963.",
+    "supporting": "1.5 million tonnes refined per year — half of the country's hydrocarbon needs.",
+    "cta": "Discover our activities"
+  },
+  "statsBanner": {
+    "loadingNews": "Loading news..."
+  },
+  "ceoMessage": {
+    "title": "ceo's message",
+    "greeting": "Dear clients and partners",
+    "paragraph1": "At the service of the Senegalese economy, the African Refining Company (SAR) has the mission to supply petroleum products to companies and distributors in the country on a regular basis and at the lowest costs. Thus, SAR actively contributes to ensuring Senegal's energy supply security.",
+    "paragraph2": "This function is amplified with the prospects of valorizing Sangomar crude oil. SAR will take all necessary measures to meet the new challenges thus posed, and this with the support and accompaniment of public authorities.",
+    "paragraph3": "Transparency, social responsibility, strong quality requirements, and safety are at the heart of SAR's governance. The platform on which we are delighted to welcome you is an open door to our activities, services, and internship and employment opportunities. Do not hesitate to share your suggestions and make the best use of this tool.",
+    "paragraph4": "We commit to continuously improving the site to better serve you.",
+    "paragraph5": "Visit it regularly, communicate with us, and share on your social networks information about the hydrocarbon news in Senegal; you will thus contribute to making SAR a company open to society, a precious instrument of ongoing economic and social transformations.",
+    "signature": "The General manager",
+    "directorGeneral": "General manager",
+    "dgName": "Mamadou Abib DIOP"
+  },
+  "activities": {
+    "title": "our activities",
+    "refining": {
+      "title": "Refining",
+      "description": "Transformation of crude oil into finished products with a capacity of 1.5M tons/year",
+      "stats": "180 t/h"
+    },
+    "safety": {
+      "title": "Safety",
+      "description": "{count} days without accident. 4 services dedicated to prevention and protection",
+      "stats": "{count} days"
+    },
+    "laboratory": {
+      "title": "Laboratory",
+      "description": "ISO 17025 accredited. High-precision physico-chemical analyses",
+      "stats": "ISO 17025"
+    },
+    "products": {
+      "title": "Products",
+      "description": "Butane, Super Gasoline, Pirogue Gasoline, Kerosene, Lampant oil, Gasoil, Diesel, Fuel Oil",
+      "stats": "8 products"
+    }
+  },
+  "certifications": {
+    "title": "Certifications",
+    "iso9001": {
+      "title": "ISO 9001",
+      "subtitle": "Quality management",
+      "description": "Certified quality management system, ensuring customer satisfaction and continuous improvement."
+    },
+    "iso14001": {
+      "title": "ISO 14001",
+      "subtitle": "Environmental management",
+      "description": "Commitment to environmental protection and reduction of our ecological footprint."
+    },
+    "iso45001": {
+      "title": "ISO 45001",
+      "subtitle": "Health and Safety",
+      "description": "Occupational health and safety management system to protect our employees."
+    },
+    "iso17025": {
+      "title": "ISO 17025",
+      "subtitle": "Laboratory competence",
+      "description": "Accreditation confirming the technical competence of our analysis laboratory."
+    }
+  },
+  "timeline": {
+    "title": "key dates",
+    "events": {
+      "1961": {
+        "title": "Creation of SAR",
+        "description": "Foundation of the African Refining Company"
+      },
+      "1963": {
+        "title": "Start of operations",
+        "description": "Effective start of operations on October 31 with an initial capacity of 600,000 tons per year"
+      },
+      "1964": {
+        "title": "Official inauguration",
+        "description": "Official inauguration on January 27 by President Léopold Sédar Senghor"
+      },
+      "2004": {
+        "title": "ISO 9001 Certification",
+        "description": "Obtaining the international quality certification ISO 9001"
+      },
+      "1983": {
+        "title": "Capacity increase",
+        "description": "Capacity increase from 600,000 tons to 1.2 MT per year"
+      },
+      "2009": {
+        "title": "Participation in SENSTOCK",
+        "description": "Participation in SENSTOCK"
+      },
+      "2016": {
+        "title": "Compliance and reliability",
+        "description": "Compliance and reliability of equipment"
+      },
+      "2022": {
+        "title": "ACATBS capacity increase",
+        "description": "Capacity increase to reach 1.5 MT of production (ACATBS). Securing and renovation of electrical substation P1"
+      },
+      "2025": {
+        "title": "Construction of a new Sealine",
+        "description": "Construction of a new Crude/FO Sealine"
+      },
+      "2028": {
+        "title": "SAR2 PROJECT",
+        "description": "Capacity increase to reach 5.5 MT of production. Compliance with new AFRI-6 standards"
+      },
+      "2030": {
+        "title": "Petrochemical complex",
+        "description": "Installation of a petrochemical complex"
+      }
+    }
+  },
+  "strategicProjects": {
+    "title": "strategic projects",
+    "description": "These strategic projects position SAR as a key player in Senegal's energy transformation",
+    "readMore": "Learn more",
+    "budget": "Budget",
+    "projects": {
+      "sar-2-0": {
+        "name": "SAR 2",
+        "shortDescription": "Creation of a second refining plant for energy self-sufficiency and regional export",
+        "status": "Studies in progress"
+      },
+      "acatbs": {
+        "name": "ACATBS",
+        "shortDescription": "Refinery modernization: adaptation to Sangomar crude and capacity increase from 1.2 to 1.5 Mt/year",
+        "status": "Completed June 2022"
+      },
+      "hds-gasoil": {
+        "name": "HDS gasoil",
+        "shortDescription": "Hydrodesulfurization unit to treat sulfurous crudes at lower cost",
+        "status": "Planned"
+      },
+      "nouveau-bac-50000": {
+        "name": "New 50,000 m³ tank",
+        "shortDescription": "Storage capacity extension with a new 50,000 m³ reservoir",
+        "status": "In project"
+      },
+      "sangomar": {
+        "name": "Sangomar Project",
+        "shortDescription": "Offshore oil field with 630 million barrels of recoverable reserves and production of 100,000 barrels/day",
+        "status": "In production"
+      },
+      "gta": {
+        "name": "Grand Tortue Ahmeyin (GTA) Project",
+        "shortDescription": "Cross-border gas field with 20 TCF reserves and production of 2.5 Mt/year of LNG in Phase 1",
+        "status": "In production"
+      }
+    }
+  },
+  "sar20": {
+    "heroTitle": "SAR 2 Project",
+    "heroParagraph1": "With the liberalization of the energy sector in 1998, the Senegalese market became more competitive, marked by the arrival of new national and international operators.",
+    "heroParagraph2": "In this context, SAR continues to operate its Mbao refinery, which processes 180 tonnes of crude per hour and covers approximately half of the country's hydrocarbon needs, although imports are still required to complete supply.",
+    "heroParagraph3": "Recent oil and gas discoveries in Senegal offer a major opportunity to strengthen energy independence and improve product availability in quantity and quality.",
+    "heroParagraph4": "The SAR 2 project is part of a modernization drive, aiming to align production with AFRI-6 standards and stimulate the development of petrochemical activities to meet local and regional market requirements.",
+    "enjeuxTitle": "Project Stakes",
+    "enjeux": {
+      "autosuffisance": {
+        "title": "National self-sufficiency",
+        "text": "Cover Senegal's total needs by 2029, in petroleum products and processing of total production from the SANGOMAR crude field."
+      },
+      "normes": {
+        "title": "AFRI 6 standards",
+        "text": "Ensure production of petroleum products meeting AFRI 6 standards: Gasoline at 10 ppm sulfur and max 1% benzene, and Diesel at 10 ppm sulfur."
+      },
+      "diversification": {
+        "title": "Petrochemical diversification",
+        "text": "Diversify into petrochemicals, benefiting from significant synergies with current refining activity."
+      },
+      "transition": {
+        "title": "Energy transition",
+        "text": "Switch refinery fuels to LNG and deploy storage capacity across Senegalese territory."
+      }
+    },
+    "composantesTitle": "Project components",
+    "raffinage": {
+      "title": "Refining",
+      "processTitle": "Process:",
+      "process1": "Atmospheric and vacuum distillation: Separation of crude into different fractions.",
+      "process2": "Deep conversion: (hydrocracker, FCC, …) to maximize production of high added-value fuels.",
+      "process3": "Treatment: (desulfurization, hydrotreating) to ensure clean fuels meeting AFRI-6 standard.",
+      "products": "Products"
+    },
+    "petrochimie": {
+      "title": "Petrochemicals",
+      "text": "Production units dedicated to transforming petroleum fractions into various petrochemical products."
+    },
+    "territorialisation": {
+      "title": "Territorial deployment",
+      "text1": "Making petroleum products available and facilitating access across the territory.",
+      "text2": "Redeployment of petroleum product storage capacity across the 8 territorial hubs with a pipeline network and a fleet of tanker barges to supply territorial depots."
+    },
+    "technologieTitle": "Technology",
+    "technologie": {
+      "1": "High-performance, high-yield processes",
+      "2": "Automation and digital control",
+      "3": "Digital integration (IoT, data analytics) for optimized management"
+    },
+    "products": {
+      "raffinage": ["Gasoline", "Diesel", "Bitumen", "Engine oils", "Sulfur", "Jet fuel", "Heavy fuel oil", "LPG", "Polypropylene"],
+      "petrochimie": ["Urea", "Polyethylene", "Ammonia", "NPK fertilizer"]
+    }
+  },
+  "institutionalVideo": {
+    "sectionTitle": "Videos",
+    "views": "views",
+    "youtubeBlocked": {
+      "title": "YouTube unavailable",
+      "message": "YouTube videos are blocked on this network. You can watch them from another internet connection (home, 4G, etc.).",
+      "cardLabel": "YouTube blocked",
+      "watchLater": "Watch video on YouTube"
+    },
+    "videos": {
+      "video1": {
+        "title": "SAR Videos",
+        "description": "Discover our history, our values, and our vision for Senegal's energy future",
+        "category": "Institutional",
+        "channel": "SAR - African Refining Company",
+        "publishedDate": "2 weeks ago"
+      },
+      "video2": {
+        "title": "61st Anniversary of SAR's Inauguration Date",
+        "description": "Over 60 years of excellence in oil refining",
+        "category": "Inauguration",
+        "channel": "SAR - African Refining Company",
+        "publishedDate": "1 month ago"
+      },
+      "video3": {
+        "title": "Mr. DIOP's Reaction after APIX DG's Visit to SAR",
+        "description": "Mr. Mamadou Abib DIOP's reaction after APIX DG's visit to SAR",
+        "category": "Visit",
+        "channel": "SAR - African Refining Company",
+        "publishedDate": "3 weeks ago"
+      },
+      "video4": {
+        "title": "Intervention Mr. Mamadou Abib DIOP DG SAR SIEPA 2025",
+        "description": "SAR 2 - Regional leader of tomorrow",
+        "category": "SIEPA 2025",
+        "channel": "SAR - African Refining Company",
+        "publishedDate": "5 days ago"
+      },
+      "video5": {
+        "title": "Our commitment",
+        "description": "Commitment to excellence and innovation",
+        "category": "Commitment",
+        "channel": "SAR - African Refining Company",
+        "publishedDate": "2 months ago"
+      },
+      "video6": {
+        "title": "Our impact",
+        "description": "Positive impact on the Senegalese economy",
+        "category": "Impact",
+        "channel": "SAR - African Refining Company",
+        "publishedDate": "1 month ago"
+      }
+    }
+  },
+  "news": {
+    "title": "news"
+  },
+  "valuesSection": {
+    "titlePart1": "Our",
+    "titlePart2": "Values",
+    "description": "The principles that guide our daily actions",
+    "safety": {
+      "title": "Safety",
+      "description": "Safety is our absolute priority in all our operations"
+    },
+    "integrity": {
+      "title": "Integrity",
+      "description": "We ban all forms of fraud and act with transparency"
+    },
+    "teamwork": {
+      "title": "Teamwork",
+      "description": "Collaboration and mutual support are at the heart of our success"
+    },
+    "responsibility": {
+      "title": "Responsibility",
+      "description": "We fully assume our commitments to our stakeholders"
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "Operational excellence guides all our actions"
+    }
+  },
+  "keyFigures": {
+    "title": "key figures",
+    "production": {
+      "title": "Production",
+      "value": "1.5 k tons",
+      "source": "Sources: CRSE Data"
+    },
+    "revenue": {
+      "title": "2024 Revenue",
+      "value": "923 billion FCFA",
+      "subValue": "= 1.6 billion dollars"
+    },
+    "employment": {
+      "title": "Employment",
+      "value": "301 employees"
+    },
+    "taxContribution": {
+      "title": "Tax contribution",
+      "value": "209 billion FCFA",
+      "period": "(2022-2024)"
+    },
+    "certifications": {
+      "title": "Certifications"
+    },
+    "charts": {
+      "consumptionTitle": "Domestic hydrocarbon consumption",
+      "sourceLabel": "Source: CRSE Data",
+      "volumePerYear": "Volume in tons per year",
+      "marketShareTitle": "Market share breakdown",
+      "otherImporters": "Other importers",
+      "sarIndustrial": "SAR – industrial activity",
+      "sarCommercial": "SAR – commercial activity"
+    }
+  },
+  "visiteGuideeBlock": {
+    "introMessage": "Hello! I'm Mai, your virtual assistant from the SAR Information Center. Choose a question below and I'll answer it. You can then ask another one from the suggestions.",
+    "loading": "Loading...",
+    "avatarAlt": "Mai – SAR virtual assistant",
+    "guideName": "Mai",
+    "guideRole": "Your SAR virtual guide",
+    "chooseQuestion": "Choose a question",
+    "noAnswerFound": "I didn't find a precise answer to this question. Choose another question below.",
+    "otherQuestion": "Another question?",
+    "backToIntro": "Back to introduction"
+  },
+  "partners": {
+    "title": "our partners",
+    "subtitle": "Strategic collaborations with world energy leaders"
+  },
+  "recruitment": {
+    "title": "Join the SAR Team",
+    "subtitle": "Explore new professional perspectives in the energy sector. Develop your skills within a leading oil refining company.",
+    "whyJoin": "Why join SAR",
+    "benefits": {
+      "careerOpportunities": {
+        "title": "Career opportunities",
+        "description": "Professional growth in a strategic sector"
+      },
+      "continuousTraining": {
+        "title": "Continuous training",
+        "description": "Skills development and technical expertise"
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "Participation in large-scale national projects"
+      },
+      "teamwork": {
+        "title": "Teamwork",
+        "description": "Collaborative and supportive environment"
+      }
+    },
+    "internships": {
+      "title": "Internships and Training",
+      "description": "SAR regularly welcomes interns and offers practical training opportunities in all areas of oil refining.",
+      "technicalInternships": "Technical and engineering internships",
+      "laboratoryInternships": "Analysis laboratory internships",
+      "safetyInternships": "Safety and environment internships",
+      "administrativeInternships": "Administrative and support internships",
+      "internshipRequest": {
+        "title": "Internship application",
+        "description": "Students and recent graduates, send your internship application specifying your field of study and desired period.",
+        "button": "Apply for an internship"
+      }
+    },
+    "applicationForm": {
+      "title": "SAR Spontaneous Application"
+    },
+    "noPositions": {
+      "title": "Job openings",
+      "message": "No vacant positions at the moment",
+      "subtitle": "We currently have no open positions. Check this page or our website regularly to be informed of future opportunities."
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "Our team is at your disposal to answer all your questions about our activities, products, or services.",
+    "phone": "Phone",
+    "standard": "Standard",
+    "greenNumber": "Toll-free number",
+    "email": "Email",
+    "address": "Address",
+    "addresses": "Addresses",
+    "headquarters": "Headquarters",
+    "headquartersAddress": "15 Boulevard de la République, Dakar",
+    "headquartersFull": "15 Boulevard de la République, Dakar, Senegal",
+    "factory": "Factory",
+    "refinery": "Refinery",
+    "factoryAddress": "Km 18, Rufisque Road",
+    "factoryFull": "Km 18, Rufisque Road, Dakar, Senegal",
+    "hours": "Hours",
+    "officeHours": "Office hours",
+    "hoursText": "Monday - Thursday: 8:00 AM - 5:00 PM",
+    "fridayHours": "Friday: 8:00 AM - 12:00 PM",
+    "plantHours": "The plant operates 24/7",
+    "mondayThursday": "Monday - Thursday",
+    "mondayFriday": "Monday - Friday",
+    "friday": "Friday",
+    "saturdaySunday": "Saturday - sunday",
+    "closed": "Closed",
+    "dakarSenegal": "Dakar, Senegal",
+    "generalContact": "General contact",
+    "locations": "Our locations",
+    "openInMaps": "Open in maps",
+    "getDirections": "Get directions",
+    "sendMessage": "Send us a message",
+    "form": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "firstNamePlaceholder": "Your first name",
+      "lastNamePlaceholder": "Your last name",
+      "name": "Full name",
+      "email": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+221 XX XXX XX XX",
+      "subject": "Subject",
+      "subjectPlaceholder": "Subject of your message",
+      "message": "Message",
+      "messagePlaceholder": "Describe your request in detail...",
+      "send": "Send message",
+      "sending": "Sending...",
+      "success": "Message sent successfully!",
+      "error": "Error sending message.",
+      "requiredFields": "Required fields. We will respond to you as soon as possible.",
+      "required": "required"
+    }
+  },
+  "entreprise": {
+    "hero": {
+      "title": "The Company",
+      "description": ""
+    },
+    "missionVision": {
+      "sectionTitle": "Mission & Vision",
+      "mission": {
+        "title": "Our mission",
+        "description": "Regularly supply the Senegalese market with quality petroleum products at the best cost, in order to contribute to the country's energy security.",
+        "point1": "Regular and reliable supply",
+        "point2": "Quality products at the best costs",
+        "point3": "Contribution to national energy security"
+      },
+      "vision": {
+        "title": "Our Vision",
+        "description": "Become the regional leader in refining and petrochemicals with the SAR 2 project.",
+        "sar20": "SAR 2",
+        "sar20Subtitle": "5.5 Mt/year + Petrochemical diversification",
+        "point1": "Capacity increased to 5.5 million tons/year",
+        "point2": "Diversification into petrochemicals",
+        "point3": "Regional leader of tomorrow"
+      }
+    },
+    "stateOfPlay": {
+      "sectionTitle": "State of Play",
+      "sites": "Sites",
+      "equipements": "Equipment",
+      "capacite": "Capacity",
+      "zoneBruts": {
+        "title": "Raw product storage zone",
+        "equipements": [
+          "7 crude oil storage tanks",
+          "1 new 50,000 m³ tank"
+        ],
+        "capacite": [
+          "Storage capacity: 275,000 m³"
+        ]
+      },
+      "raffinerie": {
+        "title": "Mbao Refinery",
+        "intro": "An integrated industrial complex covering 32 ha in Mbao, south of Dakar, comprising:",
+        "equipements": [
+          "An atmospheric distillation column;",
+          "A reforming unit (Super fuel);",
+          "A MEROX unit (LPG, light gasoline and kerosene);",
+          "A vacuum distillation unit;",
+          "A butane recovery unit;",
+          "Boiler (H341N);",
+          "Boiler (H302N);",
+          "6 generator sets with a total output of 6000 kW;",
+          "A Pre-Flash column and a furnace."
+        ],
+        "capacite": [
+          "Atmospheric distillation unit: 1,500,000 T/year;",
+          "Vacuum distillation unit: 950,000 T/year;",
+          "Reforming unit: 18 T/h;",
+          "Merox unit: 25 T/h."
+        ]
+      },
+      "zoneFinis": {
+        "title": "Finished product storage zone",
+        "equipements": [
+          "25 refined product storage tanks;",
+          "8 butane storage spheres;",
+          "3 new storage tanks: 1 gasoil, 1 super and 1 Fuel Oil."
+        ],
+        "capacite": [
+          "Combined storage capacity: 62,200 m³;",
+          "Storage capacity: 3,700 T for butane."
+        ]
+      }
+    },
+    "visiteGuidee": {
+      "subtitle": "Discover SAR with Mai",
+      "description": "Mai, your virtual assistant, will accompany you to explore our company through questions and answers. Access the information center to learn more.",
+      "cta": "Access information center"
+    },
+    "governance": {
+      "sectionTitle": "Governance",
+      "president": {
+        "role": "Chairman of the Board of Directors",
+        "name": "Adama Faye",
+        "description": "Management professional, appointed on September 17, 2025. Management executive with expertise in management within the Ministry of Energy, Petroleum and Mines. Responsible for governance and refinery strategy."
+      },
+      "directorGeneral": {
+        "role": "General Manager",
+        "name": "Mamadou Abib Diop",
+        "description": "Process engineering engineer. Appointed by decree n° 2024-1020 in May 2024.",
+        "quote": "Our commitment to transparency, social and environmental responsibility, as well as quality and safety, guides all our actions."
+      },
+      "tutelle": {
+        "label": "Supervision",
+        "title": "Ministry of Energy, Petroleum and Mines",
+        "description": "Government authority ensuring supervision of SAR"
+      },
+      "ministre": {
+        "label": "Minister",
+        "title": "Birame Souleye DIOP",
+        "description": "Mr. Birame Souleye DIOP has been appointed to head the highly strategic Department of Energy, Petroleum and Mines by His Excellency President Bassirou Diomaye Diakhar FAYE."
+      },
+      "shareholding": {
+        "label": "Shareholding",
+        "title": "Capital Distribution"
+      }
+    },
+    "orgChart": {
+      "sectionTitle": "Organizational Chart"
+    },
+    "infrastructure": {
+      "sectionTitle": "Infrastructure"
+    },
+    "strategicRole": {
+      "title": "National Strategic Role",
+      "description": "SAR is an essential player in Senegal's energy security. It guarantees a continuous and reliable supply of hydrocarbons to the national market, thus contributing to the country's economic and social transformations.",
+      "energySecurity": {
+        "title": "Energy Security",
+        "description": "Constant and reliable supply"
+      },
+      "economicDevelopment": {
+        "title": "Economic Development",
+        "description": "Job creation and skills development"
+      },
+      "socialTransformation": {
+        "title": "Social Transformation",
+        "description": "Social and environmental contributions"
+      }
+    }
+  },
+  "activites": {
+    "hero": {
+      "title": "Our Activities",
+      "description": "Discover how SAR transforms crude oil into quality petroleum products through a sophisticated refining process and state-of-the-art facilities."
+    },
+    "refiningProcess": {
+      "sectionTitle": "Refining Process",
+      "step": "Step",
+      "productsObtained": "Products obtained:",
+      "steps": {
+        "step1": {
+          "title": "Reception and Preparation of Crude Oil",
+          "description": "Crude oil arrives by ships via 2 sea-lines of 3.5 km each and is stored in tanks with a total capacity of 330,000 m³. The heated crude passes through the Preflash unit which produces Total Gasoline, then is stabilized and treated in the Depropanizer to separate LPG and Light Gasoline",
+          "details": "The process begins with the arrival of crude oil transported by a Tanker. The crude is conveyed via a Sea line to crude tanks (storage reservoirs). The crude heated by the atmospheric distillation furnace first passes through a Preflash unit, which produces Total Gasoline. The Total Gasoline is conveyed to a Stabilization unit, then the stabilized effluent is treated in a Depropanizer to separate LPG (Liquefied Petroleum Gas) and Light Gasoline. The bottom product of Preflash is Topped Crude.",
+          "products": ["Total Gasoline", "LPG", "Light Gasoline", "Topped Crude"]
+        },
+        "step2": {
+          "title": "Atmospheric Distillation",
+          "description": "Separation of light and intermediate fractions of Topped Crude at normal pressure. Capacity: 180 tons/hour. Temperature: up to 370°C. Produces directly marketable Butane, Light Gasoline, Naphtha, Kerosene and Atmospheric Gasoil",
+          "details": "The Distillation unit consists of Atmospheric and vacuum distillation. This unit with a capacity of 180 t/h separates crude oil fractions. Atmospheric Distillation uses Topped Crude as feed and separates light and intermediate fractions at normal pressure (temperature up to 370°C). It produces: directly marketable Butane, Light Gasoline, Naphtha (feed for the Reforming unit), Kerosene (Light and Heavy), Atmospheric Gasoil. The bottom product is Atmospheric Residue.",
+          "products": ["Butane", "Light Gasoline", "Naphtha", "Kerosene", "Atmospheric Gasoil", "Atmospheric Residue"]
+        },
+        "step3": {
+          "title": "Vacuum Distillation",
+          "description": "Extraction of heavy fractions without thermal degradation, using reduced pressure. Feed comes from Atmospheric Residue via the vacuum distillation furnace. Produces Vacuum Gasoil, Heavy Gasoil and Fuel Oil (Vacuum Residue)",
+          "details": "Vacuum Distillation extracts heavy fractions without thermal degradation, using reduced pressure. The feed for this unit comes from Atmospheric Residue (via the vacuum distillation furnace). The Vacuum Distillation unit produces: Vacuum Gasoil, Heavy Gasoil, and Vacuum Residue (Fuel Oil - the heaviest product).",
+          "products": ["Vacuum Gasoil", "Heavy Gasoil", "Vacuum Residue (Fuel Oil)"]
+        },
+        "step4": {
+          "title": "Catalytic Reforming",
+          "description": "With a capacity of 18 t/h, this unit transforms Naphtha from Distillation which has a low octane index into high octane Reformat meeting certain specifications",
+          "details": "The Catalytic Reforming unit, with a capacity of 18 t/h, receives Naphtha (a fraction from Atmospheric Distillation). It transforms this low octane naphtha into high octane Reformat meeting certain specifications. The Reformat is then blended with other gasolines to produce Super Gasoline and Regular Gasoline.",
+          "products": ["Reformat", "Super Gasoline", "Regular Gasoline"]
+        },
+        "step5": {
+          "title": "Mérox Unit",
+          "description": "This unit transforms kerosene collected from Distillation into JET or jet fuel with specific specifications",
+          "details": "The Mérox unit performs specific treatment on kerosene collected from Distillation. This unit transforms kerosene into JET or jet fuel (Lampant/Jet A-1) with specific specifications. This treatment is essential to produce jet fuel conforming to strict international standards, ensuring compliance with global aviation fuel standards.",
+          "products": ["JET / Jet Fuel", "Lampant/Jet A-1"]
+        },
+        "step6": {
+          "title": "Quality Control and Finished Products",
+          "description": "The laboratory certifies the conformity of each finished product to required specifications before market release. Finished products include: Butane, Super Gasoline, Regular Gasoline, Lampant/Jet A1, Gasoil, Diesel Oil and Fuel Oil",
+          "details": "After necessary treatments, the laboratory certifies the conformity of each finished product. Identified finished products, stored and ready for market release, include: Butane, Super Gasoline, Regular Gasoline, Lampant/Jet A1, Gasoil and Diesel Oil (from atmospheric and vacuum gasoil cuts), and Fuel Oil. The process also generates Fuel gas which is either conveyed to the gaseous fuel tank of furnaces & boilers (for internal use) or burned at the Flare. Accredited ISO 17025, guarantees the reliability of analyses.",
+          "products": ["Butane", "Super Gasoline", "Regular Gasoline", "Lampant/Jet A1", "Gasoil", "Diesel Oil", "Fuel Oil", "Fuel gas"]
+        }
+      }
+    },
+    "finalProducts": {
+      "sectionTitle": "Finished Products",
+      "intro": "The 8 finished products produced by SAR.",
+      "usage": "Usage:",
+      "source": "Source:",
+      "norm": "Standard:",
+      "certifiedProduct": "Certified product",
+      "products": {
+        "butane": {
+          "name": "Butane",
+          "usage": "Domestic cooking",
+          "source": "Depropanizer (LPG separation)",
+          "commercial": "Liquefied Petroleum Gas - Directly marketable"
+        },
+        "essenceSuper": {
+          "name": "Super Gasoline",
+          "usage": "Vehicles",
+          "source": "Reformat (Catalytic reforming of Naphtha)",
+          "commercial": "High octane index - High performance gasoline"
+        },
+        "essenceOrdinaire": {
+          "name": "Regular Gasoline",
+          "usage": "Vehicles",
+          "source": "Reformat (Catalytic reforming of Naphtha)",
+          "commercial": "Blend of Reformat and other gasolines"
+        },
+        "essencePirogue": {
+          "name": "Boat Gasoline",
+          "usage": "Boats and vessels",
+          "source": "Reformat (Catalytic reforming of Naphtha)",
+          "commercial": "Gasoline for marine engines"
+        },
+        "kerosene": {
+          "name": "Kerosene",
+          "usage": "Lighting, heating",
+          "source": "Atmospheric Distillation",
+          "commercial": "Light and heavy kerosene"
+        },
+        "lampant": {
+          "name": "Lampant/Jet A-1",
+          "usage": "Civil aviation / Rural lighting",
+          "source": "Mérox Unit (Light Kerosene treatment)",
+          "commercial": "Strict ISO standards - Conforming jet fuel"
+        },
+        "gasoil": {
+          "name": "Gasoil / Diesel Oil",
+          "usage": "Road transport",
+          "source": "Atmospheric Gasoil and vacuum cuts (Vacuum Gasoil, Heavy Gasoil)",
+          "commercial": "Blend of atmospheric and vacuum gasoil cuts"
+        },
+        "diesel": {
+          "name": "Diesel",
+          "usage": "Diesel engines",
+          "source": "Atmospheric Gasoil and vacuum cuts",
+          "commercial": "Diesel Oil for vehicles and equipment"
+        },
+        "fuelOil": {
+          "name": "Fuel Oil",
+          "usage": "SENELEC, industry",
+          "source": "Vacuum Residue (Vacuum Distillation)",
+          "commercial": "Main outlet - Heaviest product"
+        }
+      }
+    },
+    "security": {
+      "sectionTitle": "Security",
+      "mainActivities": "Main activities:",
+      "accidentFreeDays": {
+        "label": "Accident-free days",
+        "subtitle": "Exceptional safety performance",
+        "days": "days",
+        "certified": "Certified"
+      },
+      "services": {
+        "service1": {
+          "title": "Security Department",
+          "description": "{count} days without accident. Risk assessment and control, work monitoring, incident management, and simulation exercises to prevent accidents",
+          "details": "The Security Department's mission is to assess risks related to our activities and control them through a participatory approach with stakeholders. It monitors on-site work and activities to prevent incidents and accidents, updates incident and accident reporting to produce reliable statistics, and ensures the implementation of CHS-CT actions and the risk management program.",
+          "activities": [
+            "Assess risks related to our activities and control them through a participatory approach",
+            "Monitor on-site work and activities to prevent incidents",
+            "Keep incident and accident reporting up to date to produce reliable statistics",
+            "Ensure the implementation of CHS-CT actions and the risk management program",
+            "Verify the proper functioning of fire and gas detection installations",
+            "Regularly communicate on risks to raise awareness among employees and subcontractors",
+            "Conduct emergency simulation exercises, including fire (POI Exercise with firefighters)"
+          ]
+        },
+        "service2": {
+          "title": "Inspection Department",
+          "description": "Inspection and control of pressure equipment, establishment of inspection plans, verification of regulatory compliance, and coordination of expertise",
+          "details": "The Inspection Department ensures compliance with regulatory requirements for pressure equipment. It establishes inspection plans adapted to pre-assessed risks for each ESP, controls and inspects equipment and its safety accessories according to current inspection plans and procedures, and recommends the nature and dates of preventive interventions for maintenance or replacement.",
+          "activities": [
+            "Ensure compliance with regulatory requirements for pressure equipment",
+            "Establish inspection plans adapted to pre-assessed risks for each ESP",
+            "Control and inspect equipment, as well as its safety accessories, according to current inspection plans and procedures",
+            "Recommend the nature and dates of preventive interventions for maintenance or replacement",
+            "Verify compliance, with respect to regulations, codes, and standards, of equipment upon commissioning and during repair and modification interventions",
+            "Organize and coordinate expertise on faulty or critical equipment",
+            "Define new operating conditions for equipment for which an evolution has been observed",
+            "Develop and implement monitoring plans for equipment for which we have experience feedback justifying it",
+            "Be the contact person for DEEC in the field of pressure equipment",
+            "Identify and respond to training and refresher needs of personnel",
+            "Propose to Management decisions on non-return to service or shutdown of equipment",
+            "Ensure continuous improvement of inspection plans to take into account changes in regulations, standards, and experience feedback"
+          ]
+        },
+        "service3": {
+          "title": "Environment Department",
+          "description": "Assessment of environmental impacts, integration of environmental dimension in projects, regulatory compliance, and waste management",
+          "details": "The Environment Department assesses environmental impacts related to our activities and implements a program to control these impacts at a level compliant with current regulations. It ensures the integration of the environmental dimension in projects from the design stage, participates in prevention plans before work to identify and control potential impacts, and verifies compliance of our activities' impacts with environmental code prescriptions.",
+          "activities": [
+            "Assess environmental impacts related to our activities and implement a program to control these impacts at a level compliant with current regulations",
+            "Ensure the integration of the environmental dimension in projects from the design stage",
+            "Participate in prevention plans before work to identify and control potential impacts of these on the environment",
+            "Verify compliance of our activities' impacts with environmental code prescriptions, particularly atmospheric emissions, liquid discharges, and noise",
+            "Ensure the cleanliness of premises and plant units as well as its facade",
+            "Ensure waste sorting with regular awareness-raising among employees",
+            "Keep statistics on environmental impacts up to date",
+            "Conduct emergency simulation exercises, including marine pollution, soil pollution by hydrocarbon spills"
+          ]
+        },
+        "service4": {
+          "title": "Security Department",
+          "description": "Permanent surveillance of the plant, access management, control of entries/exits, threat assessment, and coordination with defense and security forces",
+          "details": "The Security Department ensures permanent surveillance of the plant with video surveillance, manages the access system to the refinery and all premises identified as sensitive, controls equipment entries and exits according to current procedures, and assesses threats of malicious acts against personnel or SAR assets.",
+          "activities": [
+            "Ensure permanent surveillance of the plant with video surveillance",
+            "Manage the access system to the refinery and all premises identified as sensitive",
+            "Control equipment entries and exits according to current procedures",
+            "Assess threats of malicious acts against personnel or SAR assets",
+            "Raise awareness among organic personnel and subcontractors on security risks",
+            "Ensure the interface between SAR and defense and security forces for risk management",
+            "Conduct simulation exercises, in relation with FDS, of emergency situations including terrorist attack, hostage-taking, etc."
+          ]
+        }
+      }
+    },
+    "laboratory": {
+      "sectionTitle": "Laboratory",
+      "title": "Analysis Laboratory",
+      "accreditation": "Accredited ISO 17025:2017 by SOAC",
+      "description1": "SAR's laboratory is under the supervision of the Quality, Health, Safety and Environment Directorate. It builds on long-standing experience in petroleum product analysis.",
+      "description2": "The African Refining Company laboratory uses state-of-the-art equipment to deliver a wide range of analyses in line with national and international specifications.",
+      "description3": "The laboratory's objective is to provide reliable results within controlled timeframes, serving the refinery and its clients at national and sub-regional levels.",
+      "externalServices": {
+        "title": "Analysis Services for External Companies",
+        "subtitle": "Commercial services available",
+        "description": "Quality analysis services for your petroleum products.",
+        "commercialBadge": "Commercial service available"
+      },
+      "butane": {
+        "title": "Butane",
+        "description": "Compliance analysis of butane for commercialization."
+      },
+      "essenceLeger": {
+        "title": "Light Gasoline",
+        "description": "Complete quality control of light gasoline."
+      },
+      "essenceOrdinaire": {
+        "title": "Regular Gasoline",
+        "description": "Analysis and certification of regular gasoline."
+      },
+      "nafta": {
+        "title": "Nafta",
+        "description": "Nafta analysis for petrochemical use."
+      },
+      "jetFuel": {
+        "title": "Jet Fuel",
+        "description": "Quality control of Jet A-1 jet fuel."
+      },
+      "oil": {
+        "title": "Oil",
+        "description": "Analysis of oils and heavy petroleum products."
+      }
+    },
+    "audit": {
+      "sectionTitle": "Audit & Compliance",
+      "badge": "Audit & Compliance",
+      "title": "Audit and Compliance Directorate",
+      "description": "Our Audit and Compliance Directorate (DAC) assesses risks and rigorously applies international standards to guarantee operational excellence.",
+      "point1": "Application of ISO standards",
+      "point2": "SYSCOHADA compliance",
+      "point3": "Continuous risk assessment",
+      "point4": "Regular internal and external audits",
+      "exercises": {
+        "title": "Security Exercises",
+        "poi": {
+          "title": "Internal Operations Plan (POI)",
+          "description": "Regular exercises with the National Navy and emergency services"
+        },
+        "pollution": {
+          "title": "Pollution control",
+          "description": "Partnership with Haasmar and DEEC for environmental protection"
+        }
+      }
+    },
+    "rse": {
+      "sectionTitle": "Social Responsibility",
+      "skills": {
+        "title": "Skills development",
+        "description": "SAR invests in education and training: support for schools and universities, continuous training and career development for its employees."
+      },
+      "health": {
+        "title": "Health and safety",
+        "description": "SAR places health and safety at the heart of its priorities: accident prevention and health initiatives for employees and communities."
+      },
+      "environment": {
+        "title": "Environmental protection",
+        "description": "SAR is committed to responsible refining: impact management, regulatory compliance and environmental risk prevention."
+      },
+      "social": {
+        "title": "Social Actions",
+        "description": "SAR acts in solidarity with communities: support in times of crisis, local initiatives and quality of life for its employees."
+      },
+      "discoverMore": "Discover our actions"
+    }
+  },
+  "language": {
+    "select": "Select language",
+    "french": "French",
+    "english": "English"
+  },
+  "actualite": {
+    "sectionLabel": "News",
+    "hero": {
+      "title": "News",
+      "subtitle": "Stay informed about the latest news, achievements and events of the African Refining Company"
+    },
+    "loading": "Loading news...",
+    "error": "Error",
+    "retry": "Retry",
+    "noNews": "No news available",
+    "noResults": "No news found for \"{query}\"",
+    "company": "Company",
+    "share": "Share",
+    "linkCopied": "Link copied!",
+    "copyLink": "Copy link",
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "viewLinkedInPost": "View LinkedIn post",
+    "openOnLinkedIn": "Open on LinkedIn",
+    "imageAlt": "News image",
+    "searchPlaceholder": "Search for news...",
+    "resultsCount": "{count, plural, =0 {No results found} =1 {1 result found} other {# results found}}",
+    "loadMore": "Load more news",
+    "errors": {
+      "fetchError": "Error fetching news",
+      "loadError": "Unable to load news. Please try again later.",
+      "serverError": "Server is not available. Please check your connection."
+    }
+  },
+  "mai": {
+    "messages": {
+      "message1": "Hello! 👋 I'm Mai, delighted to welcome you to the SAR website!",
+      "message2": "I am your virtual assistant and I would be very happy to present our beautiful company to you. 😊",
+      "message3": "Did you know that SAR stands for African Refining Company? We are proud to be the oldest refinery in West Africa!",
+      "message4": "Let me tell you our story: it all began in 1961. Our refinery started on October 31, 1963 and was inaugurated on January 27, 1964 by President Léopold Sédar Senghor. It's a beautiful story, isn't it?",
+      "message5": "Our mission is very important: we ensure a regular supply of the Senegalese market with quality petroleum products at the best cost, to contribute to our country's energy security.",
+      "message6": "I am proud to tell you that we are an essential player in Senegal's energy security and that we actively contribute to the country's economic and social transformations.",
+      "message7": "Our facilities are impressive! They extend over 32 hectares in Mbao, near Dakar, and we have a storage capacity of 330,000 m³ for crude oil.",
+      "message8": "It's incredible to see our evolution: we went from 600,000 tons per year in 1963 to 1.5 million tons per year today!",
+      "message9": "We refine crude oil to produce a complete range of products: butane gas, super and regular gasoline, kerosene, lamp oil, gasoil, diesel oil and fuel oil.",
+      "message10": "Gasoil represents the largest share of our production. We also export to countries in the sub-region, mainly Mali, which makes us very proud!",
+      "message11": "I am happy to introduce you to our current General Manager: Mamadou Abib Diop, a process engineering engineer, appointed in May 2024.",
+      "message12": "Our Chairman of the Board of Directors is Adama Faye, a management professional, appointed on September 17, 2025. He brings his management expertise to the energy sector.",
+      "message13": "Our refining process is fascinating! It includes three main units: atmospheric distillation, vacuum distillation and catalytic reforming.",
+      "message14": "We also have a highly specialized Mérox unit that treats kerosene to produce Jet A-1 jet fuel, compliant with international civil aviation standards.",
+      "message15": "Our quality control laboratory is certified ISO 17025:2017 and guarantees the compliance of all our products. Quality is our priority!",
+      "message16": "We are very proud of our certifications: ISO 9001 (Quality), ISO 14001 (Environment) and ISO 45001 (Occupational Health and Safety).",
+      "message17": "Our values are at the heart of everything we do: Safety, Integrity and Ethics, Teamwork, Sense of Responsibility and Performance.",
+      "message18": "Safety is our absolute priority! We regularly organize emergency and pollution simulation exercises to always be ready.",
+      "message19": "We work closely with the National Navy, HAASMAR and DEEC to ensure the security of our facilities. It's teamwork!",
+      "message20": "One of our exciting challenges is to adapt our facilities to refine Senegalese crude from the Sangomar field. It's an ambitious project!",
+      "message21": "We also carry out beautiful corporate social responsibility (CSR) actions to support local communities and education. It's important to us.",
+      "message22": "Our future vision is to valorize Sangomar oil with the support of public authorities to increase the country's energy autonomy.",
+      "message23": "The 'SAR 2' expansion project is very exciting! It aims to increase our capacity to 5.5 million tons per year and diversify into petrochemicals.",
+      "message24": "We are under the supervision of the Ministry of Energy, Petroleum and Mines and collaborate with PETROSEN and COS-Petrogaz.",
+      "message25": "Thank you very much for listening to me! 😊 I'm Mai and I wish you an excellent visit to our website. Feel free to explore all our sections, there are so many interesting things to discover! Have a great visit! 🚀"
+    },
+    "closeButton": "Close"
+  },
+  "tenders": {
+    "title": "Tenders",
+    "subtitle": "Browse our business opportunities and submit your offers to participate in SAR projects",
+    "publicMarkets": "Call for Tenders",
+    "tabs": {
+      "active": "Active tenders",
+      "closed": "Closed"
+    },
+    "urgent": "Urgent",
+    "estimatedBudget": "Estimated budget",
+    "deadline": "Deadline",
+    "publishedOn": "Published on",
+    "documentsToDownload": "Documents to download",
+    "daysRemaining": "days remaining",
+    "deadlinePassed": "Deadline passed",
+    "submitOffer": "Submit an offer",
+    "noActiveTenders": "No active tenders at the moment",
+    "submitSuccess": "Your offer has been submitted successfully.",
+    "submitError": "An error occurred while submitting. Please try again.",
+    "companyNamePlaceholder": "Company name",
+    "contactNamePlaceholder": "Contact name",
+    "emailPlaceholder": "Email",
+    "phonePlaceholder": "Phone",
+    "uploadDocumentsLabel": "Submission documents (multiple files allowed)",
+    "submitting": "Submitting...",
+    "modalIntro": "Fill in the information below to submit your offer for this tender.",
+    "cancel": "Cancel",
+    "selectFilesLabel": "Select files",
+    "noFilesSelected": "No files selected yet.",
+    "noFilesSelectedError": "Please select at least one file before submitting.",
+    "howToSubmit": {
+      "title": "How to submit an offer",
+      "step1": {
+        "title": "Download the documents",
+        "description": "Review and download all documents related to the tender"
+      },
+      "step2": {
+        "title": "Prepare your file",
+        "description": "Compile your file according to the requirements of the specifications"
+      },
+      "step3": {
+        "title": "Submit before the deadline",
+        "description": "Submit your offer physically or electronically before the deadline"
+      },
+      "step4": {
+        "title": "Follow the evaluation",
+        "description": "Results will be communicated after evaluation of offers"
+      },
+      "contact": "Contact:",
+      "contactText": "For any questions regarding tenders, contact our public markets department at",
+      "contactPhone": "or at"
+    },
+    "categories": {
+      "equipment": "Equipment",
+      "services": "Services",
+      "supplies": "Supplies",
+      "works": "Works"
+    },
+    "tenderData": {
+      "tender1": {
+        "title": "Supply of industrial safety equipment",
+        "description": "Tender for the supply of individual and collective protection equipment for refining facilities. Includes helmets, gloves, fireproof suits, gas detectors, etc."
+      },
+      "tender2": {
+        "title": "Maintenance of distillation facilities",
+        "description": "Preventive and corrective maintenance contract for atmospheric and vacuum distillation units. Contract duration: 24 months with possibility of renewal."
+      },
+      "tender3": {
+        "title": "Supply of chemicals for treatment",
+        "description": "Supply of chemicals for Merox and catalytic reforming treatment units. Estimated annual quantities with monthly deliveries."
+      },
+      "tender4": {
+        "title": "Construction of a new 50,000 m³ storage tank",
+        "description": "Design, construction and commissioning of a 50,000 m³ crude oil storage tank with all auxiliary equipment (pumps, valves, instrumentation)."
+      },
+      "tender5": {
+        "title": "Energy audit of facilities",
+        "description": "Conducting a complete energy audit of the refinery with optimization recommendations and action plan for energy consumption reduction."
+      }
+    }
+  },
+  "organigram": {
+    "title": "SAR Organizational Chart",
+    "subtitle": "",
+    "expandCollapse": "Use the buttons to expand/collapse the organizational structure",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "titles": {
+      "directorGeneral": "General Manager",
+      "executiveDirectorOperations": "Executive Director Operations",
+      "directorRefining": "Refining Director",
+      "directorSafetyEnvironment": "Safety & Environment Director",
+      "directorMaintenance": "Maintenance Director",
+      "director": "Director",
+      "executiveDirectorSupport": "Executive Director Support",
+      "directorHumanResources": "Human Resources Director",
+      "directorFinancial": "Financial Director",
+      "directorInformationSystems": "Information Systems Director",
+      "assistantDirectorGeneral": "Assistant General Manager",
+      "manager": "Manager",
+      "directorTechnical": "Technical Director",
+      "directorQHSE": "QHSE Director",
+      "directorCommercialMarketing": "Commercial and Marketing Director",
+      "directorFinancialAccounting": "Financial and Accounting Director",
+      "directorInformationSystemsTNI": "Information Systems and TNI Director",
+      "directorStrategy": "Strategy Director"
+    },
+    "departments": {
+      "generalManagement": "General Management",
+      "operations": "Operations",
+      "production": "Production",
+      "hse": "HSE",
+      "maintenance": "Maintenance",
+      "department": "Department",
+      "support": "Support",
+      "hr": "HR",
+      "finance": "Finance",
+      "it": "IT",
+      "technical": "Technical",
+      "qhse": "QHSE",
+      "commercial": "Commercial and Marketing",
+      "strategy": "Strategy"
+    }
+  },
+  "partnership": {
+    "title": "Partnership / Supplier Accreditation Request",
+    "subtitle": "Become a SAR partner and offer your products and services for our projects",
+    "information": {
+      "title": "Required Information",
+      "steps": {
+        "companyInfo": {
+          "title": "General Information",
+          "description": "Company name, legal form, registration number and company contact details"
+        },
+        "contactInfo": {
+          "title": "Commercial Contact",
+          "description": "Main contact person for commercial relationship with SAR"
+        },
+        "services": {
+          "title": "Products & Services",
+          "description": "Detailed description of goods or services offered, capabilities and references"
+        },
+        "documents": {
+          "title": "Documents",
+          "description": "Statutes, certificates, client references and other required documents"
+        }
+      }
+    },
+    "form": {
+      "title": "Accreditation Request Form",
+      "description": "Please fill in all required fields (*) and attach the required documents",
+      "requiredFields": "Required fields",
+      "submit": "Submit request",
+      "sections": {
+        "companyInfo": "1. General company information",
+        "contactInfo": "2. Contact details for commercial relationship",
+        "services": "3. Description of goods or services offered",
+        "documents": "4. Documents to provide"
+      },
+      "fields": {
+        "companyName": "Company name / Trade name",
+        "legalForm": "Legal form",
+        "registrationNumber": "Commercial registration number",
+        "address": "Full address",
+        "phone": "Phone",
+        "email": "Email",
+        "website": "Website",
+        "legalRepresentative": "Legal representative (name, position)",
+        "contactName": "Main contact",
+        "contactPhone": "Direct phone",
+        "contactEmail": "Email",
+        "category": "Category (supplies, services, maintenance, logistics, etc.)",
+        "description": "Detailed description of products or services",
+        "capabilities": "Technical capabilities",
+        "references": "Relevant experience and references",
+        "certifications": "Quality certifications (ISO, safety, etc.)"
+      },
+      "categories": {
+        "supplies": "Supplies",
+        "services": "Services",
+        "maintenance": "Maintenance",
+        "logistics": "Logistics",
+        "equipment": "Equipment",
+        "works": "Works",
+        "other": "Other"
+      },
+      "placeholders": {
+        "companyName": "Ex: SAR Services Senegal",
+        "legalForm": "Ex: SA, SARL, SAS",
+        "registrationNumber": "Ex: SN DKR 2024 A 12345",
+        "address": "Ex: 15 Boulevard de la République, Dakar",
+        "phone": "Ex: +221 33 849 05 05",
+        "email": "Ex: contact@company.sn",
+        "website": "Ex: https://www.company.sn",
+        "legalRepresentative": "Ex: Mr. John DOE, General Manager",
+        "contactName": "Ex: Mr. Amadou DIOUF",
+        "contactPhone": "Ex: +221 77 123 45 67",
+        "contactEmail": "Ex: a.diouf@company.sn",
+        "category": "Select a category",
+        "description": "Describe in detail your products or services...",
+        "capabilities": "Describe your technical and operational capabilities...",
+        "references": "List your main client references...",
+        "certifications": "Ex: ISO 9001, ISO 14001, etc."
+      },
+      "documents": {
+        "description": "Attach required documents in PDF or Word format (max size: 10 MB per file)",
+        "selectFiles": "Select files",
+        "list": {
+          "statutes": "Company statutes",
+          "registration": "Registration certificate",
+          "tax": "Tax compliance certificate",
+          "references": "Client references / Capacity certificates",
+          "catalog": "Products / services catalog",
+          "insurance": "Insurance / Quality certificates"
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "email": "Email",
+      "phone": "Phone"
+    }
+  },
+  "rse": {
+    "title": "Corporate Social Responsibility",
+    "sectionLabel": "Our Social Actions",
+    "description": "SAR is actively committed to social and community actions to contribute to the sustainable development of the region. Discover our initiatives in education, health, environment and community development.",
+    "categories": {
+      "education": "Education",
+      "sante": "Health",
+      "environnement": "Environment",
+      "communautaire": "Community"
+    },
+    "paginationPrevious": "Previous",
+    "paginationNext": "Next",
+    "paginationPage": "Page"
+  }
+}
+
