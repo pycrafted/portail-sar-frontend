@@ -58,7 +58,7 @@ const getOrgData = (tTitles: any, tDepartments: any): Director => ({
       ],
     },
     {
-      name: "Mme Fall",
+      name: "Oumy Fall",
       titleKey: "directorStrategy",
       departmentKey: "strategy",
       photo: "/placeholder.svg",
@@ -361,7 +361,7 @@ function DirectorCard({ director, level = 0 }: { director: Director; level?: num
                 // Responsive : 1 colonne sur mobile très petit, 2 sur mobile, puis selon le niveau
                 let gridCols = ""
                 if (level === 0) {
-                  // Pour le DG : 3 colonnes (Daouda, Souleymane, Mme Fall) - 1 sur mobile très petit
+                  // Pour le DG : 3 colonnes (Daouda, Souleymane, Oumy Fall) - 1 sur mobile très petit
                   gridCols = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
                 } else if (level === 1) {
                   // Pour les N-1 : 3 colonnes (3 subordonnés chacun) - 1 sur mobile, 2 sur tablette, 3 sur desktop

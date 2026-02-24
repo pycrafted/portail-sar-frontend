@@ -94,7 +94,7 @@ export default function DemandeAgrementPage() {
       <section className="pt-24 pb-8 bg-white relative overflow-hidden" ref={ref}>
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('information.title')} />
+            <SectionLabel title={t('information.title')} size="small" />
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">

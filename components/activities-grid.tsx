@@ -36,7 +36,7 @@ function CircularActivityCard({ activity, index, t, locale, daysWithoutAccident 
         initial={{ opacity: 0, scale: 0.5, y: 50, rotateY: -15 }}
         whileInView={{ opacity: 1, scale: 1, y: 0, rotateY: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: index * 0.15, type: "spring", bounce: 0.5 }}
+        transition={{ duration: 2, delay: index * 0.3, type: "spring", bounce: 0.08 }}
         whileHover={{ y: -8 }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -129,7 +129,7 @@ function CircularActivityCard({ activity, index, t, locale, daysWithoutAccident 
           height: isHovered ? "auto" : 0,
           y: isHovered ? 0 : -10,
         }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        transition={{ duration: 1.4, ease: "easeOut" }}
       >
         <motion.p 
           className="text-muted-foreground text-xs sm:text-sm leading-relaxed px-2"
@@ -232,7 +232,7 @@ export default function ActivitiesGrid() {
 
       <div className="px-2 sm:px-4 lg:px-6">
         <div className="max-w-[98%] mx-auto relative z-10">
-          <SectionLabel title={t('title')} />
+          <SectionLabel title={t('title')} size="small" />
         </div>
       </div>
       <div className="w-full px-2 sm:px-4 lg:px-6 relative z-10">

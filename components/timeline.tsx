@@ -1,6 +1,6 @@
 "use client"
 
-import { Calendar, ChevronLeft, ChevronRight, Sparkles } from "lucide-react"
+import { Calendar, ChevronLeft, ChevronRight, Flame } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { useState, useEffect } from "react"
@@ -118,7 +118,7 @@ export default function Timeline() {
 
       <div className="px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="max-w-[98%] mx-auto">
-          <SectionLabel title={t('title')} />
+          <SectionLabel title={t('title')} size="small" />
         </div>
       </div>
 
@@ -222,7 +222,7 @@ export default function Timeline() {
 
                           {/* Decorative Corner */}
                           <div className="absolute top-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                            <Sparkles className="w-8 h-8 text-accent" />
+                            <Flame className="w-8 h-8 text-accent" />
                           </div>
 
                           {/* Content */}
@@ -268,30 +268,30 @@ export default function Timeline() {
               </AnimatePresence>
             </div>
 
-            {/* Navigation Arrows - Left */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 md:-translate-x-16 lg:-translate-x-20 xl:-translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
-              onClick={prevSlide}
-              aria-label="Précédent"
-            >
-              <ChevronLeft className="h-6 w-6 md:h-7 md:w-7 lg:h-8 lg:w-8 group-hover:scale-110 transition-transform" />
-            </Button>
+            {/* Flèches desktop : masquées en dessous de md */}
+            <div className="absolute inset-0 hidden md:block pointer-events-none">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="pointer-events-auto absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 md:-translate-x-16 lg:-translate-x-20 xl:-translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
+                onClick={prevSlide}
+                aria-label="Précédent"
+              >
+                <ChevronLeft className="h-6 w-6 md:h-7 md:w-7 lg:h-8 lg:w-8 group-hover:scale-110 transition-transform" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="pointer-events-auto absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 md:translate-x-16 lg:translate-x-20 xl:translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
+                onClick={nextSlide}
+                aria-label="Suivant"
+              >
+                <ChevronRight className="h-6 w-6 md:h-7 md:w-7 lg:h-8 lg:w-8 group-hover:scale-110 transition-transform" />
+              </Button>
+            </div>
 
-            {/* Navigation Arrows - Right */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 md:translate-x-16 lg:translate-x-20 xl:translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
-              onClick={nextSlide}
-              aria-label="Suivant"
-            >
-              <ChevronRight className="h-6 w-6 md:h-7 md:w-7 lg:h-8 lg:w-8 group-hover:scale-110 transition-transform" />
-            </Button>
-            
-            {/* Mobile Navigation */}
-            <div className="flex sm:hidden justify-center gap-4 mt-12 mb-4">
+            {/* Navigation mobile : visible uniquement en dessous de md */}
+            <div className="flex md:hidden justify-center gap-4 mt-12 mb-4">
               <Button
                 variant="ghost"
                 size="icon"

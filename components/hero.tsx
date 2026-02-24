@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import Image from "next/image"
+import { useTranslations } from "next-intl"
+import StatsBanner from "@/components/stats-banner"
 import { useLoading } from "@/components/loading-context"
 
 function AnimatedCounter({ end, duration = 2, suffix = "" }: { end: number; duration?: number; suffix?: string }) {
@@ -57,9 +59,14 @@ const backgroundImages = [
   "/3.jpeg",
   "/4.png",
 ]
+interface HeroProps {
+  latestNews: { title: string }[]
+  loadingNews: boolean
+}
 
-export default function Hero() {
+export default function Hero({ latestNews, loadingNews }: HeroProps) {
   const { isLoaded } = useLoading()
+  const tStats = useTranslations("statsBanner")
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [particles, setParticles] = useState<ParticleConfig[]>([])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
@@ -110,7 +117,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className={`relative min-h-[calc(60vh+100px)] sm:min-h-[calc(55vh+100px)] md:min-h-[calc(60vh+100px)] flex items-center justify-start overflow-hidden ${isLoaded ? 'bg-gradient-to-br from-primary via-primary/95 to-primary/90' : 'bg-black'}`}>
+    <section className={`relative min-h-[40vh] sm:min-h-[50vh] md:min-h-[55vh] lg:min-h-[calc(60vh+80px)] flex items-center justify-start overflow-hidden ${isLoaded ? 'bg-gradient-to-br from-primary via-primary/95 to-primary/90' : 'bg-black'}`}>
       {/* Background carousel avec transition tranche par tranche */}
       {isLoaded && (
       <div className="absolute inset-0 z-0">
@@ -204,16 +211,21 @@ export default function Hero() {
         
         {/* Overlay for text readability - très léger */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/10 to-primary/20" />
-        
-        {/* Indicateurs de progression du carousel */}
-        <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+      </div>
+      )}
+
+      {/* Card certificat supprimée à la demande */}
+
+      {/* Indicateurs de progression du carousel (points en bas au centre) */}
+      {isLoaded && (
+        <div className="absolute bottom-3 sm:bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 flex gap-1.5 sm:gap-2">
           {backgroundImages.map((_, index) => (
             <motion.button
               key={index}
-              className={`h-2 rounded-full transition-all ${
+              className={`h-1.5 sm:h-2 rounded-full transition-all ${
                 index === currentImageIndex 
-                  ? "w-8 bg-white" 
-                  : "w-2 bg-white/40 hover:bg-white/60"
+                  ? "w-6 sm:w-8 bg-white" 
+                  : "w-1.5 sm:w-2 bg-white/40 hover:bg-white/60"
               }`}
               onClick={() => {
                 setIsTransitioning(true)
@@ -236,7 +248,6 @@ export default function Hero() {
             </motion.button>
           ))}
         </div>
-      </div>
       )}
 
 
@@ -269,6 +280,27 @@ export default function Hero() {
           />
         ))}
       </div>
+
+      {/* Bande \"Actus SAR\" intégrée au hero, en bas, pleine largeur */}
+      {isLoaded && (
+        <div className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
+          <div className="bg-[#1e3a5f]/40 text-white pointer-events-auto overflow-hidden">
+            {loadingNews ? (
+              <div className="py-2 sm:py-3 md:py-4 text-center">
+                <p className="text-white/80 text-xs sm:text-sm">
+                  {tStats("loadingNews")}
+                </p>
+              </div>
+            ) : latestNews.length > 0 ? (
+              <StatsBanner
+                news={latestNews}
+                speed={40}
+                direction="right"
+              />
+            ) : null}
+          </div>
+        </div>
+      )}
 
     </section>
   )

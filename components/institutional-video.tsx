@@ -358,31 +358,46 @@ export default function InstitutionalVideo() {
   }
 
   return (
-    <section ref={ref} className="pt-12 pb-24 bg-white overflow-hidden">
-      <div className="px-2 sm:px-4 lg:px-6">
-        <div className="max-w-[98%] mx-auto">
+    <section ref={ref} className="pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-12 sm:pb-16 md:pb-20 lg:pb-24 bg-white overflow-hidden">
+      <div className="px-3 sm:px-4 md:px-5 lg:px-6">
+        <div className="max-w-full sm:max-w-[98%] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <SectionLabel
-              title={t('sectionTitle')}
-            />
+            {/* Étiquette alternative pour la section Vidéos */}
+            <div className="mb-6 sm:mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shadow-sm">
+                    <Play className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/80 font-semibold">
+                      Médias
+                    </p>
+                    <h2 className="text-base sm:text-xl md:text-2xl font-bold text-gray-900 leading-snug">
+                      {t('sectionTitle')}
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
 
-      <div className="px-2 sm:px-4 lg:px-6">
-        <div className="max-w-[98%] mx-auto">
+      <div className="px-3 sm:px-4 md:px-5 lg:px-6">
+        <div className="max-w-full sm:max-w-[98%] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div 
-              className="grid grid-cols-1 gap-6" 
-              style={gridStyle}
+              className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-0 sm:gap-4 md:gap-5 lg:gap-6" 
+              style={isMobile ? {} : gridStyle}
             >
               {/* Featured Video - Main ou fallback si YouTube bloqué */}
               <motion.div
@@ -390,10 +405,10 @@ export default function InstitutionalVideo() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="order-2 lg:order-1"
+                className="order-2 lg:order-1 min-w-0 -mt-8 sm:mt-0"
                 ref={videoRef}
               >
-                <div className="relative h-[252px] sm:h-[352px] md:h-[452px] lg:h-[524px] rounded-xl sm:rounded-2xl overflow-hidden group bg-black">
+                <div className="relative w-full aspect-video min-h-[200px] sm:min-h-[280px] md:min-h-[320px] rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden group bg-black">
                   {/* Vidéo YouTube */}
                   <div 
                     className="absolute inset-0 w-full h-full" 
@@ -409,11 +424,14 @@ export default function InstitutionalVideo() {
               </motion.div>
 
               {/* Other Videos - Sidebar */}
-              <div className="relative order-1 lg:order-2">
+              <div className="relative order-1 lg:order-2 min-w-0 flex flex-col">
                 {/* Conteneur unifié pour toutes les cards */}
-                <div className="bg-white overflow-hidden h-[252px] sm:h-[352px] md:h-[452px] lg:h-[524px] overflow-x-auto lg:overflow-y-scroll pb-4" style={{ scrollbarWidth: 'thin', scrollbarColor: '#cbd5e1 #f1f5f9' }}>
+                <div 
+                  className="bg-white overflow-hidden lg:h-full min-h-[140px] sm:min-h-[180px] overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto pb-0 sm:pb-3 lg:pb-4 snap-x lg:snap-none scrollbar-thin"
+                  style={{ scrollbarWidth: 'thin', scrollbarColor: '#cbd5e1 #f1f5f9' }}
+                >
                   {isMobile ? (
-                    <div className="flex flex-row p-4 space-x-4">
+                    <div className="flex flex-row pt-3 px-3 pb-0 sm:p-4 gap-3 sm:gap-4 lg:gap-0 lg:flex-col lg:space-y-3">
                       {otherVideos.map((video, index) => {
                         return (
                           <motion.div
@@ -435,18 +453,18 @@ export default function InstitutionalVideo() {
                       setFeaturedIndex(newIndex)
                       // La vidéo se lancera automatiquement si la section est visible
                     }}
-                    className="relative h-[63px] sm:h-[88px] md:h-[113px] w-[280px] sm:w-[320px] lg:w-full lg:h-[131px] rounded-lg overflow-hidden group cursor-pointer flex-shrink-0"
+                    className="relative h-[72px] sm:h-[88px] w-[260px] min-w-[260px] sm:w-[300px] sm:min-w-[300px] md:min-w-[320px] lg:w-full lg:min-w-0 lg:h-[120px] xl:h-[131px] rounded-lg overflow-hidden group cursor-pointer flex-shrink-0 snap-start"
                   >
                     {/* Layout flex avec image à gauche ou fallback YouTube bloqué */}
-                    <div className="relative z-10 h-full flex items-center gap-3 p-2 sm:p-3">
+                    <div className="relative z-10 h-full flex items-center gap-2 sm:gap-3 p-2 sm:p-3">
                       {/* Thumbnail vidéo à gauche */}
-                      <div className="relative flex-shrink-0 w-[112px] sm:w-[156px] md:w-[201px] lg:w-[168px] h-full rounded-lg overflow-hidden bg-black">
+                      <div className="relative flex-shrink-0 w-[100px] sm:w-[120px] md:w-[140px] lg:w-[168px] h-full rounded-md sm:rounded-lg overflow-hidden bg-black">
                         <Image
                           src={video.thumbnail}
                           alt={t(`videos.${video.videoKey}.title`)}
                           fill
                           className="object-cover group-hover:scale-110 transition-transform duration-300"
-                          sizes="(max-width: 640px) 112px, (max-width: 768px) 156px, (max-width: 1024px) 201px, 168px"
+                          sizes="(max-width: 640px) 100px, (max-width: 768px) 120px, (max-width: 1024px) 140px, 168px"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement
                             target.src = '/media/generique.jpg'
@@ -500,7 +518,7 @@ export default function InstitutionalVideo() {
                       })}
                     </div>
                   ) : (
-                      <div className="flex lg:flex-col flex-row lg:space-y-0 space-x-4 lg:space-x-0 pb-2">
+                      <div className="flex lg:flex-col flex-row gap-3 sm:gap-4 lg:gap-3 lg:space-y-0 lg:pr-1 pb-2">
                         {otherVideos.map((video, index) => {
                           return (
                           <motion.div
@@ -521,12 +539,12 @@ export default function InstitutionalVideo() {
                                 setFeaturedIndex(newIndex)
                                 // La vidéo se lancera automatiquement si la section est visible
                               }}
-                              className="relative h-[63px] sm:h-[88px] md:h-[113px] w-[280px] sm:w-[320px] lg:w-full lg:h-[131px] group cursor-pointer flex-shrink-0 hover:bg-gray-50 transition-colors duration-200"
+                              className="relative h-[72px] sm:h-[88px] lg:h-[120px] xl:h-[131px] w-[260px] min-w-[260px] sm:w-[300px] sm:min-w-[300px] md:min-w-[320px] lg:w-full lg:min-w-0 group cursor-pointer flex-shrink-0 lg:flex-shrink hover:bg-gray-50 transition-colors duration-200 rounded-lg overflow-hidden"
                             >
                               {/* Layout flex avec image à gauche ou fallback YouTube bloqué */}
-                              <div className="relative z-10 h-full flex items-center gap-3 p-3 sm:p-4">
+                              <div className="relative z-10 h-full flex items-center gap-2 sm:gap-3 p-2 sm:p-3 lg:p-3">
                                 {/* Thumbnail vidéo à gauche */}
-                                <div className="relative flex-shrink-0 w-[112px] sm:w-[156px] md:w-[201px] lg:w-[168px] h-full rounded-lg overflow-hidden bg-black">
+                                <div className="relative flex-shrink-0 w-[100px] sm:w-[120px] lg:w-[168px] h-full rounded-md sm:rounded-lg overflow-hidden bg-black">
                                   <Image
                                     src={video.thumbnail}
                                     alt={t(`videos.${video.videoKey}.title`)}
@@ -536,7 +554,7 @@ export default function InstitutionalVideo() {
                                       target.src = '/media/generique.jpg'
                                     }}
                                     className="object-cover group-hover:scale-110 transition-transform duration-300"
-                                    sizes="(max-width: 640px) 112px, (max-width: 768px) 156px, (max-width: 1024px) 201px, 168px"
+                                    sizes="(max-width: 640px) 100px, (max-width: 768px) 120px, (max-width: 1024px) 140px, 168px"
                                   />
                                   <motion.div
                                     className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"

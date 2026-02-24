@@ -253,10 +253,14 @@ export default function ActivitesPage() {
   ]
 
   return (
-    <main className="pt-20">
+    <main className="pt-16 sm:pt-20 bg-white overflow-x-hidden">
       {/* Produits Finis – 8 produits de la SAR */}
-      <section id="products" className="pt-10 sm:pt-12 pb-24 bg-white relative overflow-hidden scroll-mt-24" ref={ref2}>
-        <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
+      <section
+        id="products"
+        className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
+        ref={ref2}
+      >
+        <div className="max-w-[98%] mx-auto px-3 sm:px-4 md:px-6 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <motion.div
               initial={{ opacity: 0, y: -30 }}
@@ -268,7 +272,7 @@ export default function ActivitesPage() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12">
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12">
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
             {finalProducts.map((product, index) => {
               const Icon = product.icon
@@ -388,7 +392,11 @@ export default function ActivitesPage() {
       </section>
 
       {/* Processus de Raffinage - Schéma Interactif */}
-      <section id="refining" className="py-24 bg-white relative overflow-hidden" ref={ref}>
+      <section
+        id="refining"
+        className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
+        ref={ref}
+      >
 
         {/* Titre avec animation d'entrée marquée */}
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
@@ -403,21 +411,11 @@ export default function ActivitesPage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12 lg:mt-16">
           {/* Schéma visuel du processus */}
           <div className="relative">
-            {/* Ligne de processus horizontale */}
-            {selectedStep === null && (
-              <motion.div 
-                className="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-accent via-accent/80 to-accent/60 transform -translate-y-1/2 z-0"
-                initial={{ scaleX: 0 }}
-                animate={inView ? { scaleX: 1 } : {}}
-                transition={{ duration: 1, delay: 0.5 }}
-              />
-            )}
-
             {/* Étapes du processus */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 relative z-10">
               {refiningSteps.map((step, index) => {
                 const Icon = step.icon
                 return (
@@ -450,11 +448,6 @@ export default function ActivitesPage() {
                       whileHover={{ opacity: 0.5 }}
                       transition={{ duration: 0.3 }}
                     />
-
-                    {/* Ligne de connexion (mobile) */}
-                    {index < refiningSteps.length - 1 && (
-                      <div className="lg:hidden absolute top-0 left-1/2 w-0.5 h-8 bg-gradient-to-b from-accent to-transparent transform -translate-x-1/2 -translate-y-full" />
-                    )}
 
                     {/* Carte d'étape */}
                     <Card
@@ -592,29 +585,6 @@ export default function ActivitesPage() {
                           </motion.div>
                         )}
 
-                        {/* Flèche de connexion (desktop) */}
-                        {index < refiningSteps.length - 1 && (
-                          <motion.div 
-                            className="hidden lg:block absolute top-1/2 -right-4 w-8 h-0.5 bg-accent z-20"
-                            initial={{ opacity: 0, scaleX: 0 }}
-                            animate={inView ? { opacity: 1, scaleX: 1 } : {}}
-                            transition={{ delay: index * 0.15 + 0.6 }}
-                          >
-                            <motion.div
-                              animate={inView ? {
-                                x: [0, 5, 0]
-                              } : {}}
-                              transition={{
-                                duration: 1.5,
-                                repeat: Number.POSITIVE_INFINITY,
-                                ease: "easeInOut",
-                                delay: index * 0.1
-                              }}
-                            >
-                              <SafeIcon Icon={ArrowRight} className="absolute -right-2 -top-2.5 text-accent" size={20} />
-                            </motion.div>
-                          </motion.div>
-                        )}
                       </CardContent>
                     </Card>
                   </motion.div>
@@ -626,7 +596,11 @@ export default function ActivitesPage() {
       </section>
 
       {/* Sécurité */}
-      <section id="safety" className="pt-0 pb-24 bg-white relative overflow-hidden" ref={ref3}>
+      <section
+        id="safety"
+        className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
+        ref={ref3}
+      >
         {/* Titre avec animation d'entrée marquée */}
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
@@ -641,8 +615,8 @@ export default function ActivitesPage() {
         </div>
 
         {/* Image à gauche avec carte jours sans accident + Services à droite */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12">
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
             {/* Image à gauche avec carte intégrée */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -650,7 +624,7 @@ export default function ActivitesPage() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="relative h-[500px] sm:h-[600px] rounded-xl overflow-hidden shadow-2xl">
+              <div className="relative h-[360px] sm:h-[440px] md:h-[520px] lg:h-[600px] rounded-xl overflow-hidden shadow-2xl">
                 <Image
                   src="/secu.png"
                   alt="Sécurité SAR"
@@ -765,9 +739,13 @@ export default function ActivitesPage() {
       </section>
 
       {/* Laboratoire */}
-      <section id="laboratory" className="pt-0 pb-24 bg-white relative overflow-hidden" ref={ref5}>
+      <section
+        id="laboratory"
+        className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden"
+        ref={ref5}
+      >
         {/* Titre avec animation d'entrée marquée */}
-        <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
+        <div className="max-w-[98%] mx-auto px-3 sm:px-4 md:px-6 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <motion.div
               initial={{ opacity: 0, y: -30 }}
@@ -779,7 +757,7 @@ export default function ActivitesPage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12 lg:mt-16">
           {/* Card principale - Présentation (design aligné sur les cards Sécurité) */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -867,9 +845,9 @@ export default function ActivitesPage() {
       </section>
 
       {/* RSE */}
-      <section className="pt-0 pb-24 bg-white relative overflow-hidden">
+      <section className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden">
         {/* Titre avec animation d'entrée marquée */}
-        <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
+        <div className="max-w-[98%] mx-auto px-3 sm:px-4 md:px-6 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <motion.div
               initial={{ opacity: 0, y: -30 }}
@@ -882,7 +860,7 @@ export default function ActivitesPage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12 lg:mt-16">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Logos des structures sociales à gauche */}
             <motion.div

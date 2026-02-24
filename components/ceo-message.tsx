@@ -24,16 +24,26 @@ ${t('paragraph4')}
 ${t('paragraph5')}`
 
   return (
-    <section ref={ref} className="pt-12 sm:pt-16 md:pt-24 pb-8 sm:pb-12 bg-white overflow-hidden">
+    <section ref={ref} className="pt-6 sm:pt-8 md:pt-12 pb-8 sm:pb-12 bg-white overflow-hidden">
       <div className="px-2 sm:px-4 lg:px-6">
         <div className="max-w-[98%] mx-auto">
-          <SectionLabel title={t('title')} />
+          {/* Nouvelle étiquette plus moderne pour le DG */}
+          <div className="mb-8 sm:mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center rounded-full bg-primary/10 text-primary text-[11px] sm:text-xs font-semibold px-3 py-1 tracking-wide uppercase">
+                  Mot du Directeur général
+                </span>
+              </div>
+              <div className="hidden sm:block flex-1 h-px bg-gradient-to-r from-primary/70 via-primary/20 to-transparent" />
+            </div>
+          </div>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8 lg:gap-12 items-stretch mt-8 sm:mt-12 md:mt-16"
+          className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8 lg:gap-12 items-stretch mt-4 sm:mt-6 md:mt-8"
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}

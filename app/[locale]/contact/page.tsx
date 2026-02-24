@@ -19,18 +19,18 @@ export default function ContactPage() {
   return (
     <main className="pt-20 min-h-screen bg-white">
       {/* Contact Info & Form */}
-      <section className="py-24 bg-white relative overflow-hidden" ref={ref2}>
-        <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
+      <section className="py-10 sm:py-14 md:py-16 lg:py-20 xl:py-24 bg-white relative overflow-hidden" ref={ref2}>
+        <div className="max-w-[98%] mx-auto px-3 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <SectionLabel
               title={t('title')}
             />
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-          <div className="grid lg:grid-cols-3 gap-8 items-stretch">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12 lg:mt-16">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 items-stretch">
             {/* Contact Cards */}
-            <div className="flex flex-col h-full gap-6">
+            <div className="flex flex-col h-full gap-4 sm:gap-6">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView2 ? { opacity: 1, y: 0 } : {}}
@@ -154,7 +154,7 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-2 flex flex-col h-full">
+            <div className="lg:col-span-2 flex flex-col h-full mt-8 lg:mt-0">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView2 ? { opacity: 1, y: 0 } : {}}
@@ -162,13 +162,13 @@ export default function ContactPage() {
                 className="flex-1 flex flex-col"
               >
                 <Card className="border-2 border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 flex-1 flex flex-col">
-                  <CardContent className="p-8 flex-1 flex flex-col">
-                    <h2 className="text-3xl font-bold mb-6">
+                  <CardContent className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
                       {t('sendMessage')}
                     </h2>
 
-                  <form className="space-y-6 flex-1 flex flex-col">
-                    <div className="grid md:grid-cols-2 gap-6">
+                  <form className="space-y-4 sm:space-y-5 md:space-y-6 flex-1 flex flex-col">
+                    <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                       <div>
                         <label className="block text-sm font-medium mb-2">{tForm('firstName')} *</label>
                         <Input placeholder={tForm('firstNamePlaceholder')} required />
@@ -179,7 +179,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
+                    <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                       <div>
                         <label className="block text-sm font-medium mb-2">{tForm('email')} *</label>
                         <Input type="email" placeholder={tForm('emailPlaceholder')} required />
@@ -200,12 +200,12 @@ export default function ContactPage() {
                       <Textarea placeholder={tForm('messagePlaceholder')} rows={8} required className="flex-1" />
                     </div>
 
-                    <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-lg py-6">
+                    <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-base sm:text-lg py-4 sm:py-5">
                       {tForm('send')}
                     </Button>
                   </form>
 
-                  <p className="text-sm text-muted-foreground mt-6 text-center">
+                  <p className="text-sm text-muted-foreground mt-4 sm:mt-6 text-center">
                     * {tForm('requiredFields')}
                   </p>
                   </CardContent>

@@ -20,7 +20,7 @@ export default function LocationsSection() {
     <section className="pt-0 pb-24 bg-white relative overflow-hidden" ref={ref}>
       <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
         <div className="max-w-[98%] mx-auto">
-          <SectionLabel title={t('locations')} />
+          <SectionLabel title={t('locations')} size="small" />
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">

@@ -61,7 +61,7 @@ export default function KeyFiguresSection() {
 
       <div className="px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="max-w-[98%] mx-auto">
-          <SectionLabel title={t('title')} />
+          <SectionLabel title={t('title')} size="small" />
         </div>
       </div>
 

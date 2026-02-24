@@ -99,7 +99,7 @@ export default function RecrutementPage() {
       {/* Offres d'emploi — étiquette + message informatif */}
       <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6 mb-8">
-          <SectionLabel title={t('noPositions.title')} />
+          <SectionLabel title={t('noPositions.title')} size="small" />
         </div>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -131,6 +131,7 @@ export default function RecrutementPage() {
           <div className="max-w-[98%] mx-auto">
             <SectionLabel
               title={tInternships('title')}
+              size="small"
             />
           </div>
         </div>

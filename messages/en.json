@@ -52,7 +52,7 @@
     "loadingNews": "Loading news..."
   },
   "ceoMessage": {
-    "title": "ceo's message",
+    "title": "Message from the CEO",
     "greeting": "Dear clients and partners",
     "paragraph1": "At the service of the Senegalese economy, the African Refining Company (SAR) has the mission to supply petroleum products to companies and distributors in the country on a regular basis and at the lowest costs. Thus, SAR actively contributes to ensuring Senegal's energy supply security.",
     "paragraph2": "This function is amplified with the prospects of valorizing Sangomar crude oil. SAR will take all necessary measures to meet the new challenges thus posed, and this with the support and accompaniment of public authorities.",
@@ -881,6 +881,15 @@
   },
   "actualite": {
     "sectionLabel": "News",
+    "sidebar": {
+      "title": "News",
+      "actualites": "News",
+      "publications": "Publications",
+      "communiques": "Press releases",
+      "phototheque": "Photo library",
+      "videotheque": "Video library"
+    },
+    "breadcrumb": "News",
     "hero": {
       "title": "News",
       "subtitle": "Stay informed about the latest news, achievements and events of the African Refining Company"

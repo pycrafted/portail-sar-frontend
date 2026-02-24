@@ -55,7 +55,7 @@
     "loadingNews": "Chargement des actualités..."
   },
   "ceoMessage": {
-    "title": "message du directeur général",
+    "title": "Mot du Directeur général",
     "greeting": "Chers clients et partenaires",
     "paragraph1": "Au service de l'économie sénégalaise, la Société Africaine de Raffinage (SAR) a pour mission d'approvisionner en produits pétroliers les entreprises et les distributeurs du pays de manière régulière et aux moindres coûts. Ainsi la SAR contribue activement à assurer la sécurité d'approvisionnement en énergie du Sénégal.",
     "paragraph2": "Cette fonction s'amplifie avec les perspectives de valorisation du pétrole brut de Sangomar. La SAR prendra toutes les dispositions pour relever les nouveaux défis ainsi posés et ceci avec le soutien et l'accompagnement des pouvoirs publics.",
@@ -878,6 +878,15 @@
   },
   "actualite": {
     "sectionLabel": "Actualités",
+    "sidebar": {
+      "title": "Actualités",
+      "actualites": "Actualités",
+      "publications": "Publications",
+      "communiques": "Communiqués de presse",
+      "phototheque": "Photothèque",
+      "videotheque": "Vidéothèque"
+    },
+    "breadcrumb": "Actualités",
     "hero": {
       "title": "Actualités",
       "subtitle": "Restez informé des dernières nouvelles, réalisations et événements de la Société Africaine de Raffinage"

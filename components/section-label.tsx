@@ -6,9 +6,10 @@ import { useInView } from "react-intersection-observer"
 interface SectionLabelProps {
   title: string
   subtitle?: string
+  size?: "default" | "small"
 }
 
-export default function SectionLabel({ title, subtitle }: SectionLabelProps) {
+export default function SectionLabel({ title, subtitle, size = "default" }: SectionLabelProps) {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
   
   // Fonction pour mettre la première lettre en majuscule
@@ -19,13 +20,21 @@ export default function SectionLabel({ title, subtitle }: SectionLabelProps) {
   
   const capitalizedTitle = capitalizeFirstLetter(title)
 
+  const wrapperMarginClass =
+    size === "small" ? "mb-6 sm:mb-8" : "mb-10 sm:mb-12"
+
+  const labelPaddingAndTextClass =
+    size === "small"
+      ? "px-4 sm:px-5 py-2 text-base sm:text-lg"
+      : "px-5 sm:px-6 py-2.5 sm:py-3 text-xl sm:text-2xl"
+
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: -30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
-      className="mb-10 sm:mb-12"
+      className={wrapperMarginClass}
     >
       <motion.div
         animate={inView ? {
@@ -39,7 +48,7 @@ export default function SectionLabel({ title, subtitle }: SectionLabelProps) {
       >
         <div className="flex items-start gap-4 sm:gap-6">
           <div
-            className="relative bg-primary px-5 sm:px-6 py-2.5 sm:py-3 text-white font-bold text-xl sm:text-2xl shadow-lg"
+            className={`relative bg-primary ${labelPaddingAndTextClass} text-white font-bold shadow-lg`}
             style={{
               clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))",
             }}

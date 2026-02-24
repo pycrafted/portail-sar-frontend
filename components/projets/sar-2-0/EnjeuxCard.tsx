@@ -18,13 +18,13 @@ export default function EnjeuxCard({ icon, title, description, index = 0 }: Enje
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       whileHover={{ scale: 1.02, boxShadow: "0 10px 25px rgba(0,0,0,0.15)" }}
-      className="bg-white p-6 md:p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-accent h-full flex flex-col"
+      className="bg-white p-4 sm:p-6 md:p-8 rounded-lg sm:rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-accent h-full flex flex-col min-w-0"
     >
-      <div className="text-4xl mb-4 text-primary flex-shrink-0" aria-hidden>
+      <div className="text-3xl sm:text-4xl mb-3 sm:mb-4 text-primary flex-shrink-0" aria-hidden>
         {icon}
       </div>
-      <h3 className="text-xl font-semibold mb-3 text-gray-900">{title}</h3>
-      <p className="text-muted-foreground leading-relaxed flex-1">{description}</p>
+      <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-gray-900">{title}</h3>
+      <p className="text-muted-foreground text-sm sm:text-base leading-relaxed flex-1">{description}</p>
     </motion.div>
   )
 }

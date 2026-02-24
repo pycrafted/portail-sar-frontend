@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useTranslations, useLocale } from 'next-intl'
+import { Newspaper } from "lucide-react"
 import Hero from "@/components/hero"
 import CeoMessage from "@/components/ceo-message"
 import Timeline from "@/components/timeline"
@@ -12,12 +13,8 @@ import ActivitiesGrid from "@/components/activities-grid"
 import KeyFiguresSection from "@/components/key-figures-section"
 import RSEFeaturedCards from "@/components/rse-featured-cards"
 import PartnersCarousel from "@/components/partners-carousel"
-import StatsBanner from "@/components/stats-banner"
 import SectionLabel from "@/components/section-label"
 import InstitutionalVideo from "@/components/institutional-video"
-import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
-import Link from "next/link"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 
@@ -143,22 +140,8 @@ export default function Home() {
   }, [])
 
   return (
-    <main>
-      <Hero />
-
-      <section className="py-3 sm:py-4 bg-primary text-white overflow-hidden">
-        {loadingNews ? (
-          <div className="text-center">
-            <p className="text-white/80">{t('statsBanner.loadingNews')}</p>
-          </div>
-        ) : latestNews.length > 0 ? (
-          <StatsBanner
-            news={latestNews}
-            speed={40}
-            direction="right"
-          />
-        ) : null}
-      </section>
+    <main className="overflow-x-hidden">
+      <Hero latestNews={latestNews} loadingNews={loadingNews} />
 
       <CeoMessage />
 
@@ -168,30 +151,34 @@ export default function Home() {
 
       <InstitutionalVideo />
 
-      <section ref={ref3} className="pt-12 pb-24 px-2 sm:px-4 lg:px-6 bg-white">
-        <div className="max-w-[98%] mx-auto">
+      <section ref={ref3} className="pt-0 sm:pt-1 md:pt-2 pb-16 sm:pb-20 md:pb-24 px-3 sm:px-4 md:px-6 bg-white">
+        <div className="max-w-full sm:max-w-[98%] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView3 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <SectionLabel title={t('news.title')} />
-          <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 mt-8">
+          {/* Étiquette alternative pour \"Actualités\" calquée sur le design \"Médias / Vidéos\" */} 
+          <div className="mb-6 sm:mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shadow-sm">
+                  <Newspaper className="w-4 h-4 sm:w-5 sm:h-5" />
+                </div>
+                <div>
+                  <p className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/80 font-semibold">
+                    Médias
+                  </p>
+                  <h2 className="text-base sm:text-xl md:text-2xl font-bold text-gray-900 leading-snug">
+                    {t('news.title')}
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-5 sm:mt-6 md:mt-8">
             <RSEFeaturedCards />
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView3 ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="flex justify-center mt-8"
-          >
-            <Link href={`/${locale}/actualite`}>
-              <Button variant="outline" size="lg" className="group">
-                {t('common.seeMore')}
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-              </Button>
-            </Link>
-          </motion.div>
         </motion.div>
         </div>
       </section>
@@ -201,13 +188,13 @@ export default function Home() {
       <StrategicProjects />
 
       {/* Visite guidée */}
-      <section id="visite-guidee" className="pt-8 sm:pt-12 md:pt-16 pb-16 md:pb-24 bg-white overflow-hidden scroll-mt-24" ref={refVisite}>
-        <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
-          <div className="max-w-[98%] mx-auto">
+      <section id="visite-guidee" className="pt-6 sm:pt-10 md:pt-14 lg:pt-16 pb-12 sm:pb-16 md:pb-20 lg:pb-24 bg-white overflow-hidden scroll-mt-20 sm:scroll-mt-24" ref={refVisite}>
+        <div className="max-w-full sm:max-w-[98%] mx-auto px-3 sm:px-4 md:px-6">
+          <div className="max-w-full sm:max-w-[98%] mx-auto">
             <SectionLabel title={tNavbar('visiteGuidee')} />
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-5 sm:mt-8 md:mt-10 lg:mt-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={inViewVisite ? { opacity: 1, y: 0 } : {}}
@@ -220,7 +207,7 @@ export default function Home() {
 
       <LocationsSection />
 
-      <section className="py-6 sm:py-8 md:py-12 bg-white overflow-hidden relative">
+      <section className="py-5 sm:py-6 md:py-8 lg:py-12 bg-white overflow-hidden relative">
         {/* Image de fond */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -231,8 +218,8 @@ export default function Home() {
         {/* Overlay rouge pour teinter l'image */}
         <div className="absolute inset-0 bg-red-500/40" />
         
-        <div className="px-2 sm:px-4 lg:px-6 relative z-10">
-          <div className="max-w-[98%] mx-auto">
+        <div className="px-3 sm:px-4 md:px-6 relative z-10">
+          <div className="max-w-full sm:max-w-[98%] mx-auto">
             <SectionLabel title={t('partners.title')} />
           </div>
         </div>

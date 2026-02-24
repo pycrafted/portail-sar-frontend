@@ -485,6 +485,7 @@ export default function AppelOffresPage() {
           <div className="max-w-[98%] mx-auto">
             <SectionLabel
               title={t('publicMarkets')}
+              size="small"
             />
           </div>
         </div>
