@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Shield, Users, Target, Award, Heart } from "lucide-react"
 import { useTranslations } from 'next-intl'
+import SectionLabel from "@/components/section-label"
 
 export default function ValuesSection() {
   const t = useTranslations('valuesSection')
@@ -34,23 +35,7 @@ export default function ValuesSection() {
     <section className="py-12 sm:py-16 md:py-24 bg-white relative overflow-hidden">
       <div className="px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="max-w-[98%] mx-auto">
-          <div className="mb-10 sm:mb-12">
-            <div className="flex items-start gap-4 sm:gap-6">
-              <div
-                className="relative bg-primary px-5 sm:px-6 py-2.5 sm:py-3 text-white font-bold text-xl sm:text-2xl shadow-lg"
-                style={{
-                  clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))",
-                }}
-              >
-                <div>
-                  {t('titlePart1')} {t('titlePart2')}
-                </div>
-
-                {/* Decorative accent line */}
-                <div className="absolute bottom-0 left-0 h-0.5 bg-white/30 w-full" />
-              </div>
-            </div>
-          </div>
+          <SectionLabel title={`${t('titlePart1')} ${t('titlePart2')}`} size="small" />
         </div>
       </div>
 

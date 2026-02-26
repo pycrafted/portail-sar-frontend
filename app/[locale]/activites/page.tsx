@@ -267,7 +267,7 @@ export default function ActivitesPage() {
               animate={inView2 ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
             >
-              <SectionLabel title={t('finalProducts.sectionTitle')} />
+              <SectionLabel title={t('finalProducts.sectionTitle')} size="small" />
             </motion.div>
           </div>
         </div>
@@ -406,7 +406,7 @@ export default function ActivitesPage() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
             >
-              <SectionLabel title={t('refiningProcess.sectionTitle')} />
+              <SectionLabel title={t('refiningProcess.sectionTitle')} size="small" />
             </motion.div>
           </div>
         </div>
@@ -609,7 +609,7 @@ export default function ActivitesPage() {
               animate={inView3 ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
             >
-              <SectionLabel title={t('security.sectionTitle')} />
+              <SectionLabel title={t('security.sectionTitle')} size="small" />
             </motion.div>
           </div>
         </div>
@@ -752,7 +752,7 @@ export default function ActivitesPage() {
               animate={inView5 ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
             >
-              <SectionLabel title={t('laboratory.sectionTitle')} />
+              <SectionLabel title={t('laboratory.sectionTitle')} size="small" />
             </motion.div>
           </div>
         </div>
@@ -855,7 +855,7 @@ export default function ActivitesPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
             >
-              <SectionLabel title={t('rse.sectionTitle')} />
+              <SectionLabel title={t('rse.sectionTitle')} size="small" />
             </motion.div>
           </div>
         </div>

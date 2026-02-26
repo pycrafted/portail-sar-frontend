@@ -3,10 +3,19 @@
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
-import Image from "next/image"
 import { useTranslations } from "next-intl"
 import StatsBanner from "@/components/stats-banner"
 import { useLoading } from "@/components/loading-context"
+
+const DEFAULT_IMAGES = [
+  "/bateau.jpg",
+  "/1.jpeg",
+  "/2.jpeg",
+  "/3.jpeg",
+  "/4.png",
+]
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://10.113.245.36:8000'
 
 function AnimatedCounter({ end, duration = 2, suffix = "" }: { end: number; duration?: number; suffix?: string }) {
   const [count, setCount] = useState(0)
@@ -52,13 +61,6 @@ interface ParticleConfig {
   background: string
 }
 
-const backgroundImages = [
-  "/bateau.jpg",
-  "/1.jpeg",
-  "/2.jpeg",
-  "/3.jpeg",
-  "/4.png",
-]
 interface HeroProps {
   latestNews: { title: string }[]
   loadingNews: boolean
@@ -71,6 +73,22 @@ export default function Hero({ latestNews, loadingNews }: HeroProps) {
   const [particles, setParticles] = useState<ParticleConfig[]>([])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const [backgroundImages, setBackgroundImages] = useState<string[]>(DEFAULT_IMAGES)
+
+  // Charger les images depuis le backend ; fallback sur les images par défaut si vide
+  useEffect(() => {
+    fetch(`${API_URL}/api/hero-images`)
+      .then((res) => res.json())
+      .then((data: { id: number; url: string }[]) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setBackgroundImages(data.map((img) => img.url))
+          setCurrentImageIndex(0)
+        }
+      })
+      .catch(() => {
+        // Garde les images par défaut
+      })
+  }, [])
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -85,16 +103,17 @@ export default function Hero({ latestNews, loadingNews }: HeroProps) {
 
   // Carousel automatique avec transition tranche par tranche
   useEffect(() => {
+    const total = backgroundImages.length
     const interval = setInterval(() => {
       setIsTransitioning(true)
       setTimeout(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % backgroundImages.length)
+        setCurrentImageIndex((prev) => (prev + 1) % total)
         setIsTransitioning(false)
       }, 100)
-    }, 7000) // Change d'image toutes les 7 secondes (ajusté pour la transition plus lente)
+    }, 7000) // Change d'image toutes les 7 secondes
 
     return () => clearInterval(interval)
-  }, [])
+  }, [backgroundImages.length])
 
   useEffect(() => {
     // Générer les valeurs aléatoires uniquement côté client
@@ -117,10 +136,10 @@ export default function Hero({ latestNews, loadingNews }: HeroProps) {
   }, [])
 
   return (
-    <section className={`relative min-h-[40vh] sm:min-h-[50vh] md:min-h-[55vh] lg:min-h-[calc(60vh+80px)] flex items-center justify-start overflow-hidden ${isLoaded ? 'bg-gradient-to-br from-primary via-primary/95 to-primary/90' : 'bg-black'}`}>
+    <section className={`relative min-h-[65vh] sm:min-h-[50vh] md:min-h-[55vh] lg:min-h-[calc(60vh+80px)] flex items-center justify-start overflow-hidden ${isLoaded ? 'bg-gradient-to-br from-primary via-primary/95 to-primary/90' : 'bg-black'}`}>
       {/* Background carousel avec transition tranche par tranche */}
       {isLoaded && (
-      <div className="absolute inset-0 z-0">
+      <div className="absolute left-0 right-0 bottom-0 z-0 top-[92px] sm:top-[100px] md:top-[116px] lg:top-[100px]">
         {/* Image précédente qui reste visible jusqu'à ce que les tranches la remplacent */}
         {backgroundImages.map((image, index) => {
           const prevIndex = currentImageIndex === 0 
@@ -133,13 +152,19 @@ export default function Hero({ latestNews, loadingNews }: HeroProps) {
               key={`prev-${image}-${prevIndex}`}
               className="absolute inset-0"
             >
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={image}
-                alt={`Raffinerie SAR - Image précédente`}
-                fill
-                className="object-cover object-center"
-                style={{ objectPosition: "center 50%" }}
-                quality={90}
+                alt="Raffinerie SAR"
+                loading="eager"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center 50%',
+                }}
               />
             </div>
           )
@@ -193,12 +218,19 @@ export default function Hero({ latestNews, loadingNews }: HeroProps) {
                           left: `-${stripLeftPercent * numberOfStrips}%`, // Décaler pour afficher la bonne portion
                         }}
                       >
-                        <Image
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
                           src={image}
-                          alt={`Raffinerie SAR - Image ${index + 1} - Tranche ${stripIndex + 1}`}
-                          fill
-                          className="object-cover object-center"
-                          quality={90}
+                          alt={`Raffinerie SAR - Image ${index + 1}`}
+                          loading="eager"
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: 'center 50%',
+                          }}
                         />
                       </div>
                     </motion.div>

@@ -64,7 +64,7 @@ export default function StrategicProjects({ hideReadMore = false }: StrategicPro
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <SectionLabel title={t('title')} />
+            <SectionLabel title={t('title')} size="small" />
           </motion.div>
         </div>
       </div>

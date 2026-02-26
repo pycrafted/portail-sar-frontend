@@ -38,10 +38,10 @@ export default function Timeline() {
   // Responsive itemsPerView: 2 sur mobile, 3 sur desktop
   useEffect(() => {
     const updateItemsPerView = () => {
-      if (window.innerWidth < 640) {
-        setItemsPerView(2) // Mobile: 2 cards
+      if (window.innerWidth < 1280) {
+        setItemsPerView(2) // Mobile / tablette / petit desktop (< xl): 2 cards
       } else {
-        setItemsPerView(3) // Desktop: 3 cards MAXIMUM
+        setItemsPerView(3) // Grand desktop (xl+, ≥ 1280px): 3 cards
       }
     }
     
@@ -126,12 +126,12 @@ export default function Timeline() {
         <div 
           className="relative"
           onMouseEnter={() => {
-            if (window.innerWidth >= 640) {
+            if (window.innerWidth >= 1280) {
               setIsAutoPlaying(false)
             }
           }}
           onMouseLeave={() => {
-            if (window.innerWidth >= 640) {
+            if (window.innerWidth >= 1280) {
               setIsAutoPlaying(true)
             }
           }}
@@ -153,7 +153,7 @@ export default function Timeline() {
                     x: { type: "spring", stiffness: 300, damping: 30 },
                     opacity: { duration: 0.2 },
                   }}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-3 gap-3 sm:gap-6 lg:gap-8"
+                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6 xl:gap-8"
                 >
                   {visibleEvents.slice(0, 3).map((event, index) => {
                     const globalIndex = currentIndex * itemsPerView + index
@@ -268,8 +268,8 @@ export default function Timeline() {
               </AnimatePresence>
             </div>
 
-            {/* Flèches desktop : masquées en dessous de md */}
-            <div className="absolute inset-0 hidden md:block pointer-events-none">
+            {/* Flèches desktop : masquées en dessous de xl */}
+            <div className="absolute inset-0 hidden xl:block pointer-events-none">
               <Button
                 variant="ghost"
                 size="icon"
@@ -290,8 +290,8 @@ export default function Timeline() {
               </Button>
             </div>
 
-            {/* Navigation mobile : visible uniquement en dessous de md */}
-            <div className="flex md:hidden justify-center gap-4 mt-12 mb-4">
+            {/* Navigation mobile/tablette/1024 : visible en dessous de xl */}
+            <div className="flex xl:hidden justify-center gap-4 mt-12 mb-4">
               <Button
                 variant="ghost"
                 size="icon"

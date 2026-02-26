@@ -293,7 +293,7 @@ export default function EntreprisePage() {
       <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('missionVision.sectionTitle')} />
+            <SectionLabel title={t('missionVision.sectionTitle')} size="small" />
                 </div>
               </div>
 
@@ -393,7 +393,7 @@ export default function EntreprisePage() {
       <section className="pt-0 pb-0 bg-white" ref={ref2} style={{ backgroundColor: '#ffffff' }}>
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('governance.sectionTitle')} />
+            <SectionLabel title={t('governance.sectionTitle')} size="small" />
           </div>
         </div>
 
@@ -416,7 +416,8 @@ export default function EntreprisePage() {
                           </div>
                           <div className="flex-1 min-w-0">
                       <Badge className="bg-accent/10 text-accent border-accent mb-2 sm:mb-3 text-xs sm:text-sm">
-                              {t('governance.president.role')}
+                        <span className="sm:hidden">PCA</span>
+                        <span className="hidden sm:inline">{t('governance.president.role')}</span>
                       </Badge>
                       <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 text-gray-900">{t('governance.president.name')}</h3>
                       <p className="text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4">
@@ -680,22 +681,22 @@ export default function EntreprisePage() {
       </section>
 
       {/* Organigramme */}
-      <section className="pt-8 sm:pt-12 md:pt-16 pb-4 sm:pb-6 bg-white" id="organigramme">
+      <section className="pt-8 sm:pt-12 md:pt-16 pb-0 bg-white" id="organigramme">
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('orgChart.sectionTitle')} />
+            <SectionLabel title={t('orgChart.sectionTitle')} size="small" />
           </div>
         </div>
-        <div className="w-full mt-8 sm:mt-12">
+        <div className="w-full mt-4 sm:mt-6">
           <OrgChart />
         </div>
       </section>
 
       {/* État des lieux — style aligné sur Composantes du projet */}
-      <section id="etat-des-lieux" className="pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-20 bg-white overflow-hidden" ref={ref5}>
+      <section id="etat-des-lieux" className="pt-0 pb-12 sm:pb-16 md:pb-20 bg-white overflow-hidden" ref={ref5}>
         <div className="px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('stateOfPlay.sectionTitle')} />
+            <SectionLabel title={t('stateOfPlay.sectionTitle')} size="small" />
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12">

@@ -479,7 +479,9 @@
       "success": "Message envoyé avec succès!",
       "error": "Erreur lors de l'envoi du message.",
       "requiredFields": "Champs obligatoires. Nous vous répondrons dans les plus brefs délais.",
-      "required": "requis"
+      "required": "requis",
+      "successMessage": "Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.",
+      "sendAnother": "Envoyer un autre message"
     }
   },
   "entreprise": {
@@ -948,6 +950,15 @@
     "title": "Appels d'Offres",
     "subtitle": "Consultez nos opportunités d'affaires et soumettez vos offres pour participer aux projets de la SAR",
     "publicMarkets": "Appel d'offre",
+  "intro": {
+    "noticeLabel": "Avis d'appel d'offres",
+    "heroTitle": "Appels d'offres de la SAR",
+    "heroDescription": "La Société Africaine de Raffinage (SAR) publie ses appels d'offres conformément à la réglementation en vigueur. Vous trouverez ci-dessous les avis relatifs à la sélection de prestataires, fournisseurs et entreprises pour la réalisation de services, travaux ou fournitures.",
+    "languageLabel": "Langue de publication",
+    "languageValue": "Français",
+    "deadlineInfo": "Chaque avis précise la date et l'heure limites de dépôt des offres. Les offres remises hors délai ne sont pas acceptées.",
+    "fileInfo": "Les dossiers de consultation et cahiers des charges sont accessibles dans la rubrique « Documents à télécharger » de chaque appel d'offres."
+  },
     "tabs": {
       "active": "Appels d'offres actifs",
       "closed": "Clôturés"
@@ -974,6 +985,22 @@
     "selectFilesLabel": "Sélectionner des fichiers",
     "noFilesSelected": "Aucun fichier sélectionné pour le moment.",
     "noFilesSelectedError": "Veuillez sélectionner au moins un fichier avant de soumettre.",
+  "viewDetails": "Voir le dossier complet",
+  "loading": "Chargement des appels d'offres...",
+  "error": "Erreur",
+  "errors": {
+    "detailNotFound": "Impossible de charger cet appel d'offres."
+  },
+  "noticesTitle": "Avis d'appels d'offres",
+  "noticesSubtitle": "Retrouvez ici la liste des avis d'appels d'offres publiés par la SAR. Chaque avis précise la date limite de dépôt et le type de marché concerné.",
+  "noticesHelpTitle": "Information",
+  "noticesHelpText": "Cette page présente le \"front\" des appels d'offres. En cliquant sur un avis, vous accédez au dossier détaillé avec les pièces jointes et modalités de soumission.",
+  "noticesLegend": "Les avis affichés sont fournis à titre informatif. Seules les pièces officielles font foi.",
+  "activeNoticesTitle": "Avis en cours",
+  "closedNoticesTitle": "Avis clôturés",
+  "depositDeadlineLabel": "Date limite de dépôt :",
+  "marketTypeLabel": "Type de marché :",
+  "viewNoticeDetails": "Voir le détail de l'avis",
     "howToSubmit": {
       "title": "Comment soumettre une offre",
       "step1": {

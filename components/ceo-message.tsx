@@ -43,7 +43,7 @@ ${t('paragraph5')}`
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8 lg:gap-12 items-stretch mt-4 sm:mt-6 md:mt-8"
+          className="flex flex-col-reverse lg:flex-row lg:grid lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8 lg:gap-12 items-stretch mt-4 sm:mt-6 md:mt-8"
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}

@@ -426,9 +426,9 @@ export default function InstitutionalVideo() {
               {/* Other Videos - Sidebar */}
               <div className="relative order-1 lg:order-2 min-w-0 flex flex-col">
                 {/* Conteneur unifié pour toutes les cards */}
-                <div 
-                  className="bg-white overflow-hidden lg:h-full min-h-[140px] sm:min-h-[180px] overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto pb-0 sm:pb-3 lg:pb-4 snap-x lg:snap-none scrollbar-thin"
-                  style={{ scrollbarWidth: 'thin', scrollbarColor: '#cbd5e1 #f1f5f9' }}
+                <div
+                  className={`bg-white overflow-hidden lg:h-full min-h-[140px] sm:min-h-[180px] overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto pb-0 sm:pb-3 lg:pb-4 snap-x lg:snap-none ${isMobile ? '[&::-webkit-scrollbar]:hidden' : 'scrollbar-thin'}`}
+                  style={isMobile ? { scrollbarWidth: 'none', msOverflowStyle: 'none' } : { scrollbarWidth: 'thin', scrollbarColor: '#cbd5e1 #f1f5f9' }}
                 >
                   {isMobile ? (
                     <div className="flex flex-row pt-3 px-3 pb-0 sm:p-4 gap-3 sm:gap-4 lg:gap-0 lg:flex-col lg:space-y-3">
@@ -497,19 +497,16 @@ export default function InstitutionalVideo() {
                           {t(`videos.${video.videoKey}.title`)}
                         </motion.h4>
 
-                        <div className="space-y-0.5">
-                          <div className="flex items-center gap-1.5 text-gray-500 text-[10px] sm:text-xs">
-                            <Eye size={10} />
-                            <span>{video.views} {t('views')}</span>
-                          </div>
-                          <div className="text-gray-500 text-[9px] sm:text-[10px] line-clamp-1">
-                            {t(`videos.${video.videoKey}.channel`)}
-                          </div>
-                          <div className="flex items-center gap-1 text-gray-400 text-[9px] sm:text-[10px]">
-                            <Calendar size={8} />
-                            <span>{t(`videos.${video.videoKey}.publishedDate`)}</span>
-                          </div>
-                        </div>
+                        <a
+                          href={`https://www.youtube.com/watch?v=${video.videoId}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs text-primary hover:underline mt-1"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <ExternalLink size={10} />
+                          {t('youtubeBlocked.watchLater')}
+                        </a>
                       </div>
                     </div>
 

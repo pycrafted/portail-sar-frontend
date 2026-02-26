@@ -476,7 +476,9 @@
       "success": "Message sent successfully!",
       "error": "Error sending message.",
       "requiredFields": "Required fields. We will respond to you as soon as possible.",
-      "required": "required"
+      "required": "required",
+      "successMessage": "Your message has been sent successfully. We will get back to you as soon as possible.",
+      "sendAnother": "Send another message"
     }
   },
   "entreprise": {
@@ -951,6 +953,15 @@
     "title": "Tenders",
     "subtitle": "Browse our business opportunities and submit your offers to participate in SAR projects",
     "publicMarkets": "Call for Tenders",
+  "intro": {
+    "noticeLabel": "Tender notice",
+    "heroTitle": "SAR tenders",
+    "heroDescription": "The African Refining Company (SAR) publishes its tenders in accordance with applicable regulations. Below you will find notices for the selection of service providers, suppliers and companies for services, works or supplies.",
+    "languageLabel": "Publication language",
+    "languageValue": "French",
+    "deadlineInfo": "Each notice specifies the deadline date and time for submitting offers. Late offers will not be accepted.",
+    "fileInfo": "The consultation documents and technical specifications are available under the “Documents to download” section of each tender."
+  },
     "tabs": {
       "active": "Active tenders",
       "closed": "Closed"
@@ -977,6 +988,22 @@
     "selectFilesLabel": "Select files",
     "noFilesSelected": "No files selected yet.",
     "noFilesSelectedError": "Please select at least one file before submitting.",
+  "viewDetails": "View full tender",
+  "loading": "Loading tenders...",
+  "error": "Error",
+  "errors": {
+    "detailNotFound": "Unable to load this tender."
+  },
+  "noticesTitle": "Tender notices",
+  "noticesSubtitle": "Here you can find the list of tender notices published by SAR. Each notice specifies the submission deadline and the type of contract.",
+  "noticesHelpTitle": "Information",
+  "noticesHelpText": "This page shows the public-facing list of tenders. By clicking a notice you access the detailed file with attachments and submission terms.",
+  "noticesLegend": "Displayed notices are for information only. Only the official documents are binding.",
+  "activeNoticesTitle": "Open notices",
+  "closedNoticesTitle": "Closed notices",
+  "depositDeadlineLabel": "Submission deadline:",
+  "marketTypeLabel": "Type of contract:",
+  "viewNoticeDetails": "View notice details",
     "howToSubmit": {
       "title": "How to submit an offer",
       "step1": {

@@ -23,7 +23,7 @@ export default function ComposantesSection() {
     >
       <div className="px-3 sm:px-4 md:px-6">
         <div className="max-w-full sm:max-w-[98%] mx-auto">
-          <SectionLabel title={t("composantesTitle")} />
+          <SectionLabel title={t("composantesTitle")} size="small" />
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-5 sm:mt-8 md:mt-10 lg:mt-12">

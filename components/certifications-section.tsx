@@ -62,7 +62,7 @@ export default function CertificationsSection() {
     <section id="certifications" ref={ref} className="pt-0 pb-24 bg-white">
       <div className="px-2 sm:px-4 lg:px-6">
         <div className="max-w-[98%] mx-auto">
-          <SectionLabel title={t('title')} />
+          <SectionLabel title={t('title')} size="small" />
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

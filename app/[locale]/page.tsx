@@ -191,7 +191,7 @@ export default function Home() {
       <section id="visite-guidee" className="pt-6 sm:pt-10 md:pt-14 lg:pt-16 pb-12 sm:pb-16 md:pb-20 lg:pb-24 bg-white overflow-hidden scroll-mt-20 sm:scroll-mt-24" ref={refVisite}>
         <div className="max-w-full sm:max-w-[98%] mx-auto px-3 sm:px-4 md:px-6">
           <div className="max-w-full sm:max-w-[98%] mx-auto">
-            <SectionLabel title={tNavbar('visiteGuidee')} />
+            <SectionLabel title={tNavbar('visiteGuidee')} size="small" />
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-5 sm:mt-8 md:mt-10 lg:mt-12">
@@ -220,7 +220,7 @@ export default function Home() {
         
         <div className="px-3 sm:px-4 md:px-6 relative z-10">
           <div className="max-w-full sm:max-w-[98%] mx-auto">
-            <SectionLabel title={t('partners.title')} />
+            <SectionLabel title={t('partners.title')} size="small" />
           </div>
         </div>
         <div className="relative z-10">
