@@ -6,7 +6,6 @@ import { Newspaper } from "lucide-react"
 import Hero from "@/components/hero"
 import CeoMessage from "@/components/ceo-message"
 import Timeline from "@/components/timeline"
-import StrategicProjects from "@/components/strategic-projects"
 import VisiteGuideeBlock from "@/components/visite-guidee-block"
 import LocationsSection from "@/components/locations-section"
 import ActivitiesGrid from "@/components/activities-grid"
@@ -184,8 +183,6 @@ export default function Home() {
       </section>
 
       <KeyFiguresSection />
-
-      <StrategicProjects />
 
       {/* Visite guidée */}
       <section id="visite-guidee" className="pt-6 sm:pt-10 md:pt-14 lg:pt-16 pb-12 sm:pb-16 md:pb-20 lg:pb-24 bg-white overflow-hidden scroll-mt-20 sm:scroll-mt-24" ref={refVisite}>

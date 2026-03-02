@@ -15,6 +15,7 @@
     "presentation": "Presentation",
     "organigram": "Organizational chart",
     "activities": "Activities",
+    "commercialisation": "Commercialisation",
     "projetSar20": "Project",
     "news": "News",
     "mediatheque": "Media library",
@@ -52,6 +53,19 @@
     "loadingNews": "Loading news..."
   },
   "ceoMessage": {
+  "title": "African Refining Company",
+    "greeting": "Dear clients and partners",
+    "paragraph1": "At the service of the Senegalese economy, the African Refining Company (SAR) has the mission to supply petroleum products to companies and distributors in the country on a regular basis and at the lowest costs. Thus, SAR actively contributes to ensuring Senegal's energy supply security.",
+    "paragraph2": "This function is amplified with the prospects of valorizing Sangomar crude oil. SAR will take all necessary measures to meet the new challenges thus posed, and this with the support and accompaniment of public authorities.",
+    "paragraph3": "Transparency, social responsibility, strong quality requirements, and safety are at the heart of SAR's governance. The platform on which we are delighted to welcome you is an open door to our activities, services, and internship and employment opportunities. Do not hesitate to share your suggestions and make the best use of this tool.",
+    "paragraph4": "We commit to continuously improving the site to better serve you.",
+  "paragraph5": "Visit it regularly, communicate with us, and share on your social networks information about the hydrocarbon news in Senegal; you will thus contribute to making SAR a company open to society, a precious instrument of ongoing economic and social transformations.",
+  "cta": "Discover who we are",
+    "signature": "The General manager",
+    "directorGeneral": "General manager",
+    "dgName": "Mamadou Abib DIOP"
+  },
+  "entrepriseCeoMessage": {
     "title": "Message from the CEO",
     "greeting": "Dear clients and partners",
     "paragraph1": "At the service of the Senegalese economy, the African Refining Company (SAR) has the mission to supply petroleum products to companies and distributors in the country on a regular basis and at the lowest costs. Thus, SAR actively contributes to ensuring Senegal's energy supply security.",
@@ -607,6 +621,76 @@
       "socialTransformation": {
         "title": "Social Transformation",
         "description": "Social and environmental contributions"
+      }
+    }
+  },
+  "commercialisation": {
+    "hero": {
+      "title": "Commercialisation",
+      "description": "Discover SAR’s complete range of refined petroleum products, made available to households, businesses and large industrial customers: road fuels, aviation, domestic use and industry."
+    },
+    "sections": {
+      "characteristics": "Characteristics",
+      "use": "Use"
+    },
+    "products": [
+      { "key": "butane",        "color": "#F97316" },
+      { "key": "essenceSuper",  "color": "#DC2626" },
+      { "key": "essencePirogue","color": "#0891B2" },
+      { "key": "kerosene",      "color": "#D97706" },
+      { "key": "lampant",       "color": "#2563EB" },
+      { "key": "gasoil",        "color": "#16A34A" },
+      { "key": "diesel",        "color": "#475569" },
+      { "key": "fuelOil",       "color": "#78350F" }
+    ],
+    "productsTexts": {
+      "butane": {
+        "title": "Butane",
+        "label": "Butane",
+        "characteristics": "Liquefied petroleum gas (LPG) produced from the depropanisation column. Stored and transported in liquid form in pressurised cylinders, it returns to gas when released.",
+        "use": "Primarily used for domestic cooking (gas cylinders) and some light industrial applications. Directly marketable straight from the refinery."
+      },
+      "essenceSuper": {
+        "title": "Super Gasoline",
+        "label": "Super Gasoline",
+        "characteristics": "Obtained by blending reformat (from catalytic reforming of naphtha) with other light gasolines. High octane number ensuring resistance to auto-ignition and clean combustion.",
+        "use": "Fuel for light petrol-engine vehicles (cars, motorcycles, light commercial vehicles). High performance for modern engines."
+      },
+      "essencePirogue": {
+        "title": "Pirogue Gasoline",
+        "label": "Pirogue Gasoline",
+        "characteristics": "Gasoline specifically formulated for two-stroke marine engines. Composition adapted to the constraints of maritime and river navigation.",
+        "use": "Fuel for artisanal craft (pirogues), fishing boats and small motorised vessels operating along Senegal’s coastlines and rivers."
+      },
+      "kerosene": {
+        "title": "Kerosene",
+        "label": "Kerosene",
+        "characteristics": "Intermediate fraction obtained by atmospheric distillation of crude oil (light and heavy cuts). Boiling range between 150 and 250 °C, low viscosity and good thermal stability.",
+        "use": "Used for lighting (kerosene lamps) and heating in rural areas. Also serves as the base for Jet A-1 jet fuel production after Mérox treatment."
+      },
+      "lampant": {
+        "title": "Lampant / Jet A-1",
+        "label": "Lampant / Jet A-1",
+        "characteristics": "Light kerosene treated in the Mérox unit to remove mercaptans and meet strict aeronautical standards (ISO 8217, DEF STAN 91-091). High purity and thermal stability.",
+        "use": "Jet fuel for civil aviation (commercial and business aircraft). Also used as lampant kerosene for rural lighting in non-electrified areas."
+      },
+      "gasoil": {
+        "title": "Gasoil",
+        "label": "Gasoil",
+        "characteristics": "Blend of atmospheric gasoil and vacuum gasoil cuts (light and heavy), formulated to meet modern diesel engine specifications. Good cetane index.",
+        "use": "Primary fuel for road transport: trucks, buses, utility vehicles and diesel cars. Also used for generators and public works machinery."
+      },
+      "diesel": {
+        "title": "Diesel",
+        "label": "Diesel",
+        "characteristics": "Diesel oil from atmospheric and vacuum cuts, suited for industrial engines and heavy equipment. Viscosity and density conforming to industrial specifications.",
+        "use": "Fuelling industrial diesel engines, high-power generators, construction equipment, agricultural machinery and installations requiring quality diesel fuel."
+      },
+      "fuelOil": {
+        "title": "Fuel Oil",
+        "label": "Fuel Oil",
+        "characteristics": "Vacuum residue from vacuum distillation (the refinery’s heaviest product). High energy density, high viscosity, requires preheating before use.",
+        "use": "Fuel for power plants, large industrial installations and high-capacity boilers. Also used as bunker fuel for certain vessels."
       }
     }
   },

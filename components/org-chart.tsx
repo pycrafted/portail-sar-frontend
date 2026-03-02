@@ -461,12 +461,41 @@ export default function OrgChart() {
   
   const translatedOrgData = mapTranslations(orgData)
 
+   // Vue mobile : liste plate de tous les directeurs (sans hiérarchie)
+   const flattenDirectors = (director: Director): Director[] => [
+     director,
+     ...(director.subordinates?.flatMap(flattenDirectors) ?? []),
+   ]
+
+   const flatDirectors = flattenDirectors(translatedOrgData)
+
   return (
-    <section className="pt-10 sm:pt-14 md:pt-20 pb-0 bg-white relative overflow-hidden w-full flex justify-center">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex justify-center">
-        <div className="overflow-hidden w-full flex justify-center">
+    <section ref={ref} className="pt-10 sm:pt-14 md:pt-20 pb-0 bg-white relative overflow-hidden w-full flex justify-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        {/* Vue mobile : grille simple de directeurs, 2 par ligne, sans liens hiérarchiques */}
+        <div className="block sm:hidden">
           <motion.div
-            ref={ref}
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-2 gap-6 justify-items-center"
+          >
+            {flatDirectors.map((director, index) => (
+              <motion.div
+                key={`${director.name}-${index}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.04 }}
+              >
+                <PersonCircle person={director} level={1} />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Vue tablette / desktop : organigramme complet avec liens */}
+        <div className="hidden sm:flex overflow-hidden w-full justify-center">
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.6 }}

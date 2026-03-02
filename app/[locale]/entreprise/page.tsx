@@ -40,6 +40,7 @@ import SectionLabel from "@/components/section-label"
 import ValuesSection from "@/components/values-section"
 import CertificationsSection from "@/components/certifications-section"
 import OrgChart from "@/components/org-chart"
+import CeoMessageEntreprise from "@/components/ceo-message-entreprise"
 import { useState } from "react"
 
 export default function EntreprisePage() {
@@ -289,8 +290,10 @@ export default function EntreprisePage() {
 
   return (
     <main className="pt-20 bg-white" style={{ backgroundColor: '#ffffff' }}>
+      {/* Mot du Directeur général – contenu spécifique à la page Entreprise */}
+      <CeoMessageEntreprise />
       {/* Mission & Vision */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
+      <section className="pt-8 sm:pt-10 md:pt-12 pb-8 sm:pb-10 md:pb-12 bg-white">
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <SectionLabel title={t('missionVision.sectionTitle')} size="small" />
@@ -390,7 +393,7 @@ export default function EntreprisePage() {
       <ValuesSection />
 
       {/* Gouvernance */}
-      <section className="pt-0 pb-0 bg-white" ref={ref2} style={{ backgroundColor: '#ffffff' }}>
+      <section className="pt-8 sm:pt-10 md:pt-12 pb-0 bg-white" ref={ref2} style={{ backgroundColor: '#ffffff' }}>
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <SectionLabel title={t('governance.sectionTitle')} size="small" />
@@ -439,8 +442,8 @@ export default function EntreprisePage() {
                       <CardContent className="p-4 sm:p-6 md:p-8">
                         <div className="flex items-start gap-3 sm:gap-4 md:gap-6">
                           <div className="flex-shrink-0">
-                      <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
-                              <Briefcase size={28} className="text-white sm:w-8 sm:h-8 md:w-9 md:h-9" />
+                            <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
+                              <User size={28} className="text-white sm:w-8 sm:h-8 md:w-9 md:h-9" />
                             </div>
                           </div>
                           <div className="flex-1 min-w-0">
@@ -476,7 +479,7 @@ export default function EntreprisePage() {
                           <div className="flex items-start gap-2 sm:gap-3 flex-1">
                             <div className="flex-shrink-0">
                               <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
-                                <Award size={20} className="text-white sm:w-5 sm:h-5" />
+                                <User size={20} className="text-white sm:w-5 sm:h-5" />
                               </div>
                             </div>
                             <div className="flex-1 min-w-0 flex flex-col">
@@ -681,7 +684,7 @@ export default function EntreprisePage() {
       </section>
 
       {/* Organigramme */}
-      <section className="pt-8 sm:pt-12 md:pt-16 pb-0 bg-white" id="organigramme">
+      <section className="pt-0 pb-0 bg-white" id="organigramme">
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <SectionLabel title={t('orgChart.sectionTitle')} size="small" />
@@ -693,7 +696,7 @@ export default function EntreprisePage() {
       </section>
 
       {/* État des lieux — style aligné sur Composantes du projet */}
-      <section id="etat-des-lieux" className="pt-0 pb-12 sm:pb-16 md:pb-20 bg-white overflow-hidden" ref={ref5}>
+      <section id="etat-des-lieux" className="pt-0 pb-8 sm:pb-10 md:pb-12 bg-white overflow-hidden" ref={ref5}>
         <div className="px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
             <SectionLabel title={t('stateOfPlay.sectionTitle')} size="small" />

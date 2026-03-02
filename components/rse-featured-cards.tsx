@@ -1,19 +1,18 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { useLocale } from "next-intl"
 import { Card, CardContent } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
-import { ArrowRight, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react"
+import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react"
 import { ACTUALITES_LIST, type SocialAction } from "@/lib/actualites-data"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
 function getLinkedInEmbedUrl(postUrl: string): string {
-  // Si l'URL contient déjà urn:li:, extraire le URN complet
   if (postUrl.includes('urn:li:')) {
     const urnMatch = postUrl.match(/urn:li:(ugcPost|activity|share):(\d+)/)
     if (urnMatch) {
@@ -21,41 +20,26 @@ function getLinkedInEmbedUrl(postUrl: string): string {
       return `https://www.linkedin.com/embed/feed/update/${fullUrn}`
     }
   }
-  
-  // Format activity:123456
+
   let match = postUrl.match(/activity[-:](\d+)/)
-  if (match) {
-    return `https://www.linkedin.com/embed/feed/update/urn:li:activity:${match[1]}`
-  }
-  
-  // Format ugcPost:123456
+  if (match) return `https://www.linkedin.com/embed/feed/update/urn:li:activity:${match[1]}`
+
   match = postUrl.match(/ugcPost[-:](\d+)/)
-  if (match) {
-    return `https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:${match[1]}`
-  }
-  
-  // Format share:123456
+  if (match) return `https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:${match[1]}`
+
   match = postUrl.match(/share[-:](\d+)/)
-  if (match) {
-    return `https://www.linkedin.com/embed/feed/update/urn:li:share:${match[1]}`
-  }
-  
+  if (match) return `https://www.linkedin.com/embed/feed/update/urn:li:share:${match[1]}`
+
   return postUrl
 }
 
 function mapApiToSocialAction(item: Record<string, unknown>): SocialAction {
-  // Gérer les URLs d'images du backend Laravel
   let imageUrl = (item.image as string) || '/media/generique.jpg'
-  
-  // Si l'image vient du backend Laravel (chemin relatif)
+
   if (imageUrl && !imageUrl.startsWith('http') && !imageUrl.startsWith('/')) {
     imageUrl = `${API_URL}/${imageUrl}`
   }
-  // Si c'est une URL complète du backend
-  else if (imageUrl && imageUrl.includes('10.113.245.36:8000')) {
-    imageUrl = imageUrl // Garder tel quel
-  }
-  
+
   return {
     id: String(item.id),
     title: (item.title as string) || '',
@@ -76,13 +60,14 @@ export default function RSEFeaturedCards() {
   const [modalLinkedInUrl, setModalLinkedInUrl] = useState<string | null>(null)
   const [startIndex, setStartIndex] = useState(0)
   const [apiActions, setApiActions] = useState<SocialAction[] | null>(null)
+  const [direction, setDirection] = useState(1)
 
   useEffect(() => {
     fetch(`${API_URL}/api/actualites/?locale=${locale}`)
       .then((res) => res.ok ? res.json() : Promise.reject())
       .then((data: unknown[]) => {
         const list = Array.isArray(data) ? data : []
-        setApiActions(list.map((item: Record<string, unknown>) => mapApiToSocialAction(item)))
+        setApiActions(list.map((item) => mapApiToSocialAction(item as Record<string, unknown>)))
       })
       .catch(() => setApiActions(null))
   }, [locale])
@@ -90,15 +75,27 @@ export default function RSEFeaturedCards() {
   const actions = (apiActions !== null && apiActions.length > 0) ? apiActions : ACTUALITES_LIST
   const isFr = locale === 'fr'
   const listLength = actions.length
-  const isCyclic = listLength > VISIBLE_COUNT
 
-  // Calcule les cartes visibles (jusqu'à 4) avec wrap si besoin
+  const totalPages = Math.ceil(listLength / VISIBLE_COUNT)
+  const currentPage = listLength <= VISIBLE_COUNT ? 0 : Math.round(startIndex / VISIBLE_COUNT) % totalPages
+
+  const handlePrev = () => {
+    setDirection(-1)
+    setStartIndex((i) => ((Math.round(i / VISIBLE_COUNT) - 1 + totalPages) % totalPages) * VISIBLE_COUNT)
+  }
+
+  const handleNext = () => {
+    setDirection(1)
+    setStartIndex((i) => ((Math.round(i / VISIBLE_COUNT) + 1) % totalPages) * VISIBLE_COUNT)
+  }
+
+  // Calcule les cartes visibles (jusqu'à 4) à partir du startIndex
   const getVisibleActions = () => {
     if (listLength <= VISIBLE_COUNT) return actions
     const slice: SocialAction[] = []
     for (let i = 0; i < VISIBLE_COUNT; i++) {
-      const index = (startIndex + i) % listLength
-      slice.push(actions[index])
+      const idx = startIndex + i
+      if (idx < listLength) slice.push(actions[idx])
     }
     return slice
   }
@@ -108,23 +105,29 @@ export default function RSEFeaturedCards() {
   return (
     <>
       <div className="space-y-4">
-        {/* Grille de cartes façon listing d’actualités */}
+        {/* Grille de cartes */}
+        <div className="relative overflow-hidden">
+        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
         <motion.div
           key={startIndex}
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
+          custom={direction}
+          variants={{
+            enter: (dir: number) => ({ x: dir > 0 ? "100%" : "-100%" }),
+            center: { x: 0 },
+            exit: (dir: number) => ({ x: dir > 0 ? "-100%" : "100%" }),
+          }}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.5, ease: "easeInOut" }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 pt-4"
         >
           {visibleActions.map((action) => {
             const title = isFr ? action.title : action.titleEn
             const fullDescription = isFr ? action.description : action.descriptionEn
-
-            const description =
-              fullDescription.length > 130
-                ? fullDescription.substring(0, 130) + "..."
-                : fullDescription
-
+            const description = fullDescription.length > 130
+              ? fullDescription.substring(0, 130) + "..."
+              : fullDescription
             const hasLinkedIn = Boolean(action.linkedInUrl)
 
             return (
@@ -172,30 +175,30 @@ export default function RSEFeaturedCards() {
             )
           })}
         </motion.div>
+        </AnimatePresence>
+        </div>
 
-        {/* Contrôles pagination façon flèches en bas à droite */}
+        {/* Contrôles pagination */}
         {listLength > VISIBLE_COUNT && (
-          <div className="flex justify-end gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                setStartIndex((i) =>
-                  i === 0 ? (listLength - 1 + listLength) % listLength : (i - 1 + listLength) % listLength
-                )
-              }
-              aria-label="Actualités précédentes"
-              className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border border-primary/60 bg-white text-primary hover:bg-primary hover:text-white transition-colors text-xs"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setStartIndex((i) => (i + 1) % listLength)}
-              aria-label="Actualités suivantes"
-              className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border border-primary/60 bg-white text-primary hover:bg-primary hover:text-white transition-colors text-xs"
-            >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+          <div className="flex justify-end">
+            <div className="flex gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Actualités précédentes"
+                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border border-primary/60 bg-white text-primary hover:bg-primary hover:text-white transition-colors text-xs"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Actualités suivantes"
+                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border border-primary/60 bg-white text-primary hover:bg-primary hover:text-white transition-colors text-xs"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         )}
       </div>

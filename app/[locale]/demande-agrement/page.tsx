@@ -4,7 +4,7 @@ import { useState, useRef } from "react"
 import { motion } from "framer-motion"
 import {
   Building2, FileText, Upload, Mail, Shield, Briefcase,
-  PlusCircle, Trash2, AlertTriangle,
+  PlusCircle, Trash2, AlertTriangle, ChevronRight,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -94,7 +94,8 @@ function FieldLabel({ label, required }: { label: string; required?: boolean }) 
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h4 className="text-sm font-semibold text-primary mb-3 pb-1 border-b border-accent/20 uppercase tracking-wide">
+    <h4 className="text-sm font-semibold text-primary mb-3 pb-1 border-b border-accent/20 uppercase tracking-wide flex items-center gap-1.5">
+      <ChevronRight className="text-accent flex-shrink-0" size={15} />
       {children}
     </h4>
   )
@@ -561,7 +562,7 @@ export default function DemandeAgrementPage() {
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 0 ? "hidden" : "space-y-6"}>
                     <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <Building2 className="text-accent" size={22} />
+                      <FileText className="text-accent" size={22} />
                       En-tête &amp; Contacts
                     </h3>
 
@@ -697,7 +698,7 @@ export default function DemandeAgrementPage() {
                   <div className={currentStep !== 1 ? "hidden" : "space-y-6"}>
                     <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
                       <FileText className="text-accent" size={22} />
-                      I — Informations Générales
+                      Informations Générales
                     </h3>
 
                     {/* Identification */}
@@ -783,8 +784,8 @@ export default function DemandeAgrementPage() {
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 2 ? "hidden" : "space-y-6"}>
                     <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <Briefcase className="text-accent" size={22} />
-                      II &amp; III — Activités Économiques, RH et Finances
+                      <FileText className="text-accent" size={22} />
+                      Activités Économiques, RH et Finances
                     </h3>
 
                     {/* Principaux fournisseurs */}
@@ -920,13 +921,13 @@ export default function DemandeAgrementPage() {
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 3 ? "hidden" : "space-y-6"}>
                     <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <Shield className="text-accent" size={22} />
-                      IV — Maintenance
+                      <FileText className="text-accent" size={22} />
+                      Maintenance
                     </h3>
 
                     {/* IV-1 Expérience */}
                     <div>
-                      <SectionTitle>IV-1 — Expérience (Dernières prestations)</SectionTitle>
+                      <SectionTitle>Expérience (Dernières prestations)</SectionTitle>
                       <div className="overflow-x-auto rounded-lg border border-gray-200">
                         <table className="w-full text-sm border-collapse min-w-[400px]">
                           <thead>
@@ -964,7 +965,7 @@ export default function DemandeAgrementPage() {
 
                     {/* IV-2 Supervision */}
                     <div>
-                      <SectionTitle>IV-2 — Supervision</SectionTitle>
+                      <SectionTitle>Supervision</SectionTitle>
                       <div className="space-y-3">
                         <div className={rowClass}>
                           <span className="text-sm">Organisation de supervision des travaux</span>
@@ -979,7 +980,7 @@ export default function DemandeAgrementPage() {
 
                     {/* IV-3/4/5 Sécurité */}
                     <div>
-                      <SectionTitle>IV-3/4/5 — Sécurité et Incidents</SectionTitle>
+                      <SectionTitle>Sécurité et Incidents</SectionTitle>
                       <div className="space-y-3">
                         <div className={rowClass}>
                           <span className="text-sm">Rapports sur accidents / incidents disponibles</span>
@@ -1002,8 +1003,8 @@ export default function DemandeAgrementPage() {
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 4 ? "hidden" : "space-y-6"}>
                     <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <Shield className="text-accent" size={22} />
-                      V &amp; VI — Qualité, Environnement &amp; Sécurité-Santé
+                      <FileText className="text-accent" size={22} />
+                      Qualité, Environnement &amp; Sécurité-Santé
                     </h3>
 
                     {/* V-1 Certification */}
@@ -1039,7 +1040,7 @@ export default function DemandeAgrementPage() {
 
                     {/* VI Sécurité-Santé */}
                     <div>
-                      <SectionTitle>VI — Sécurité-Santé</SectionTitle>
+                      <SectionTitle>Sécurité-Santé</SectionTitle>
                       <div className="space-y-4">
                         <p className="text-sm font-medium text-muted-foreground">Système de Management :</p>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1101,7 +1102,7 @@ export default function DemandeAgrementPage() {
                   <div className={currentStep !== 5 ? "hidden" : "space-y-4"}>
                     <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
                       <Upload className="text-accent" size={22} />
-                      VII — Pièces Jointes
+                      Pièces Jointes
                     </h3>
                     <p className="text-sm text-muted-foreground">
                       Formats acceptés : PDF, JPG, PNG — Taille max : 10 MB par fichier.{" "}

@@ -15,6 +15,7 @@
     "presentation": "Présentation",
     "organigram": "Organigramme",
     "activities": "Activités",
+    "commercialisation": "Commercialisation",
     "projetSar20": "Projet",
     "news": "Actualités",
     "mediatheque": "Médiathèques",
@@ -55,6 +56,19 @@
     "loadingNews": "Chargement des actualités..."
   },
   "ceoMessage": {
+    "title": "Société africaine de raffinage",
+    "greeting": "Plus de 60 ans d’engagement au service du Sénégal",
+    "paragraph1": "Créée au lendemain de l’indépendance et inaugurée le 27 janvier 1964 par le Président Léopold Sédar Senghor, la Société Africaine de Raffinage est l’unique raffinerie du Sénégal. Depuis 1963, elle assure avec rigueur le raffinage du pétrole brut pour garantir un approvisionnement régulier du pays en produits pétroliers essentiels.",
+    "paragraph2": "Au cœur de la sécurité énergétique nationale, la SAR accompagne le développement économique et social du Sénégal. Cette mission prend une dimension nouvelle avec la valorisation du pétrole du champ de Sangomar, symbole d’espoir et de souveraineté énergétique. À travers le projet SAR2, l’entreprise ambitionne d’accroître ses capacités et de hisser le Sénégal parmi les pôles énergétiques majeurs de la sous-région.",
+    "paragraph3": "Portée par des valeurs fortes — sécurité, intégrité, performance et responsabilité — la SAR place l’excellence industrielle et la protection de l’environnement au centre de ses actions. Chaque collaborateur contribue, par son professionnalisme et son esprit d’équipe, à faire de la raffinerie un outil stratégique au service de la Nation.",
+    "paragraph4": "Fière de son histoire et résolument tournée vers l’avenir, la SAR demeure un pilier de l’autonomie énergétique du Sénégal et un instrument essentiel de ses transformations économiques et sociales.",
+    "paragraph5": "",
+    "cta": "Découvrez qui nous sommes",
+    "signature": "Le Directeur général",
+    "directorGeneral": "Directeur général",
+    "dgName": "Mamadou Abib DIOP"
+  },
+  "entrepriseCeoMessage": {
     "title": "Mot du Directeur général",
     "greeting": "Chers clients et partenaires",
     "paragraph1": "Au service de l'économie sénégalaise, la Société Africaine de Raffinage (SAR) a pour mission d'approvisionner en produits pétroliers les entreprises et les distributeurs du pays de manière régulière et aux moindres coûts. Ainsi la SAR contribue activement à assurer la sécurité d'approvisionnement en énergie du Sénégal.",
@@ -610,6 +624,76 @@
       "socialTransformation": {
         "title": "Transformation sociale",
         "description": "Contributions sociales et environnementales"
+      }
+    }
+  },
+  "commercialisation": {
+    "hero": {
+      "title": "Commercialisation",
+      "description": ""
+    },
+    "sections": {
+      "characteristics": "Caractéristiques",
+      "use": "Utilisation"
+    },
+    "products": [
+      { "key": "butane",        "color": "#F97316" },
+      { "key": "essenceSuper",  "color": "#DC2626" },
+      { "key": "essencePirogue","color": "#0891B2" },
+      { "key": "kerosene",      "color": "#D97706" },
+      { "key": "lampant",       "color": "#2563EB" },
+      { "key": "gasoil",        "color": "#16A34A" },
+      { "key": "diesel",        "color": "#475569" },
+      { "key": "fuelOil",       "color": "#78350F" }
+    ],
+    "productsTexts": {
+      "butane": {
+        "title": "Butane",
+        "label": "Butane",
+        "characteristics": "Gaz de pétrole liquéfié (GPL) issu de la colonne de dépropanisation. Stocké et transporté sous forme liquide dans des bouteilles pressurisées, il redevient gazeux à la détente.",
+        "use": "Principalement destiné à la cuisson domestique (bouteilles de gaz) et à certains usages industriels légers. Produit commercialisable directement à la sortie de la raffinerie."
+      },
+      "essenceSuper": {
+        "title": "Essence Super",
+        "label": "Essence Super",
+        "characteristics": "Obtenue par mélange du réformat (issu du reformage catalytique du naphta) avec d’autres essences légères. Haut indice d’octane garantissant une résistance à l’auto-allumage et une combustion propre.",
+        "use": "Carburant pour véhicules légers à moteur essence (voitures particulières, motos, véhicules utilitaires légers). Haute performance pour les moteurs modernes."
+      },
+      "essencePirogue": {
+        "title": "Essence Pirogue",
+        "label": "Essence Pirogue",
+        "characteristics": "Essence formulée spécifiquement pour les moteurs marins à deux temps. Composition adaptée aux contraintes de la navigation maritime et fluviale.",
+        "use": "Carburant destiné aux embarcations artisanales (pirogues), bateaux de pêche et petites embarcations motorisées opérant sur les côtes et fleuves du Sénégal."
+      },
+      "kerosene": {
+        "title": "Kérosène",
+        "label": "Kérosène",
+        "characteristics": "Fraction intermédiaire obtenue par distillation atmosphérique du pétrole brut (coupes légère et lourde). Point d’ébullition entre 150 et 250 °C, faible viscosité et bonne stabilité thermique.",
+        "use": "Utilisé pour l’éclairage (lampes à pétrole) et le chauffage en zones rurales. Sert également de base à la production du carburéacteur Jet A-1 après traitement Mérox."
+      },
+      "lampant": {
+        "title": "Pétrole lampant (Jet A-1)",
+        "label": "Lampant / Jet A-1",
+        "characteristics": "Kérosène léger traité dans l’unité Mérox pour éliminer les mercaptans et satisfaire aux normes aéronautiques strictes (ISO 8217, DEF STAN 91-091). Haute pureté et stabilité thermique.",
+        "use": "Carburéacteur pour l’aviation civile (avions commerciaux et d’affaires). Utilisé également comme pétrole lampant pour l’éclairage rural dans les zones non électrifiées."
+      },
+      "gasoil": {
+        "title": "Gasoil",
+        "label": "Gasoil",
+        "characteristics": "Mélange de coupes gasoil atmosphérique et de gasoils sous vide (léger et lourd), formulé pour répondre aux spécifications des moteurs diesel modernes. Bon indice de cétane.",
+        "use": "Principal carburant du transport routier : camions, bus, véhicules utilitaires et voitures diesel. Utilisé aussi pour les groupes électrogènes et engins de travaux publics."
+      },
+      "diesel": {
+        "title": "Diesel",
+        "label": "Diesel",
+        "characteristics": "Distillat diesel (Diesel Oil) issu des coupes atmosphériques et sous vide, adapté aux moteurs industriels et aux équipements lourds. Viscosité et densité conformes aux spécifications industrielles.",
+        "use": "Alimentation des moteurs diesel industriels, groupes électrogènes de forte puissance, équipements de chantier, engins agricoles et installations nécessitant un combustible diesel de qualité."
+      },
+      "fuelOil": {
+        "title": "Fuel Oil",
+        "label": "Fuel Oil",
+        "characteristics": "Résidu sous vide issu de la distillation sous vide (produit le plus lourd de la raffinerie). Haute densité énergétique, viscosité élevée, nécessite un préchauffage avant utilisation.",
+        "use": "Combustible pour les centrales électriques, les grandes installations industrielles et les chaudières à forte puissance thermique. Utilisé aussi comme soute pour certains navires."
       }
     }
   },

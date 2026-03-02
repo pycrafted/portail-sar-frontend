@@ -257,7 +257,7 @@ export default function ActivitesPage() {
       {/* Produits Finis – 8 produits de la SAR */}
       <section
         id="products"
-        className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
+        className="pt-4 sm:pt-6 md:pt-8 pb-4 sm:pb-6 md:pb-8 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
         ref={ref2}
       >
         <div className="max-w-[98%] mx-auto px-3 sm:px-4 md:px-6 lg:px-6">
@@ -272,8 +272,9 @@ export default function ActivitesPage() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12">
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-6 sm:mt-8 md:mt-10">
+          {/* Grille responsive : 1 colonne mobile, 2 en tablette, 4 en desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {finalProducts.map((product, index) => {
               const Icon = product.icon
               return (
@@ -308,7 +309,7 @@ export default function ActivitesPage() {
                   className="group"
                 >
                   <motion.div
-                    className="relative flex items-start gap-4 sm:gap-5 p-5 sm:p-6 md:p-7 rounded-xl border-2 border-gray-200 bg-white shadow-md h-full min-h-[5.5rem] sm:min-h-[7rem] overflow-hidden cursor-pointer"
+                    className="relative flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 p-4 sm:p-5 md:p-6 rounded-xl border-2 border-gray-200 bg-white shadow-md h-full min-h-[5.5rem] sm:min-h-[7rem] overflow-hidden transition-colors"
                     animate={
                       inView2
                         ? {
@@ -341,8 +342,9 @@ export default function ActivitesPage() {
                       transition={{ duration: 0.3 }}
                       aria-hidden
                     />
+                    {/* Icône – centrée sur mobile, à gauche sur desktop */}
                     <motion.div
-                      className={`flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br ${product.color} flex items-center justify-center shadow-md relative z-10`}
+                      className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex items-center justify-center shadow-sm relative z-10 mb-2 sm:mb-0"
                       animate={
                         inView2
                           ? {
@@ -375,11 +377,12 @@ export default function ActivitesPage() {
                         }}
                         whileHover={{ scale: 1.1 }}
                       >
-                        <SafeIcon Icon={Icon} className="text-white w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
+                        <SafeIcon Icon={Icon} className="text-primary w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
                       </motion.div>
                     </motion.div>
+                    {/* Libellé produit – taille et alignement adaptés */}
                     <motion.span
-                      className="relative z-10 flex-1 min-w-0 text-base sm:text-lg md:text-xl font-bold text-gray-900 break-words leading-tight"
+                      className="relative z-10 flex-1 min-w-0 text-sm sm:text-base md:text-lg font-bold text-gray-900 break-words leading-tight text-left"
                     >
                       {t(`finalProducts.products.${product.key}.name`)}
                     </motion.span>
@@ -388,13 +391,14 @@ export default function ActivitesPage() {
               )
             })}
           </div>
+
         </div>
       </section>
 
       {/* Processus de Raffinage - Schéma Interactif */}
       <section
         id="refining"
-        className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
+        className="pt-4 sm:pt-6 md:pt-8 pb-4 sm:pb-6 md:pb-8 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
         ref={ref}
       >
 
@@ -473,7 +477,7 @@ export default function ActivitesPage() {
                       <CardHeader className="flex-shrink-0 relative z-10">
                         <div className="flex items-center gap-4 mb-4">
                           <motion.div
-                            className={`w-16 h-16 rounded-full bg-gradient-to-br ${step.color} flex items-center justify-center shadow-lg flex-shrink-0 relative`}
+                            className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center shadow-sm flex-shrink-0 relative"
                             whileHover={{ 
                               scale: 1.2, 
                               rotate: 360,
@@ -493,7 +497,7 @@ export default function ActivitesPage() {
                               rotate: { duration: 0.6 }
                             }}
                           >
-                            <SafeIcon Icon={Icon} className="text-white" size={32} />
+                            <SafeIcon Icon={Icon} className="text-primary" size={32} />
                             {/* Particules autour de l'icône */}
                             <motion.div
                               className="absolute inset-0 rounded-full"
@@ -598,7 +602,7 @@ export default function ActivitesPage() {
       {/* Sécurité */}
       <section
         id="safety"
-        className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
+        className="pt-4 sm:pt-6 md:pt-8 pb-4 sm:pb-6 md:pb-8 bg-white relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
         ref={ref3}
       >
         {/* Titre avec animation d'entrée marquée */}
@@ -741,7 +745,7 @@ export default function ActivitesPage() {
       {/* Laboratoire */}
       <section
         id="laboratory"
-        className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden"
+        className="pt-4 sm:pt-6 md:pt-8 pb-4 sm:pb-6 md:pb-8 bg-white relative overflow-hidden"
         ref={ref5}
       >
         {/* Titre avec animation d'entrée marquée */}
@@ -845,7 +849,7 @@ export default function ActivitesPage() {
       </section>
 
       {/* RSE */}
-      <section className="pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 bg-white relative overflow-hidden">
+      <section className="pt-4 sm:pt-6 md:pt-8 pb-4 sm:pb-6 md:pb-8 bg-white relative overflow-hidden">
         {/* Titre avec animation d'entrée marquée */}
         <div className="max-w-[98%] mx-auto px-3 sm:px-4 md:px-6 lg:px-6">
           <div className="max-w-[98%] mx-auto">

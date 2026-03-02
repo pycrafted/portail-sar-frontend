@@ -32,7 +32,7 @@ export default function ValuesSection() {
   ]
 
   return (
-    <section className="py-12 sm:py-16 md:py-24 bg-white relative overflow-hidden">
+    <section className="pt-8 sm:pt-10 md:pt-12 pb-8 sm:pb-10 md:pb-12 bg-white relative overflow-hidden">
       <div className="px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="max-w-[98%] mx-auto">
           <SectionLabel title={`${t('titlePart1')} ${t('titlePart2')}`} size="small" />

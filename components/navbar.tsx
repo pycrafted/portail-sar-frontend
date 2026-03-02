@@ -49,17 +49,16 @@ export default function Navbar() {
     setIsChangingLanguage(false)
   }, [locale])
 
+  const scrollToTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }
+
   const menuItems = [
     { name: t('home'), href: `/${locale}` },
-    {
-      name: t('company'),
-      href: `/${locale}/entreprise`,
-      dropdown: [
-        { name: t('presentation'), href: `/${locale}/entreprise` },
-        { name: t('activities'), href: `/${locale}/activites` },
-      ],
-    },
-    { name: t('projetSar20'), href: `/${locale}/projets/sar-2-0` },
+    { name: t('company'), href: `/${locale}/entreprise#mot-du-directeur` },
+    { name: t('activities'), href: `/${locale}/activites` },
     { name: t('news'), href: `/${locale}/actualite` },
     {
       name: t('opportunities'),
@@ -347,6 +346,7 @@ export default function Navbar() {
                             <Link
                               key={subItem.href}
                               href={subItem.href}
+                              onClick={scrollToTop}
                               className="block px-4 py-3 text-sm text-foreground/80 hover:bg-primary/10 hover:text-primary transition-colors"
                             >
                               {subItem.name}
@@ -359,6 +359,7 @@ export default function Navbar() {
                 ) : (
                   <Link
                     href={item.href}
+                      onClick={scrollToTop}
                     className="text-sm font-medium text-foreground/80 hover:text-accent transition-colors relative group"
                   >
                     {item.name}
@@ -488,7 +489,10 @@ export default function Navbar() {
                               <Link
                                 key={subItem.href}
                                 href={subItem.href}
-                                onClick={() => setIsOpen(false)}
+                              onClick={() => {
+                                scrollToTop()
+                                setIsOpen(false)
+                              }}
                                 className="block text-sm text-foreground/70 hover:text-accent transition-colors py-3 min-h-[44px] flex items-center touch-manipulation"
                               >
                                 {subItem.name}
@@ -501,7 +505,10 @@ export default function Navbar() {
                   ) : (
                     <Link
                       href={item.href}
-                      onClick={() => setIsOpen(false)}
+                      onClick={() => {
+                        scrollToTop()
+                        setIsOpen(false)
+                      }}
                       className="block text-base font-medium text-foreground/80 hover:text-accent transition-colors py-3 min-h-[48px] flex items-center touch-manipulation"
                     >
                       {item.name}
