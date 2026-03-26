@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useLocale } from "next-intl"
 import { Card, CardContent } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
-import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react"
+import { ExternalLink, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react"
 import { ACTUALITES_LIST, type SocialAction } from "@/lib/actualites-data"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
@@ -77,7 +77,7 @@ export default function RSEFeaturedCards() {
   const listLength = actions.length
 
   const totalPages = Math.ceil(listLength / VISIBLE_COUNT)
-  const currentPage = listLength <= VISIBLE_COUNT ? 0 : Math.round(startIndex / VISIBLE_COUNT) % totalPages
+
 
   const handlePrev = () => {
     setDirection(-1)
@@ -163,12 +163,22 @@ export default function RSEFeaturedCards() {
                   </p>
 
                   <div className="mt-auto">
-                    <Link
-                      href={`/${locale}/actualite`}
-                      className="text-primary text-xs sm:text-sm font-semibold hover:underline tracking-wide"
-                    >
-                      {isFr ? "LIRE PLUS" : "READ MORE"}
-                    </Link>
+                    {hasLinkedIn && action.linkedInUrl ? (
+                      <button
+                        type="button"
+                        onClick={() => setModalLinkedInUrl(action.linkedInUrl!)}
+                        className="text-primary text-xs sm:text-sm font-semibold hover:underline tracking-wide"
+                      >
+                        {isFr ? "LIRE PLUS" : "READ MORE"}
+                      </button>
+                    ) : (
+                      <Link
+                        href={`/${locale}/actualite`}
+                        className="text-primary text-xs sm:text-sm font-semibold hover:underline tracking-wide"
+                      >
+                        {isFr ? "LIRE PLUS" : "READ MORE"}
+                      </Link>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -178,10 +188,18 @@ export default function RSEFeaturedCards() {
         </AnimatePresence>
         </div>
 
-        {/* Contrôles pagination */}
-        {listLength > VISIBLE_COUNT && (
-          <div className="flex justify-end">
-            <div className="flex gap-1.5 sm:gap-2">
+        {/* Bouton + Pagination alignés */}
+        <div className="relative flex items-center justify-center mt-8">
+          <Link
+            href={`/${locale}/actualite`}
+            className="inline-flex items-center gap-2 px-6 py-2.5 border border-primary text-primary text-sm font-semibold tracking-wide hover:bg-primary hover:text-white transition-colors duration-200"
+          >
+            {isFr ? "Voir toutes les actualités" : "View all news"}
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+
+          {listLength > VISIBLE_COUNT && (
+            <div className="absolute right-0 flex gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={handlePrev}
@@ -199,8 +217,8 @@ export default function RSEFeaturedCards() {
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       <Dialog open={!!modalLinkedInUrl} onOpenChange={(open) => !open && setModalLinkedInUrl(null)}>

@@ -1,6 +1,6 @@
 "use client"
 
-import { MapPin, Navigation2, ExternalLink } from "lucide-react"
+import { MapPin, ExternalLink } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
@@ -17,10 +17,10 @@ export default function LocationsSection() {
   const mapLang = locale === 'en' ? 'en' : 'fr'
 
   return (
-    <section className="pt-0 pb-24 bg-white relative overflow-hidden" ref={ref}>
+    <section className="pt-10 sm:pt-12 pb-24 bg-slate-100 relative overflow-hidden" ref={ref}>
       <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
         <div className="max-w-[98%] mx-auto">
-          <SectionLabel title={t('locations')} size="small" />
+          <SectionLabel title={t('locations')} size="small" variant="overline" />
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
@@ -31,7 +31,7 @@ export default function LocationsSection() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Card className="border-2 border-gray-200 hover:border-accent transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden group">
+            <Card className="!rounded-none border-2 border-gray-200 hover:border-accent transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden group">
               <CardContent className="p-0">
                 <div className="relative">
                   <div className="aspect-video relative overflow-hidden bg-gray-100">
@@ -66,25 +66,11 @@ export default function LocationsSection() {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-bold mb-2 group-hover:text-accent transition-colors">{t('headquarters')}</h3>
-                      <p className="text-sm text-muted-foreground mb-1 flex items-center gap-2">
-                        <Navigation2 size={14} />
-                        {t('headquartersAddress')}
-                      </p>
+                      <p className="text-sm text-muted-foreground mb-1">{t('headquartersAddress')}</p>
+                      <p className="text-sm text-muted-foreground">Près du palais de la République</p>
                       <p className="text-sm text-muted-foreground">{t('dakarSenegal')}</p>
-                      <p className="text-xs text-muted-foreground mt-2 font-mono">
-                        {siegeCoords.lat}, {siegeCoords.lng}
-                      </p>
                     </div>
                   </div>
-                  <a
-                    href={`https://www.google.com/maps/dir/?api=1&destination=${siegeCoords.lat},${siegeCoords.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent/80 transition-colors"
-                  >
-                    <Navigation2 size={16} />
-                    {t('getDirections')}
-                  </a>
                 </div>
               </CardContent>
             </Card>
@@ -96,7 +82,7 @@ export default function LocationsSection() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <Card className="border-2 border-gray-200 hover:border-accent transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden group">
+            <Card className="!rounded-none border-2 border-gray-200 hover:border-accent transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden group">
               <CardContent className="p-0">
                 <div className="relative">
                   <div className="aspect-video relative overflow-hidden bg-gray-100">
@@ -131,25 +117,11 @@ export default function LocationsSection() {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-bold mb-2 group-hover:text-accent transition-colors">{t('refinery')}</h3>
-                      <p className="text-sm text-muted-foreground mb-1 flex items-center gap-2">
-                        <Navigation2 size={14} />
-                        {t('factoryAddress')}
-                      </p>
+                      <p className="text-sm text-muted-foreground mb-1">{t('factoryAddress')}</p>
+                      <p className="text-sm text-muted-foreground">Près du rond point Sicap Mbao</p>
                       <p className="text-sm text-muted-foreground">{t('dakarSenegal')}</p>
-                      <p className="text-xs text-muted-foreground mt-2 font-mono">
-                        {usineCoords.lat}, {usineCoords.lng}
-                      </p>
                     </div>
                   </div>
-                  <a
-                    href={`https://www.google.com/maps/dir/?api=1&destination=${usineCoords.lat},${usineCoords.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent/80 transition-colors"
-                  >
-                    <Navigation2 size={16} />
-                    {t('getDirections')}
-                  </a>
                 </div>
               </CardContent>
             </Card>

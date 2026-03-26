@@ -2,11 +2,10 @@
 
 import { useState, useEffect } from "react"
 import { useTranslations, useLocale } from 'next-intl'
-import { Newspaper } from "lucide-react"
 import Hero from "@/components/hero"
 import CeoMessage from "@/components/ceo-message"
 import Timeline from "@/components/timeline"
-import VisiteGuideeBlock from "@/components/visite-guidee-block"
+import CertificationsSection from "@/components/certifications-section"
 import LocationsSection from "@/components/locations-section"
 import ActivitiesGrid from "@/components/activities-grid"
 import KeyFiguresSection from "@/components/key-figures-section"
@@ -26,10 +25,8 @@ interface Actualite {
 
 export default function Home() {
   const t = useTranslations()
-  const tNavbar = useTranslations('navbar')
   const locale = useLocale()
   const [ref3, inView3] = useInView({ triggerOnce: true, threshold: 0.3 })
-  const [refVisite, inViewVisite] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [latestNews, setLatestNews] = useState<{ title: string }[]>([])
   const [loadingNews, setLoadingNews] = useState(true)
 
@@ -150,31 +147,14 @@ export default function Home() {
 
       <InstitutionalVideo />
 
-      <section ref={ref3} className="pt-0 sm:pt-1 md:pt-2 pb-16 sm:pb-20 md:pb-24 px-3 sm:px-4 md:px-6 bg-white">
+      <section ref={ref3} className="pt-10 sm:pt-12 md:pt-14 pb-16 sm:pb-20 md:pb-24 px-3 sm:px-4 md:px-6 bg-slate-100">
         <div className="max-w-full sm:max-w-[98%] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView3 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          {/* Étiquette alternative pour \"Actualités\" calquée sur le design \"Médias / Vidéos\" */} 
-          <div className="mb-6 sm:mb-8">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shadow-sm">
-                  <Newspaper className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div>
-                  <p className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary/80 font-semibold">
-                    Médias
-                  </p>
-                  <h2 className="text-base sm:text-xl md:text-2xl font-bold text-gray-900 leading-snug">
-                    {t('news.title')}
-                  </h2>
-                </div>
-              </div>
-            </div>
-          </div>
+          <SectionLabel title={t('news.title')} size="small" variant="overline" />
           <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-5 sm:mt-6 md:mt-8">
             <RSEFeaturedCards />
           </div>
@@ -184,23 +164,7 @@ export default function Home() {
 
       <KeyFiguresSection />
 
-      {/* Visite guidée */}
-      <section id="visite-guidee" className="pt-6 sm:pt-10 md:pt-14 lg:pt-16 pb-12 sm:pb-16 md:pb-20 lg:pb-24 bg-white overflow-hidden scroll-mt-20 sm:scroll-mt-24" ref={refVisite}>
-        <div className="max-w-full sm:max-w-[98%] mx-auto px-3 sm:px-4 md:px-6">
-          <div className="max-w-full sm:max-w-[98%] mx-auto">
-            <SectionLabel title={tNavbar('visiteGuidee')} size="small" />
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-5 sm:mt-8 md:mt-10 lg:mt-12">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inViewVisite ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-          >
-            <VisiteGuideeBlock />
-          </motion.div>
-        </div>
-      </section>
+      <CertificationsSection />
 
       <LocationsSection />
 
@@ -217,7 +181,7 @@ export default function Home() {
         
         <div className="px-3 sm:px-4 md:px-6 relative z-10">
           <div className="max-w-full sm:max-w-[98%] mx-auto">
-            <SectionLabel title={t('partners.title')} size="small" />
+            <SectionLabel title={t('partners.title')} size="small" variant="overline" />
           </div>
         </div>
         <div className="relative z-10">

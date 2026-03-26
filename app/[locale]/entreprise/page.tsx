@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  Target,
   Users2,
   Award,
   Shield,
@@ -10,35 +9,24 @@ import {
   CheckCircle,
   TrendingUp,
   Calendar,
-  Building2,
-  User,
   Briefcase,
-  Factory,
   Ship,
-  Warehouse,
   FilePenLine as Pipeline,
   Anchor,
   Globe,
-  Zap,
-  BarChart3,
   MapPin,
   FileText,
   Gavel,
   Handshake,
   Leaf,
   FlaskConical,
-  Package,
-  Gauge,
 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Badge } from "@/components/ui/badge"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { useTranslations } from 'next-intl'
 import SectionLabel from "@/components/section-label"
 import ValuesSection from "@/components/values-section"
-import CertificationsSection from "@/components/certifications-section"
+import VisiteGuideeBlock from "@/components/visite-guidee-block"
 import OrgChart from "@/components/org-chart"
 import CeoMessageEntreprise from "@/components/ceo-message-entreprise"
 import { useState } from "react"
@@ -49,44 +37,15 @@ export default function EntreprisePage() {
   const [ref2, inView2] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [ref3, inView3] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [ref4, inView4] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [ref5, inView5] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [ref5] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [hoveredSegment, setHoveredSegment] = useState<{ name: string; percentage: number; color: string } | null>(null)
-  const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 })
-
   // Données des actionnaires
   const shareholders = [
-    { name: "Petrosen", percentage: 83.7, color: "#e52621" },
-    { name: "Sahara", percentage: 15.1, color: "#f97316" },
-    { name: "Locafrique", percentage: 0.9, color: "#3b82f6" },
-    { name: "Total", percentage: 0.2, color: "#10b981" },
+    { name: "Petrosen", percentage: 83.7, color: "#C0392B" },
+    { name: "Sahara", percentage: 15.1, color: "#1A3A6B" },
+    { name: "Locafrique", percentage: 0.9, color: "#D4922A" },
+    { name: "Total", percentage: 0.2, color: "#7A8FA0" },
   ]
-
-  // Fonction pour créer un path de secteur circulaire
-  const createPieSlice = (startAngle: number, endAngle: number, radius: number) => {
-    const start = {
-      x: 100 + radius * Math.cos((startAngle * Math.PI) / 180),
-      y: 100 + radius * Math.sin((startAngle * Math.PI) / 180),
-    }
-    const end = {
-      x: 100 + radius * Math.cos((endAngle * Math.PI) / 180),
-      y: 100 + radius * Math.sin((endAngle * Math.PI) / 180),
-    }
-    const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0
-    
-    return `M 100 100 L ${start.x} ${start.y} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${end.x} ${end.y} Z`
-  }
-
-  const handleMouseMove = (e: React.MouseEvent<SVGPathElement>, segment: typeof shareholders[0]) => {
-    const container = e.currentTarget.closest('.relative')
-    if (!container) return
-    
-    const containerRect = container.getBoundingClientRect()
-    const x = e.clientX - containerRect.left
-    const y = e.clientY - containerRect.top
-    
-    setTooltipPosition({ x, y })
-    setHoveredSegment(segment)
-  }
 
   // Historique complet
   const timeline = [
@@ -293,10 +252,10 @@ export default function EntreprisePage() {
       {/* Mot du Directeur général – contenu spécifique à la page Entreprise */}
       <CeoMessageEntreprise />
       {/* Mission & Vision */}
-      <section className="pt-8 sm:pt-10 md:pt-12 pb-8 sm:pb-10 md:pb-12 bg-white">
+      <section className="pt-8 sm:pt-10 md:pt-12 pb-8 sm:pb-10 md:pb-12 bg-slate-50">
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('missionVision.sectionTitle')} size="small" />
+            <SectionLabel title={t('missionVision.sectionTitle')} size="small" variant="overline" />
                 </div>
               </div>
 
@@ -304,87 +263,58 @@ export default function EntreprisePage() {
                 <div className="grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-10 lg:gap-12">
                   {/* Mission */}
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: -15 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-                    transition={{ duration: 0.7, delay: 0, type: "spring", stiffness: 100 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0, ease: [0.25, 0.46, 0.45, 0.94] }}
                     viewport={{ once: true }}
+                    className="bg-white p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary h-full flex flex-col transition-shadow duration-300 hover:shadow-md"
                   >
-              <Card className="border-2 border-accent h-full" style={{ backgroundColor: '#ffffff' }}>
-                <CardHeader>
-                  <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                    <Target className="text-accent" size={24} />
-                    <CardTitle className="text-xl sm:text-2xl md:text-3xl text-gray-900">{t('missionVision.mission.title')}</CardTitle>
-                        </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed mb-4 sm:mb-6">
-                    {t('missionVision.mission.description')}
-                  </p>
-                  <div className="space-y-2 sm:space-y-3">
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <CheckCircle className="text-accent mt-1 flex-shrink-0" size={18} />
-                      <span className="text-sm sm:text-base text-gray-700">{t('missionVision.mission.point1')}</span>
-                    </div>
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <CheckCircle className="text-accent mt-1 flex-shrink-0" size={18} />
-                      <span className="text-sm sm:text-base text-gray-700">{t('missionVision.mission.point2')}</span>
-                          </div>
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <CheckCircle className="text-accent mt-1 flex-shrink-0" size={18} />
-                      <span className="text-sm sm:text-base text-gray-700">{t('missionVision.mission.point3')}</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('missionVision.mission.title')}</p>
+                    <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-4" aria-hidden />
+                    <p className="text-sm text-neutral-600 leading-relaxed mb-5">
+                      {t('missionVision.mission.description')}
+                    </p>
+                    <ul className="space-y-2 flex-1">
+                      {[t('missionVision.mission.point1'), t('missionVision.mission.point2'), t('missionVision.mission.point3')].map((point, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                          <span className="flex-shrink-0 text-primary/50 mt-0.5">—</span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </motion.div>
 
                   {/* Vision */}
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: -15 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-                    transition={{ duration: 0.7, delay: 0.15, type: "spring", stiffness: 100 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
                     viewport={{ once: true }}
+                    className="bg-white p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary h-full flex flex-col transition-shadow duration-300 hover:shadow-md"
                   >
-              <Card className="border-2 border-accent h-full" style={{ backgroundColor: '#ffffff' }}>
-                <CardHeader>
-                  <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                    <TrendingUp className="text-accent" size={24} />
-                    <CardTitle className="text-xl sm:text-2xl md:text-3xl text-gray-900">{t('missionVision.vision.title')}</CardTitle>
-                        </div>
-                </CardHeader>
-                <CardContent>
-                        <p className="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed mb-4 sm:mb-6">
-                    {t('missionVision.vision.description')}
-                        </p>
-                  <div className="bg-gradient-to-br from-accent to-accent/80 text-white p-4 sm:p-5 md:p-6 rounded-lg mb-4 sm:mb-6">
-                          <div className="text-2xl sm:text-3xl md:text-4xl font-bold mb-1 sm:mb-2">
-                            {t('missionVision.vision.sar20').split('SAR 2').map((part, index, array) => 
-                              index === array.length - 1 ? part : (
-                                <span key={index}>
-                                  {part}
-                                  <span className="text-white">SAR 2</span>
-                                </span>
-                              )
-                            )}
-                          </div>
-                    <div className="text-sm sm:text-base md:text-lg opacity-90">{t('missionVision.vision.sar20Subtitle')}</div>
-                  </div>
-                  <div className="space-y-2 sm:space-y-3">
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <Zap className="text-accent mt-1 flex-shrink-0" size={18} />
-                      <span className="text-sm sm:text-base text-gray-700">{t('missionVision.vision.point1')}</span>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('missionVision.vision.title')}</p>
+                    <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-4" aria-hidden />
+                    <p className="text-sm text-neutral-600 leading-relaxed mb-5">
+                      {t('missionVision.vision.description')}
+                    </p>
+                    <div className="bg-primary/5 border-l-4 border-primary text-gray-900 p-4 sm:p-5 mb-5 self-start w-full max-w-xs">
+                      <div className="text-2xl sm:text-3xl font-bold mb-1">
+                        {t('missionVision.vision.sar20').split('SAR 2').map((part, index, array) =>
+                          index === array.length - 1 ? part : (
+                            <span key={index}>{part}<span className="text-primary">SAR 2</span></span>
+                          )
+                        )}
+                      </div>
+                      <div className="text-sm opacity-80">{t('missionVision.vision.sar20Subtitle')}</div>
                     </div>
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <Zap className="text-accent mt-1 flex-shrink-0" size={18} />
-                      <span className="text-sm sm:text-base text-gray-700">{t('missionVision.vision.point2')}</span>
-                    </div>
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <Zap className="text-accent mt-1 flex-shrink-0" size={18} />
-                      <span className="text-sm sm:text-base text-gray-700">{t('missionVision.vision.point3')}</span>
-                    </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <ul className="space-y-2 flex-1">
+                      {[t('missionVision.vision.point1'), t('missionVision.vision.point2'), t('missionVision.vision.point3')].map((point, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                          <span className="flex-shrink-0 text-primary/50 mt-0.5">—</span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </motion.div>
                 </div>
               </div>
@@ -393,140 +323,81 @@ export default function EntreprisePage() {
       <ValuesSection />
 
       {/* Gouvernance */}
-      <section className="pt-8 sm:pt-10 md:pt-12 pb-0 bg-white" ref={ref2} style={{ backgroundColor: '#ffffff' }}>
+      <section className="pt-8 sm:pt-10 md:pt-12 pb-2 bg-slate-50" ref={ref2}>
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('governance.sectionTitle')} size="small" />
+            <SectionLabel title={t('governance.sectionTitle')} size="small" variant="overline" />
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12 md:mt-16">
-          {/* Direction Générale */}
-                <div className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: -15 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-                    transition={{ duration: 0.7, delay: 0, type: "spring", stiffness: 100 }}
-                    viewport={{ once: true }}
-                  >
-              <Card className="border-2 border-accent h-full" style={{ backgroundColor: '#ffffff' }}>
-                      <CardContent className="p-4 sm:p-6 md:p-8">
-                        <div className="flex items-start gap-3 sm:gap-4 md:gap-6">
-                          <div className="flex-shrink-0">
-                      <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
-                              <User size={28} className="text-white sm:w-8 sm:h-8 md:w-9 md:h-9" />
-                            </div>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                      <Badge className="bg-accent/10 text-accent border-accent mb-2 sm:mb-3 text-xs sm:text-sm">
-                        <span className="sm:hidden">PCA</span>
-                        <span className="hidden sm:inline">{t('governance.president.role')}</span>
-                      </Badge>
-                      <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 text-gray-900">{t('governance.president.name')}</h3>
-                      <p className="text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4">
-                        {t('governance.president.description')}
-                      </p>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
 
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: -15 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-                    transition={{ duration: 0.7, delay: 0.15, type: "spring", stiffness: 100 }}
-                    viewport={{ once: true }}
-                  >
-              <Card className="border-2 border-accent h-full" style={{ backgroundColor: '#ffffff' }}>
-                      <CardContent className="p-4 sm:p-6 md:p-8">
-                        <div className="flex items-start gap-3 sm:gap-4 md:gap-6">
-                          <div className="flex-shrink-0">
-                            <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
-                              <User size={28} className="text-white sm:w-8 sm:h-8 md:w-9 md:h-9" />
-                            </div>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                      <Badge className="bg-accent/10 text-accent border-accent mb-2 sm:mb-3 text-xs sm:text-sm">{t('governance.directorGeneral.role')}</Badge>
-                            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 text-gray-900">{t('governance.directorGeneral.name')}</h3>
-                      <p className="text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4">
-                        {t('governance.directorGeneral.description')}
-                      </p>
-                      <p className="text-xs sm:text-sm italic text-gray-600">
-                        "{t('governance.directorGeneral.quote')}"
-                      </p>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                </div>
+          {/* Ligne 1 : Tutelle | Ministre */}
+          <div className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-6 sm:mb-8 items-stretch">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0, ease: [0.25, 0.46, 0.45, 0.94] }}
+              viewport={{ once: true }}
+              className="bg-white p-4 sm:p-5 md:p-6 border border-neutral-200 border-l-4 border-l-primary h-full flex flex-col transition-shadow duration-300 hover:shadow-md"
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('governance.tutelle.label')}</p>
+              <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+              <h3 className="text-lg sm:text-xl font-bold mb-2 text-gray-900">{t('governance.tutelle.title')}</h3>
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed flex-1">{t('governance.tutelle.description')}</p>
+            </motion.div>
 
-          {/* Tutelle et Actionnariat */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
+              viewport={{ once: true }}
+              className="bg-white p-4 sm:p-5 md:p-6 border border-neutral-200 border-l-4 border-l-primary h-full flex flex-col transition-shadow duration-300 hover:shadow-md"
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('governance.ministre.label')}</p>
+              <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+              <h3 className="text-lg sm:text-xl font-bold mb-2 text-gray-900">{t('governance.ministre.title')}</h3>
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed flex-1">{t('governance.ministre.description')}</p>
+            </motion.div>
+          </div>
+
+          {/* Ligne 2 : PCA + DG (gauche) | Actionnariat (droite) */}
           <div className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12 items-stretch">
-                  {/* Colonne gauche : Tutelle et Nomination */}
-                  <div className="flex flex-col gap-4 sm:gap-5 md:gap-6 h-full">
-                    {/* Carte Ministre (en premier) */}
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: -15 }}
-                      whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-                      transition={{ duration: 0.7, delay: 0, type: "spring", stiffness: 100 }}
-                      viewport={{ once: true }}
-                      className="flex-1"
-                    >
-                      <Card className="border-2 border-accent h-full" style={{ backgroundColor: '#ffffff' }}>
-                        <CardContent className="p-3 sm:p-4 md:p-5 h-full flex flex-col">
-                          <div className="flex items-start gap-2 sm:gap-3 flex-1">
-                            <div className="flex-shrink-0">
-                              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
-                                <User size={20} className="text-white sm:w-5 sm:h-5" />
-                              </div>
-                            </div>
-                            <div className="flex-1 min-w-0 flex flex-col">
-                              <Badge className="bg-accent/10 text-accent border-accent mb-2 sm:mb-3 text-xs sm:text-sm">
-                                {t('governance.ministre.label')}
-                              </Badge>
-                              <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 text-gray-900">{t('governance.ministre.title')}</h3>
-                              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed flex-1">
-                                {t('governance.ministre.description')}
-                              </p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
+            {/* Colonne gauche : PCA au-dessus, DG en-dessous */}
+            <div className="flex flex-col gap-4 sm:gap-6 md:gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0, ease: [0.25, 0.46, 0.45, 0.94] }}
+                viewport={{ once: true }}
+                className="bg-white p-4 sm:p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary transition-shadow duration-300 hover:shadow-md"
+              >
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">
+                  <span className="sm:hidden">PCA</span>
+                  <span className="hidden sm:inline">{t('governance.president.role')}</span>
+                </p>
+                <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+                <h3 className="text-lg sm:text-xl font-bold mb-2 text-gray-900">{t('governance.president.name')}</h3>
+                <p className="text-xs sm:text-sm text-neutral-600">{t('governance.president.description')}</p>
+              </motion.div>
 
-                    {/* Carte Tutelle (en second) */}
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: -15 }}
-                      whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-                      transition={{ duration: 0.7, delay: 0.15, type: "spring", stiffness: 100 }}
-                      viewport={{ once: true }}
-                      className="flex-1"
-                    >
-                      <Card className="border-2 border-accent h-full" style={{ backgroundColor: '#ffffff' }}>
-                        <CardContent className="p-4 sm:p-5 md:p-6 h-full flex flex-col">
-                          <div className="flex items-start gap-3 sm:gap-4 flex-1">
-                            <div className="flex-shrink-0">
-                              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
-                                <Building2 size={24} className="text-white sm:w-6 sm:h-6" />
-                              </div>
-                            </div>
-                            <div className="flex-1 min-w-0 flex flex-col">
-                              <Badge className="bg-accent/10 text-accent border-accent mb-2 sm:mb-3 text-xs sm:text-sm">
-                                {t('governance.tutelle.label')}
-                              </Badge>
-                              <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-2 text-gray-900">{t('governance.tutelle.title')}</h3>
-                              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed flex-1">
-                                {t('governance.tutelle.description')}
-                              </p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  </div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
+                viewport={{ once: true }}
+                className="bg-white p-4 sm:p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary transition-shadow duration-300 hover:shadow-md"
+              >
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('governance.directorGeneral.role')}</p>
+                <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+                <h3 className="text-lg sm:text-xl font-bold mb-2 text-gray-900">{t('governance.directorGeneral.name')}</h3>
+                <p className="text-xs sm:text-sm text-neutral-600 mb-2 sm:mb-3">{t('governance.directorGeneral.description')}</p>
+                <p className="text-xs sm:text-sm italic text-gray-500">"{t('governance.directorGeneral.quote')}"</p>
+              </motion.div>
+            </div>
 
+            {/* Colonne droite : Actionnariat */}
+            <div className="h-full">
                   <motion.div
                     initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: -15 }}
                     whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
@@ -534,172 +405,167 @@ export default function EntreprisePage() {
                     viewport={{ once: true }}
                     className="h-full"
                   >
-                    <Card className="border-2 border-accent h-full" style={{ backgroundColor: '#ffffff' }}>
-                      <CardContent className="p-4 sm:p-6 md:p-8">
-                        <div className="flex items-start gap-3 sm:gap-4 md:gap-6 mb-4 sm:mb-6">
-                          <div className="flex-shrink-0">
-                            <div className="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center">
-                              <BarChart3 size={28} className="text-white sm:w-8 sm:h-8 md:w-9 md:h-9" />
-                            </div>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <Badge className="bg-accent/10 text-accent border-accent mb-2 sm:mb-3 text-xs sm:text-sm">
-                              {t('governance.shareholding.label')}
-                            </Badge>
-                            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1 text-gray-900">{t('governance.shareholding.title')}</h3>
-                          </div>
+                    <div className="bg-white p-4 sm:p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary h-full transition-shadow duration-300 hover:shadow-md">
+                        <div className="mb-4 sm:mb-6">
+                          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">
+                            {t('governance.shareholding.label')}
+                          </p>
+                          <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+                          <h3 className="text-lg sm:text-xl font-bold mb-1 text-gray-900">{t('governance.shareholding.title')}</h3>
                         </div>
-                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                          {/* Graphique circulaire */}
+                        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 items-center">
+                          {/* Donut chart animé */}
                           <div className="flex items-center justify-center">
                             <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64">
-                              <svg 
-                                viewBox="0 0 200 200" 
+                              <svg
+                                viewBox="0 0 200 200"
                                 className="w-full h-full"
                                 onMouseLeave={() => setHoveredSegment(null)}
                               >
+                                {/* Anneau de fond */}
+                                <circle cx="100" cy="100" r="70" fill="none" stroke="#f1f5f9" strokeWidth="26" />
+
+                                {/* Segments animés */}
                                 {(() => {
-                                  let currentAngle = -90 // Commence en haut (-90 degrés)
-                                  const radius = 90 // Rayon du cercle plein
-                                  
-                                  return shareholders.map((shareholder, index) => {
-                                    const angle = (shareholder.percentage / 100) * 360
-                                    const startAngle = currentAngle
-                                    const endAngle = currentAngle + angle
-                                    const midAngle = (startAngle + endAngle) / 2
-                                    currentAngle = endAngle
-                                    
-                                    // Calculer la position du texte au milieu du secteur
-                                    const textRadius = radius * 0.6 // Positionner le texte à 60% du rayon
-                                    const textX = 100 + textRadius * Math.cos((midAngle * Math.PI) / 180)
-                                    const textY = 100 + textRadius * Math.sin((midAngle * Math.PI) / 180)
-                                    
-                                    // Afficher le pourcentage seulement pour Petrosen et Sahara
-                                    const showPercentage = shareholder.name === "Petrosen" || shareholder.name === "Sahara"
-                                    
+                                  const circumference = 2 * Math.PI * 70
+                                  let cumulativeAngle = -90
+                                  return shareholders.map((s, i) => {
+                                    const segAngle = (s.percentage / 100) * 360
+                                    const rotAngle = cumulativeAngle
+                                    cumulativeAngle += segAngle
+                                    const segLength = (s.percentage / 100) * circumference
+                                    const isHovered = hoveredSegment?.name === s.name
                                     return (
-                                      <g key={index}>
-                                        <path
-                                          d={createPieSlice(startAngle, endAngle, radius)}
-                                          fill={shareholder.color}
-                                          className={`transition-all duration-300 cursor-pointer ${
-                                            hoveredSegment?.name === shareholder.name 
-                                              ? 'opacity-100 scale-105' 
-                                              : 'opacity-90 hover:opacity-100'
-                                          }`}
-                                          style={{
-                                            transformOrigin: '100px 100px',
-                                            filter: hoveredSegment?.name === shareholder.name 
-                                              ? 'brightness(1.1) drop-shadow(0 4px 8px rgba(0,0,0,0.3))' 
-                                              : 'none',
+                                      <g key={s.name} transform={`rotate(${rotAngle}, 100, 100)`}>
+                                        <motion.circle
+                                          cx="100" cy="100" r="70"
+                                          fill="none"
+                                          stroke={s.color}
+                                          initial={{ strokeDasharray: `0 ${circumference}`, opacity: 0 }}
+                                          animate={inView2
+                                            ? { strokeDasharray: `${segLength} ${circumference}`, opacity: 1 }
+                                            : { strokeDasharray: `0 ${circumference}`, opacity: 0 }
+                                          }
+                                          transition={{
+                                            strokeDasharray: { duration: 1.6, delay: i * 0.35, ease: [0.25, 0.46, 0.45, 0.94] },
+                                            opacity: { duration: 0.4, delay: i * 0.35 },
                                           }}
-                                          onMouseEnter={(e) => handleMouseMove(e, shareholder)}
-                                          onMouseMove={(e) => handleMouseMove(e, shareholder)}
+                                          style={{
+                                            cursor: 'pointer',
+                                            strokeWidth: isHovered ? 34 : 26,
+                                            filter: isHovered ? `drop-shadow(0 0 10px ${s.color}BB)` : 'none',
+                                            transition: 'stroke-width 0.25s ease, filter 0.25s ease',
+                                          }}
+                                          onMouseEnter={() => setHoveredSegment(s)}
                                         />
-                                        {/* Texte du pourcentage pour Petrosen et Sahara */}
-                                        {showPercentage && (
-                                          <text
-                                            x={textX}
-                                            y={textY}
-                                            textAnchor="middle"
-                                            dominantBaseline="middle"
-                                            className="fill-white font-bold pointer-events-none"
-                                            style={{
-                                              fontSize: '14px',
-                                              fontWeight: 'bold',
-                                              textShadow: '0 1px 3px rgba(0,0,0,0.7)',
-                                            }}
-                                          >
-                                            {shareholder.percentage}%
-                                          </text>
-                                        )}
                                       </g>
                                     )
                                   })
                                 })()}
+
+                                {/* Cercle blanc central */}
+                                <circle cx="100" cy="100" r="57" fill="white" />
                               </svg>
-                              {/* Tooltip */}
-                              {hoveredSegment && (
-                                <div
-                                  className="absolute z-50 bg-gray-900 text-white px-3 py-2 rounded-lg shadow-xl text-sm pointer-events-none whitespace-nowrap"
-                                  style={{
-                                    left: `${tooltipPosition.x}px`,
-                                    top: `${tooltipPosition.y}px`,
-                                    transform: 'translate(-50%, -100%) translateY(-10px)',
-                                  }}
+
+                              {/* Label central animé */}
+                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <motion.div
+                                  key={hoveredSegment?.name ?? 'default'}
+                                  initial={{ opacity: 0, scale: 0.8 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                                  className="text-center px-2"
                                 >
-                                  <div className="font-bold">{hoveredSegment.name}</div>
-                                  <div className="text-xs opacity-90">{hoveredSegment.percentage}%</div>
-                                  <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></div>
-                                </div>
-                              )}
+                                  {hoveredSegment ? (
+                                    <>
+                                      <p className="text-[11px] font-semibold text-gray-500 leading-none mb-1 truncate max-w-[90px]">
+                                        {hoveredSegment.name}
+                                      </p>
+                                      <p className="text-2xl sm:text-3xl font-bold leading-none tabular-nums" style={{ color: hoveredSegment.color }}>
+                                        {hoveredSegment.percentage}%
+                                      </p>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <p className="text-[10px] font-semibold text-gray-400 leading-none mb-1 uppercase tracking-widest">
+                                        Capital
+                                      </p>
+                                      <p className="text-xl font-bold text-gray-700 leading-none">100%</p>
+                                    </>
+                                  )}
+                                </motion.div>
+                              </div>
                             </div>
                           </div>
-                          
-                          {/* Légende */}
-                          <div className="space-y-2 sm:space-y-3">
-                            <div className="flex items-center gap-2 sm:gap-3">
-                              <div className="w-4 h-4 rounded-full bg-primary flex-shrink-0"></div>
-                              <div className="flex-1">
-                                <div className="flex justify-between items-center">
-                                  <span className="text-sm sm:text-base font-semibold text-gray-900">Petrosen</span>
-                                  <span className="text-sm sm:text-base font-bold text-gray-900">83,7%</span>
+
+                          {/* Légende avec barres animées */}
+                          <div className="space-y-4 sm:space-y-5">
+                            {shareholders.map((s, i) => (
+                              <motion.div
+                                key={s.name}
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={inView2 ? { opacity: 1, x: 0 } : {}}
+                                transition={{ duration: 0.5, delay: 0.3 + i * 0.15 }}
+                                className="cursor-pointer"
+                                onMouseEnter={() => setHoveredSegment(s)}
+                                onMouseLeave={() => setHoveredSegment(null)}
+                              >
+                                <div className="flex items-center justify-between mb-1.5">
+                                  <div className="flex items-center gap-2">
+                                    <motion.span
+                                      className="inline-block w-3 h-3 rounded-full flex-shrink-0"
+                                      style={{ backgroundColor: s.color }}
+                                      animate={{ scale: hoveredSegment?.name === s.name ? 1.5 : 1 }}
+                                      transition={{ duration: 0.2 }}
+                                    />
+                                    <span className="text-sm font-semibold text-gray-800">{s.name}</span>
+                                  </div>
+                                  <motion.span
+                                    className="text-sm font-bold tabular-nums"
+                                    style={{ color: s.color }}
+                                    animate={{ scale: hoveredSegment?.name === s.name ? 1.15 : 1 }}
+                                    transition={{ duration: 0.2 }}
+                                  >
+                                    {s.percentage}%
+                                  </motion.span>
                                 </div>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2 sm:gap-3">
-                              <div className="w-4 h-4 rounded-full bg-[#f97316] flex-shrink-0"></div>
-                              <div className="flex-1">
-                                <div className="flex justify-between items-center">
-                                  <span className="text-sm sm:text-base font-semibold text-gray-900">Sahara</span>
-                                  <span className="text-sm sm:text-base font-bold text-gray-900">15,1%</span>
+                                <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                                  <motion.div
+                                    className="h-full rounded-full"
+                                    style={{ backgroundColor: s.color }}
+                                    initial={{ width: '0%' }}
+                                    animate={inView2 ? { width: `${Math.max(s.percentage, 3)}%` } : { width: '0%' }}
+                                    transition={{ duration: 1.5, delay: 0.5 + i * 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                                  />
                                 </div>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2 sm:gap-3">
-                              <div className="w-4 h-4 rounded-full bg-[#3b82f6] flex-shrink-0"></div>
-                              <div className="flex-1">
-                                <div className="flex justify-between items-center">
-                                  <span className="text-sm sm:text-base font-semibold text-gray-900">Locafrique</span>
-                                  <span className="text-sm sm:text-base font-bold text-gray-900">0,9%</span>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2 sm:gap-3">
-                              <div className="w-4 h-4 rounded-full bg-[#10b981] flex-shrink-0"></div>
-                              <div className="flex-1">
-                                <div className="flex justify-between items-center">
-                                  <span className="text-sm sm:text-base font-semibold text-gray-900">Total</span>
-                                  <span className="text-sm sm:text-base font-bold text-gray-900">0,2%</span>
-                                </div>
-                              </div>
-                            </div>
+                              </motion.div>
+                            ))}
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
+                    </div>
                   </motion.div>
-                </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Organigramme */}
-      <section className="pt-0 pb-0 bg-white" id="organigramme">
+      <section className="pt-8 sm:pt-10 md:pt-12 pb-0 bg-white" id="organigramme">
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('orgChart.sectionTitle')} size="small" />
+            <SectionLabel title={t('orgChart.sectionTitle')} size="small" variant="overline" />
           </div>
         </div>
-        <div className="w-full mt-4 sm:mt-6">
+        <div className="w-full mt-0">
           <OrgChart />
         </div>
       </section>
 
       {/* État des lieux — style aligné sur Composantes du projet */}
-      <section id="etat-des-lieux" className="pt-0 pb-8 sm:pb-10 md:pb-12 bg-white overflow-hidden" ref={ref5}>
+      <section id="etat-des-lieux" className="pt-8 sm:pt-10 md:pt-12 pb-8 sm:pb-10 md:pb-12 bg-slate-50 overflow-hidden" ref={ref5}>
         <div className="px-2 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel title={t('stateOfPlay.sectionTitle')} size="small" />
+            <SectionLabel title={t('stateOfPlay.sectionTitle')} size="small" variant="overline" />
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12">
@@ -710,137 +576,84 @@ export default function EntreprisePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: 0, ease: [0.25, 0.46, 0.45, 0.94] }}
-              whileHover={{ scale: 1.02, boxShadow: "0 10px 25px rgba(0,0,0,0.15)" }}
-              className="bg-white p-6 md:p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-accent h-full flex flex-col min-h-0 overflow-hidden"
+              className="bg-white p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary h-full flex flex-col transition-shadow duration-300 hover:shadow-md"
             >
-              <div className="text-4xl mb-4 flex-shrink-0 text-primary" aria-hidden>
-                <Factory className="w-10 h-10" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                {t('stateOfPlay.raffinerie.title')}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed mb-4">
+              <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('stateOfPlay.raffinerie.title')}</p>
+              <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+              <p className="text-sm text-neutral-600 leading-relaxed mb-5">
                 {t('stateOfPlay.raffinerie.intro')}
               </p>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+              <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
                 {t('stateOfPlay.equipements')}
               </p>
-              <ul className="space-y-4 mb-4 flex-1 min-h-0 overflow-y-auto pr-1">
+              <ul className="space-y-2 mb-5 flex-1">
                 {t.raw('stateOfPlay.raffinerie.equipements')?.map((item: string, i: number) => (
-                  <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={inView5 ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.3, delay: 0.2 + i * 0.04 }}
-                    className="flex items-start gap-2.5 text-muted-foreground text-sm leading-relaxed"
-                  >
-                    <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                    <span className="flex-shrink-0 text-primary/50 mt-0.5">—</span>
                     <span>{item}</span>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
-              <div className="pt-3 border-t border-gray-200 flex-shrink-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
-                  <Gauge className="w-3 h-3" />
-                  {t('stateOfPlay.capacite')}
-                </p>
-                <ul className="space-y-2">
-                  {t.raw('stateOfPlay.raffinerie.capacite')?.map((item: string, i: number) => (
-                    <li key={i} className="text-sm text-gray-800 leading-snug">{item}</li>
-                  ))}
-                </ul>
+              <div className="pt-3 border-t border-gray-100">
+                {t.raw('stateOfPlay.raffinerie.capacite')?.map((item: string, i: number) => (
+                  <p key={i} className="text-xs font-semibold text-gray-700 leading-snug">{item}</p>
+                ))}
               </div>
             </motion.div>
 
             {/* Colonne droite : Zone bruts + Zone finis */}
             <div className="flex flex-col gap-6 md:gap-8 h-full">
-              {/* Zone de stockage de produits bruts */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-                whileHover={{ scale: 1.02, boxShadow: "0 10px 25px rgba(0,0,0,0.15)" }}
-                className="bg-white p-6 md:p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-accent flex-1 min-h-0 overflow-hidden flex flex-col"
+                className="bg-white p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary flex flex-col flex-1 transition-shadow duration-300 hover:shadow-md"
               >
-                <div className="text-4xl mb-4 flex-shrink-0 text-primary" aria-hidden>
-                  <Warehouse className="w-10 h-10" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                  {t('stateOfPlay.zoneBruts.title')}
-                </h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('stateOfPlay.zoneBruts.title')}</p>
+                <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
                   {t('stateOfPlay.equipements')}
                 </p>
-                <ul className="space-y-4 mb-4 flex-1 min-h-0 overflow-y-auto pr-1">
+                <ul className="space-y-2 mb-5 flex-1">
                   {t.raw('stateOfPlay.zoneBruts.equipements')?.map((item: string, i: number) => (
-                    <motion.li
-                      key={i}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={inView5 ? { opacity: 1, x: 0 } : {}}
-                      transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}
-                      className="flex items-start gap-2.5 text-muted-foreground text-sm leading-relaxed"
-                    >
-                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                      <span className="flex-shrink-0 text-primary/50 mt-0.5">—</span>
                       <span>{item}</span>
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
-                <div className="pt-3 border-t border-gray-200 flex-shrink-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1.5">
-                    <Gauge className="w-3 h-3" />
-                    {t('stateOfPlay.capacite')}
-                  </p>
-                  <ul className="space-y-2">
-                    {t.raw('stateOfPlay.zoneBruts.capacite')?.map((item: string, i: number) => (
-                      <li key={i} className="text-sm text-gray-800 leading-snug">{item}</li>
-                    ))}
-                  </ul>
+                <div className="pt-3 border-t border-gray-100">
+                  {t.raw('stateOfPlay.zoneBruts.capacite')?.map((item: string, i: number) => (
+                    <p key={i} className="text-xs font-semibold text-gray-700 leading-snug">{item}</p>
+                  ))}
                 </div>
               </motion.div>
 
-              {/* Zone de stockage de produits fini */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-                whileHover={{ scale: 1.02, boxShadow: "0 10px 25px rgba(0,0,0,0.15)" }}
-                className="bg-white p-6 md:p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-accent flex-1 min-h-0 overflow-hidden flex flex-col"
+                className="bg-white p-6 md:p-8 border border-neutral-200 border-l-4 border-l-primary flex flex-col transition-shadow duration-300 hover:shadow-md"
               >
-                <div className="text-4xl mb-4 flex-shrink-0 text-primary" aria-hidden>
-                  <Package className="w-10 h-10" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                  {t('stateOfPlay.zoneFinis.title')}
-                </h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t('stateOfPlay.zoneFinis.title')}</p>
+                <div className="h-0.5 w-10 bg-primary/70 rounded-full mb-3" aria-hidden />
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
                   {t('stateOfPlay.equipements')}
                 </p>
-                <ul className="space-y-4 mb-4 flex-1 min-h-0 overflow-y-auto pr-1">
+                <ul className="space-y-2 mb-5 flex-1">
                   {t.raw('stateOfPlay.zoneFinis.equipements')?.map((item: string, i: number) => (
-                    <motion.li
-                      key={i}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={inView5 ? { opacity: 1, x: 0 } : {}}
-                      transition={{ duration: 0.3, delay: 0.15 + i * 0.05 }}
-                      className="flex items-start gap-2.5 text-muted-foreground text-sm leading-relaxed"
-                    >
-                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2 text-sm text-neutral-700 leading-relaxed">
+                      <span className="flex-shrink-0 text-primary/50 mt-0.5">—</span>
                       <span>{item}</span>
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
-                <div className="pt-3 border-t border-gray-200 flex-shrink-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1.5">
-                    <Gauge className="w-3 h-3" />
-                    {t('stateOfPlay.capacite')}
-                  </p>
-                  <ul className="space-y-2">
-                    {t.raw('stateOfPlay.zoneFinis.capacite')?.map((item: string, i: number) => (
-                      <li key={i} className="text-sm text-gray-800 leading-snug">{item}</li>
-                    ))}
-                  </ul>
+                <div className="pt-3 border-t border-gray-100">
+                  {t.raw('stateOfPlay.zoneFinis.capacite')?.map((item: string, i: number) => (
+                    <p key={i} className="text-xs font-semibold text-gray-700 leading-snug">{item}</p>
+                  ))}
                 </div>
               </motion.div>
             </div>
@@ -848,7 +661,14 @@ export default function EntreprisePage() {
         </div>
       </section>
 
-      <CertificationsSection />
+      <section className="pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 md:pb-20 bg-white overflow-hidden">
+        <div className="max-w-[98%] mx-auto px-3 sm:px-4 lg:px-6">
+          <SectionLabel title="Foire aux Questions" size="small" variant="overline" />
+        </div>
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-5 sm:mt-8 md:mt-10">
+          <VisiteGuideeBlock />
+        </div>
+      </section>
     </main>
   )
 }

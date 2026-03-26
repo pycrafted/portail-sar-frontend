@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useTranslations, useLocale } from 'next-intl'
 import { usePathname, useRouter } from 'next/navigation'
-import { Menu, X, ChevronDown, Phone, AlertCircle, Linkedin, Facebook, Youtube, MapPin, Mail, Globe } from "lucide-react"
+import { Menu, X, ChevronDown, Search } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { locales } from '@/i18n'
 import { FrenchFlag, BritishFlag } from './flags'
@@ -19,9 +19,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
-  const [showTopBar] = useState(true)
   const [langDropdownOpen, setLangDropdownOpen] = useState(false)
   const [isChangingLanguage, setIsChangingLanguage] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchValue, setSearchValue] = useState("")
 
   useEffect(() => {
     const handleScroll = () => {
@@ -109,185 +110,9 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Barre d'information importante */}
-      <motion.div
-        className="fixed top-0 w-full z-[60] bg-primary text-white shadow-sm overflow-hidden h-[36px] md:h-[52px] lg:h-[36px]"
-        initial={{ y: 0 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-      >
-        <div className="max-w-[98%] mx-auto px-3 sm:px-4 lg:px-6 h-full flex items-center">
-
-          {/* ── xs/mobile < 640px : numéros uniquement, centrés ── */}
-          <div className="sm:hidden flex items-center justify-center gap-4 w-full text-[11px] min-[400px]:text-xs">
-            <motion.a href="tel:800003434"
-              className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation"
-              whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <AlertCircle size={12} className="flex-shrink-0" />
-              <span className="font-bold whitespace-nowrap">800 00 34 34</span>
-            </motion.a>
-            <div className="w-px h-3.5 bg-white/40 flex-shrink-0" />
-            <motion.a href="tel:+221338398439"
-              className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation"
-              whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Phone size={12} className="flex-shrink-0" />
-              <span className="font-bold whitespace-nowrap">33 839 84 39</span>
-            </motion.a>
-          </div>
-
-          {/* ── sm 640–767px : icônes | numéros avec labels | email ── */}
-          <div className="hidden sm:flex md:hidden items-center justify-between w-full text-xs">
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <motion.a href="https://www.linkedin.com/company/sar-senegal" target="_blank" rel="noopener noreferrer"
-                className="hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="LinkedIn">
-                <Linkedin size={14} />
-              </motion.a>
-              <motion.a href="https://www.facebook.com/sar.senegal" target="_blank" rel="noopener noreferrer"
-                className="hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="Facebook">
-                <Facebook size={14} />
-              </motion.a>
-              <motion.a href="https://www.youtube.com/@sar-senegal" target="_blank" rel="noopener noreferrer"
-                className="hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="YouTube">
-                <Youtube size={14} />
-              </motion.a>
-            </div>
-            <div className="flex items-center gap-3">
-              <motion.a href="tel:800003434"
-                className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <AlertCircle size={13} className="flex-shrink-0" />
-                <span className="font-semibold">{t('greenNumber')}</span>
-                <span className="font-bold whitespace-nowrap">800 00 34 34</span>
-              </motion.a>
-              <div className="w-px h-3 bg-white/40 flex-shrink-0" />
-              <motion.a href="tel:+221338398439"
-                className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Phone size={13} className="flex-shrink-0" />
-                <span className="font-semibold">{t('contactUs')}</span>
-                <span className="font-bold whitespace-nowrap">33 839 84 39</span>
-              </motion.a>
-            </div>
-            <motion.a href="mailto:sar@sar.sn"
-              className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation flex-shrink-0"
-              whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Mail size={13} className="flex-shrink-0" />
-              <span className="font-semibold">sar@sar.sn</span>
-            </motion.a>
-          </div>
-
-          {/* ── md 768–1023px : 2 rangées ── */}
-          <div className="hidden md:flex lg:hidden flex-col gap-y-1 w-full text-xs">
-            <div className="flex items-center justify-center gap-5">
-              <motion.a href="tel:800003434"
-                className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <AlertCircle size={13} className="flex-shrink-0" />
-                <span className="font-semibold">{t('greenNumber')}</span>
-                <span className="font-bold">800 00 34 34</span>
-              </motion.a>
-              <div className="w-px h-3.5 bg-white/40 flex-shrink-0" />
-              <motion.a href="tel:+221338398439"
-                className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Phone size={13} className="flex-shrink-0" />
-                <span className="font-semibold">{t('contactUs')}</span>
-                <span className="font-bold">33 839 84 39</span>
-              </motion.a>
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <motion.a href="https://www.linkedin.com/company/sar-senegal" target="_blank" rel="noopener noreferrer"
-                  className="hover:text-white/80 transition-colors touch-manipulation"
-                  whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="LinkedIn">
-                  <Linkedin size={14} />
-                </motion.a>
-                <motion.a href="https://www.facebook.com/sar.senegal" target="_blank" rel="noopener noreferrer"
-                  className="hover:text-white/80 transition-colors touch-manipulation"
-                  whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="Facebook">
-                  <Facebook size={14} />
-                </motion.a>
-                <motion.a href="https://www.youtube.com/@sar-senegal" target="_blank" rel="noopener noreferrer"
-                  className="hover:text-white/80 transition-colors touch-manipulation"
-                  whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="YouTube">
-                  <Youtube size={14} />
-                </motion.a>
-              </div>
-              <div className="flex items-center gap-4">
-                <motion.div className="flex items-center gap-1.5" whileHover={{ scale: 1.05 }}>
-                  <MapPin size={13} className="flex-shrink-0" />
-                  <span>{t('addressShort')}</span>
-                </motion.div>
-                <motion.a href="mailto:sar@sar.sn"
-                  className="flex items-center gap-1.5 hover:text-white/80 transition-colors touch-manipulation"
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Mail size={13} className="flex-shrink-0" />
-                  <span className="font-semibold">sar@sar.sn</span>
-                </motion.a>
-              </div>
-            </div>
-          </div>
-
-          {/* ── lg+ 1024px : ligne complète ── */}
-          <div className="hidden lg:flex items-center justify-between gap-x-6 w-full text-sm">
-            <div className="flex items-center gap-4 flex-shrink-0">
-              <motion.a href="https://www.linkedin.com/company/sar-senegal" target="_blank" rel="noopener noreferrer"
-                className="p-1 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="LinkedIn">
-                <Linkedin size={16} />
-              </motion.a>
-              <motion.a href="https://www.facebook.com/sar.senegal" target="_blank" rel="noopener noreferrer"
-                className="p-1 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="Facebook">
-                <Facebook size={16} />
-              </motion.a>
-              <motion.a href="https://www.youtube.com/@sar-senegal" target="_blank" rel="noopener noreferrer"
-                className="p-1 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} aria-label="YouTube">
-                <Youtube size={16} />
-              </motion.a>
-            </div>
-            <div className="flex items-center gap-6">
-              <motion.a href="tel:800003434"
-                className="flex items-center gap-2 hover:text-white/80 transition-colors flex-shrink-0 touch-manipulation"
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <AlertCircle size={16} className="flex-shrink-0" />
-                <span className="font-semibold">{t('greenNumber')}</span>
-                <span className="font-bold whitespace-nowrap">800 00 34 34</span>
-                <span className="text-white/90">{t('greenNumberDesc')}</span>
-              </motion.a>
-              <div className="w-px h-4 bg-white/40 flex-shrink-0" />
-              <motion.a href="tel:+221338398439"
-                className="flex items-center gap-2 hover:text-white/80 transition-colors flex-shrink-0 touch-manipulation"
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Phone size={16} className="flex-shrink-0" />
-                <span className="font-semibold">{t('contactUs')}</span>
-                <span className="font-bold whitespace-nowrap">33 839 84 39</span>
-              </motion.a>
-            </div>
-            <div className="flex items-center gap-4 flex-shrink-0">
-              <motion.div className="flex items-center gap-2" whileHover={{ scale: 1.05 }}>
-                <MapPin size={16} className="flex-shrink-0" />
-                <span>{t('address')}</span>
-              </motion.div>
-              <motion.a href="mailto:sar@sar.sn"
-                className="flex items-center gap-2 hover:text-white/80 transition-colors touch-manipulation"
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Mail size={16} className="flex-shrink-0" />
-                <span className="font-semibold">sar@sar.sn</span>
-              </motion.a>
-            </div>
-          </div>
-
-        </div>
-      </motion.div>
-
       {/* Navbar principale */}
       <motion.nav
-        className={`fixed w-full z-50 bg-white shadow-md ${showTopBar ? 'top-[36px] md:top-[52px] lg:top-[36px]' : 'top-0'}`}
+        className="fixed top-0 w-full z-50 bg-white shadow-md"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -369,6 +194,52 @@ export default function Navbar() {
               </motion.div>
             ))}
             
+            {/* Search */}
+            <div className="relative flex items-center">
+              <AnimatePresence>
+                {searchOpen && (
+                  <motion.input
+                    key="search-input"
+                    type="text"
+                    value={searchValue}
+                    onChange={(e) => setSearchValue(e.target.value)}
+                    autoFocus
+                    placeholder="Rechercher..."
+                    initial={{ width: 0, opacity: 0 }}
+                    animate={{ width: 180, opacity: 1 }}
+                    exit={{ width: 0, opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="h-8 pl-3 pr-8 text-sm border border-gray-200 rounded-full bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary overflow-hidden"
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") { setSearchOpen(false); setSearchValue("") }
+                      if (e.key === "Enter" && searchValue.trim()) {
+                        router.push(`/${locale}/recherche?q=${encodeURIComponent(searchValue.trim())}`)
+                        setSearchOpen(false)
+                        setSearchValue("")
+                      }
+                    }}
+                  />
+                )}
+              </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => {
+                  if (searchOpen && searchValue.trim()) {
+                    router.push(`/${locale}/recherche?q=${encodeURIComponent(searchValue.trim())}`)
+                    setSearchOpen(false)
+                    setSearchValue("")
+                  } else {
+                    setSearchOpen((v) => !v)
+                    if (searchOpen) setSearchValue("")
+                  }
+                }}
+                className={`flex items-center justify-center w-8 h-8 rounded-full transition-colors ${searchOpen ? "absolute right-0 text-primary" : "hover:bg-gray-100 text-foreground/70 hover:text-accent"}`}
+                aria-label="Rechercher"
+              >
+                {searchOpen ? <X size={16} /> : <Search size={16} />}
+              </button>
+            </div>
+
             {/* Language Selector */}
             <div className="relative">
               <motion.button

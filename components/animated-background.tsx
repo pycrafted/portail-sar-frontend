@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 export default function AnimatedBackground() {
   const pathname = usePathname()
   // Fond entièrement blanc sur ces pages (pas de dégradé)
-  if (pathname?.includes("actualite") || pathname?.includes("organigramme") || pathname?.includes("projets/sar-2-0") || pathname?.includes("visite-guidee") || pathname?.includes("contact")) return null
+  if (pathname?.includes("actualite") || pathname?.includes("organigramme") || pathname?.includes("projets/sar-2-0") || pathname?.includes("visite-guidee") || pathname?.includes("contact") || pathname?.includes("demande-agrement") || pathname?.includes("recrutement")) return null
 
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">

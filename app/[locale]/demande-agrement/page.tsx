@@ -2,13 +2,9 @@
 
 import { useState, useRef } from "react"
 import { motion } from "framer-motion"
-import {
-  Building2, FileText, Upload, Mail, Shield, Briefcase,
-  PlusCircle, Trash2, AlertTriangle, ChevronRight,
-} from "lucide-react"
+import { Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent } from "@/components/ui/card"
 import SectionLabel from "@/components/section-label"
 import { useInView } from "react-intersection-observer"
 
@@ -21,12 +17,12 @@ type YesNoNa = "oui" | "non" | "na" | ""
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const STEPS = [
-  { key: "header",      label: "En-tête & Contacts",       icon: Building2 },
-  { key: "general",     label: "Informations Générales",    icon: FileText  },
-  { key: "economic",    label: "Activités & RH",            icon: Briefcase },
-  { key: "maintenance", label: "Maintenance",               icon: Shield    },
-  { key: "quality",     label: "Qualité & Environnement",   icon: Shield    },
-  { key: "documents",   label: "Pièces Jointes",            icon: Upload    },
+  { key: "header",      label: "En-tête & Contacts"      },
+  { key: "general",     label: "Informations Générales"  },
+  { key: "economic",    label: "Activités & RH"          },
+  { key: "maintenance", label: "Maintenance"             },
+  { key: "quality",     label: "Qualité & Environnement" },
+  { key: "documents",   label: "Pièces Jointes"          },
 ] as const
 
 const DOMAINES = [
@@ -94,10 +90,10 @@ function FieldLabel({ label, required }: { label: string; required?: boolean }) 
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h4 className="text-sm font-semibold text-primary mb-3 pb-1 border-b border-accent/20 uppercase tracking-wide flex items-center gap-1.5">
-      <ChevronRight className="text-accent flex-shrink-0" size={15} />
-      {children}
-    </h4>
+    <div className="mb-3">
+      <h4 className="text-xs font-semibold uppercase tracking-widest text-gray-400">{children}</h4>
+      <div className="h-0.5 w-10 bg-primary/70 mt-1" aria-hidden />
+    </div>
   )
 }
 
@@ -143,7 +139,7 @@ function YesNoNaRadio({ name, value, onChange }: { name: string; value: YesNoNa;
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function DemandeAgrementPage() {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [ref] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [ref2, inView2] = useInView({ triggerOnce: true, threshold: 0.1 })
   const [currentStep, setCurrentStep] = useState(0)
   const [errors, setErrors] = useState<string[]>([])
@@ -461,14 +457,14 @@ export default function DemandeAgrementPage() {
   const stepperItems = STEPS.filter((_, i) => i !== 3 || isIndustrial)
 
   // ── Row style helpers ──────────────────────────────────────────────────────
-  const rowClass = "flex items-center justify-between flex-wrap gap-4 p-3 bg-gray-50 rounded-lg"
+  const rowClass = "flex items-center justify-between flex-wrap gap-4 p-3 border border-gray-100 bg-gray-50/50"
 
   return (
     <main className="pt-20">
       {/* ── Hero section ── */}
-      <section className="pt-24 pb-8 bg-white relative overflow-hidden" ref={ref}>
+      <section className="pt-8 pb-8 bg-white relative overflow-hidden" ref={ref}>
         <div className="max-w-[98%] mx-auto px-2 sm:px-4 lg:px-6">
-          <SectionLabel title="Questionnaire Fournisseurs" size="small" />
+          <SectionLabel title="Questionnaire Fournisseurs" size="small" variant="overline" />
         </div>
 
       </section>
@@ -481,46 +477,59 @@ export default function DemandeAgrementPage() {
             animate={inView2 ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <Card className="border-2 border-gray-200 shadow-xl">
-              <CardContent className="p-4 sm:p-6 md:p-8">
+            <div className="border border-neutral-200 border-l-4 border-l-primary bg-white">
+
+              {/* ── En-tête motivationnel ── */}
+              <div className="px-4 sm:px-6 md:px-8 pt-6 pb-5 border-b border-neutral-200">
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">Questionnaire Fournisseurs</p>
+                <div className="h-0.5 w-10 bg-primary/70 rounded-full mt-1 mb-3" aria-hidden />
+                <p className="text-sm text-gray-600 leading-relaxed max-w-2xl">
+                  Complétez ce formulaire en <span className="font-semibold text-gray-900">{totalSteps} étapes</span> pour soumettre votre demande d'agrément auprès de la SAR. Chaque section est guidée et sauvegardée jusqu'à l'envoi final.
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-6 md:p-8">
 
                 {/* ── Stepper ── */}
-                <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 mb-8 pb-6 border-b border-gray-200">
-                  {stepperItems.map((step, idx) => {
-                    const realIdx = STEPS.findIndex(s => s.key === step.key)
-                    const isPast    = realIdx < currentStep
-                    const isCurrent = realIdx === currentStep
-                    return (
-                      <div key={step.key} className="flex items-center gap-1">
-                        <div className={`flex items-center gap-1.5 px-2 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                          isCurrent ? "bg-accent text-accent-foreground"
-                          : isPast  ? "bg-accent/20 text-accent"
-                          :           "bg-gray-100 text-muted-foreground"
-                        }`}>
-                          <span className="flex items-center justify-center w-5 h-5 rounded-full border border-current text-[10px]">
-                            {idx + 1}
-                          </span>
-                          <span className="hidden sm:inline">{step.label}</span>
+                <div className="mb-8">
+                  <div className="flex items-center gap-0 overflow-x-auto pb-1">
+                    {stepperItems.map((step, idx) => {
+                      const realIdx = STEPS.findIndex(s => s.key === step.key)
+                      const isPast    = realIdx < currentStep
+                      const isCurrent = realIdx === currentStep
+                      return (
+                        <div key={step.key} className="flex items-center flex-shrink-0">
+                          <div className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold transition-colors border-b-2 ${
+                            isCurrent ? "border-primary text-primary"
+                            : isPast  ? "border-primary/40 text-primary/60"
+                            :           "border-transparent text-gray-400"
+                          }`}>
+                            <span className={`flex items-center justify-center w-5 h-5 text-[10px] font-bold border transition-colors flex-shrink-0 ${
+                              isCurrent ? "border-primary text-primary bg-primary/5"
+                              : isPast  ? "border-primary/40 text-primary/60 bg-primary/5"
+                              :           "border-gray-300 text-gray-400"
+                            }`}>
+                              {isPast ? "✓" : idx + 1}
+                            </span>
+                            <span className="hidden sm:inline whitespace-nowrap">{step.label}</span>
+                          </div>
+                          {idx < stepperItems.length - 1 && (
+                            <span className="text-gray-300 text-xs mx-1 flex-shrink-0">—</span>
+                          )}
                         </div>
-                        {idx < stepperItems.length - 1 && (
-                          <span className="text-muted-foreground text-xs mx-0.5">›</span>
-                        )}
-                      </div>
-                    )
-                  })}
+                      )
+                    })}
+                  </div>
                 </div>
 
                 {/* ── Errors ── */}
                 {errors.length > 0 && (
                   <div
                     ref={errorsRef}
-                    className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-lg shadow-sm"
+                    className="mb-6 p-4 bg-red-50 border-l-4 border-red-500"
                     role="alert"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="flex-shrink-0 w-9 h-9 bg-red-500 rounded-full flex items-center justify-center text-white">
-                        <AlertTriangle size={18} />
-                      </div>
                       <div className="flex-1">
                         <p className="text-sm font-bold text-red-800 mb-2">
                           {errors.length === 1
@@ -539,8 +548,8 @@ export default function DemandeAgrementPage() {
 
                 {/* ── Succès ── */}
                 {submitSuccess && (
-                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center space-y-3">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white text-2xl font-bold">✓</div>
+                  <div className="border border-emerald-200 border-l-4 border-l-emerald-500 bg-emerald-50 p-8 text-center space-y-3">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center bg-emerald-600 text-white text-2xl font-bold">✓</div>
                     <h3 className="text-lg font-semibold text-emerald-900">Demande soumise avec succès !</h3>
                     <p className="text-sm text-emerald-700">
                       Votre demande d&apos;agrément a bien été enregistrée. L&apos;équipe SAR vous contactera prochainement.
@@ -550,21 +559,21 @@ export default function DemandeAgrementPage() {
 
                 {/* ── Erreur soumission ── */}
                 {submitError && (
-                  <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  <div className="border border-red-200 border-l-4 border-l-red-500 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {submitError}
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} noValidate className={`space-y-6 ${submitSuccess ? "hidden" : ""}`}>
+                <form onSubmit={handleSubmit} noValidate className={`space-y-6 [&_input]:!rounded-none [&_textarea]:!rounded-none [&_input]:placeholder:text-gray-300 [&_textarea]:placeholder:text-gray-300 ${submitSuccess ? "hidden" : ""}`}>
 
                   {/* ══════════════════════════════════════════════════════════
                       ÉTAPE 1 — EN-TÊTE & CONTACTS
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 0 ? "hidden" : "space-y-6"}>
-                    <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <FileText className="text-accent" size={22} />
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400">
                       En-tête &amp; Contacts
                     </h3>
+                    <div className="h-0.5 w-10 bg-primary/70 -mt-4 mb-2" aria-hidden />
 
                     {/* Nom de l'entreprise */}
                     <div className="max-w-md">
@@ -581,11 +590,11 @@ export default function DemandeAgrementPage() {
                     {/* Domaine d'activité */}
                     <div>
                       <FieldLabel label="Domaine d'activité" required />
-                      <div className={`grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1 ${fieldErrors.domaines ? "p-2 border border-red-400 rounded-lg bg-red-50" : ""}`}>
+                      <div className={`grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1 ${fieldErrors.domaines ? "p-2 border border-red-400 bg-red-50" : ""}`}>
                         {DOMAINES.map(d => (
                           <label
                             key={d}
-                            className="flex items-start gap-2 cursor-pointer p-2 border rounded-lg hover:bg-accent/5 transition-colors"
+                            className="flex items-start gap-2 cursor-pointer p-2 border hover:bg-accent/5 transition-colors"
                           >
                             <input
                               type="checkbox"
@@ -634,15 +643,15 @@ export default function DemandeAgrementPage() {
                     {/* Tableau des contacts */}
                     <div>
                       <SectionTitle>Liste des contacts</SectionTitle>
-                      <div className="overflow-x-auto rounded-lg border border-gray-200">
+                      <div className="overflow-x-auto border border-gray-200">
                         <table className="w-full text-sm border-collapse min-w-[560px]">
                           <thead>
                             <tr className="bg-gray-50">
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-gray-200 w-40">Rôle</th>
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Nom</th>
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Prénom</th>
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Téléphone</th>
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-l border-gray-200">E-mail</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200 w-40">Rôle</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Nom</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Prénom</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Téléphone</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">E-mail</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -696,10 +705,10 @@ export default function DemandeAgrementPage() {
                       ÉTAPE 2 — INFORMATIONS GÉNÉRALES (I)
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 1 ? "hidden" : "space-y-6"}>
-                    <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <FileText className="text-accent" size={22} />
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400">
                       Informations Générales
                     </h3>
+                    <div className="h-0.5 w-10 bg-primary/70 -mt-4 mb-2" aria-hidden />
 
                     {/* Identification */}
                     <div>
@@ -783,22 +792,22 @@ export default function DemandeAgrementPage() {
                       ÉTAPE 3 — ACTIVITÉS ÉCONOMIQUES, RH & FINANCES (II & III)
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 2 ? "hidden" : "space-y-6"}>
-                    <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <FileText className="text-accent" size={22} />
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400">
                       Activités Économiques, RH et Finances
                     </h3>
+                    <div className="h-0.5 w-10 bg-primary/70 -mt-4 mb-2" aria-hidden />
 
                     {/* Principaux fournisseurs */}
                     <div>
                       <SectionTitle>Principaux Fournisseurs</SectionTitle>
-                      <div className="overflow-x-auto rounded-lg border border-gray-200">
+                      <div className="overflow-x-auto border border-gray-200">
                         <table className="w-full text-sm border-collapse min-w-[480px]">
                           <thead>
                             <tr className="bg-gray-50">
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-gray-200">Fournisseur</th>
-                              <th className="px-3 py-2 text-center text-xs font-medium text-muted-foreground border-b border-l border-gray-200">% CA n-1</th>
-                              <th className="px-3 py-2 text-center text-xs font-medium text-muted-foreground border-b border-l border-gray-200">% CA n-2</th>
-                              <th className="px-3 py-2 text-center text-xs font-medium text-muted-foreground border-b border-l border-gray-200">% CA n-3</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200">Fournisseur</th>
+                              <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">% CA n-1</th>
+                              <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">% CA n-2</th>
+                              <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">% CA n-3</th>
                               <th className="px-3 py-2 border-b border-l border-gray-200 w-10" />
                             </tr>
                           </thead>
@@ -829,22 +838,22 @@ export default function DemandeAgrementPage() {
                           </tbody>
                         </table>
                       </div>
-                      <Button type="button" variant="outline" size="sm" className="mt-2 text-accent border-accent/40 hover:bg-accent/5" onClick={addFournisseur}>
-                        <PlusCircle size={14} className="mr-1" /> Ajouter un fournisseur
+                      <Button type="button" variant="outline" size="sm" className="mt-2 !rounded-none text-accent border-accent/40 hover:bg-accent/5" onClick={addFournisseur}>
+                        Ajouter un fournisseur
                       </Button>
                     </div>
 
                     {/* Ressources Humaines */}
                     <div>
                       <SectionTitle>Ressources Humaines</SectionTitle>
-                      <div className="overflow-x-auto rounded-lg border border-gray-200">
+                      <div className="overflow-x-auto border border-gray-200">
                         <table className="w-full text-sm border-collapse min-w-[420px]">
                           <thead>
                             <tr className="bg-gray-50">
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-gray-200 w-44" />
-                              <th className="px-4 py-2 text-center text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Cadres</th>
-                              <th className="px-4 py-2 text-center text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Agents de maîtrise</th>
-                              <th className="px-4 py-2 text-center text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Ouvriers</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200 w-44" />
+                              <th className="px-4 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Cadres</th>
+                              <th className="px-4 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Agents de maîtrise</th>
+                              <th className="px-4 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Ouvriers</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -878,13 +887,13 @@ export default function DemandeAgrementPage() {
                     {/* Système informatique */}
                     <div>
                       <SectionTitle>Capacités / Système informatique</SectionTitle>
-                      <div className="overflow-x-auto rounded-lg border border-gray-200">
+                      <div className="overflow-x-auto border border-gray-200">
                         <table className="w-full text-sm border-collapse min-w-[480px]">
                           <thead>
                             <tr className="bg-gray-50">
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-gray-200">Système</th>
-                              <th className="px-3 py-2 text-center text-xs font-medium text-muted-foreground border-b border-l border-gray-200 w-32">Disponible</th>
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Préciser le fournisseur</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200">Système</th>
+                              <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200 w-32">Disponible</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Préciser le fournisseur</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -920,20 +929,20 @@ export default function DemandeAgrementPage() {
                       ÉTAPE 4 — MAINTENANCE (conditionnel : domaine industriel)
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 3 ? "hidden" : "space-y-6"}>
-                    <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <FileText className="text-accent" size={22} />
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400">
                       Maintenance
                     </h3>
+                    <div className="h-0.5 w-10 bg-primary/70 -mt-4 mb-2" aria-hidden />
 
                     {/* IV-1 Expérience */}
                     <div>
                       <SectionTitle>Expérience (Dernières prestations)</SectionTitle>
-                      <div className="overflow-x-auto rounded-lg border border-gray-200">
+                      <div className="overflow-x-auto border border-gray-200">
                         <table className="w-full text-sm border-collapse min-w-[400px]">
                           <thead>
                             <tr className="bg-gray-50">
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-gray-200">Société</th>
-                              <th className="px-3 py-2 text-left text-xs font-medium text-muted-foreground border-b border-l border-gray-200">Bref descriptif de la mission</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200">Société</th>
+                              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-gray-500 border-b border-l border-gray-200">Bref descriptif de la mission</th>
                               <th className="px-3 py-2 border-b border-l border-gray-200 w-10" />
                             </tr>
                           </thead>
@@ -958,8 +967,8 @@ export default function DemandeAgrementPage() {
                           </tbody>
                         </table>
                       </div>
-                      <Button type="button" variant="outline" size="sm" className="mt-2 text-accent border-accent/40 hover:bg-accent/5" onClick={addExperience}>
-                        <PlusCircle size={14} className="mr-1" /> Ajouter une prestation
+                      <Button type="button" variant="outline" size="sm" className="mt-2 !rounded-none text-accent border-accent/40 hover:bg-accent/5" onClick={addExperience}>
+                        Ajouter une prestation
                       </Button>
                     </div>
 
@@ -1002,15 +1011,15 @@ export default function DemandeAgrementPage() {
                       ÉTAPE 5 — QUALITÉ & ENVIRONNEMENT / SÉCURITÉ-SANTÉ (V & VI)
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 4 ? "hidden" : "space-y-6"}>
-                    <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <FileText className="text-accent" size={22} />
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400">
                       Qualité, Environnement &amp; Sécurité-Santé
                     </h3>
+                    <div className="h-0.5 w-10 bg-primary/70 -mt-4 mb-2" aria-hidden />
 
                     {/* V-1 Certification */}
                     <div>
                       <SectionTitle>V-1 — Certification Qualité</SectionTitle>
-                      <div className="flex flex-wrap items-end gap-6 p-3 bg-gray-50 rounded-lg">
+                      <div className="flex flex-wrap items-end gap-6 p-3 border border-gray-100 bg-gray-50/50">
                         <div>
                           <p className="text-sm mb-2">Référentiel qualité reconnu</p>
                           <YesNoRadio name="referentielReconnu" value={referentielReconnu} onChange={setReferentielReconnu} />
@@ -1044,15 +1053,15 @@ export default function DemandeAgrementPage() {
                       <div className="space-y-4">
                         <p className="text-sm font-medium text-muted-foreground">Système de Management :</p>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="p-3 border border-gray-100 bg-gray-50/50">
                             <p className="text-sm mb-2 font-medium">SIES / ISRS</p>
                             <YesNoRadio name="siesIsrs" value={siesIsrs} onChange={setSiesIsrs} />
                           </div>
-                          <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="p-3 border border-gray-100 bg-gray-50/50">
                             <p className="text-sm mb-2 font-medium">MASE</p>
                             <YesNoRadio name="mase" value={mase} onChange={setMase} />
                           </div>
-                          <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="p-3 border border-gray-100 bg-gray-50/50">
                             <p className="text-sm mb-2 font-medium">Autre système</p>
                             <YesNoRadio name="autreSysteme" value={autreSysteme} onChange={setAutreSysteme} />
                             {autreSysteme === "oui" && (
@@ -1075,7 +1084,7 @@ export default function DemandeAgrementPage() {
                             <span className="text-sm">Le personnel reçoit les consignes de sécurité</span>
                             <YesNoNaRadio name="personnelConsignes" value={personnelConsignes} onChange={setPersonnelConsignes} />
                           </div>
-                          <div className="p-3 bg-gray-50 rounded-lg space-y-3">
+                          <div className="p-3 border border-gray-100 bg-gray-50/50 space-y-3">
                             <div className="flex items-center justify-between flex-wrap gap-4">
                               <span className="text-sm">Carnets d'accidents CSS</span>
                               <YesNoNaRadio name="carnetsAccidents" value={carnetsAccidents} onChange={setCarnetsAccidents} />
@@ -1100,10 +1109,10 @@ export default function DemandeAgrementPage() {
                       ÉTAPE 6 — PIÈCES JOINTES (VII)
                   ══════════════════════════════════════════════════════════ */}
                   <div className={currentStep !== 5 ? "hidden" : "space-y-4"}>
-                    <h3 className="text-xl font-bold flex items-center gap-2 text-primary">
-                      <Upload className="text-accent" size={22} />
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400">
                       Pièces Jointes
                     </h3>
+                    <div className="h-0.5 w-10 bg-primary/70 -mt-4 mb-2" aria-hidden />
                     <p className="text-sm text-muted-foreground">
                       Formats acceptés : PDF, JPG, PNG — Taille max : 10 MB par fichier.{" "}
                       Les champs marqués <span className="text-red-500 font-semibold">*</span> sont obligatoires.
@@ -1111,7 +1120,7 @@ export default function DemandeAgrementPage() {
 
                     {/* Obligatoires */}
                     <div className="space-y-2">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground pt-2">Documents obligatoires</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 pt-2">Documents obligatoires</p>
                       {UPLOAD_DOCS.filter(d => !d.conditional).map(doc => (
                         <FileRow key={doc.key} doc={doc} file={uploadedFiles[doc.key] ?? null} onFile={(k, f) => { handleFile(k, f); setFieldErrors(p => ({ ...p, [`file_${k}`]: "" })) }} hasError={!!fieldErrors[`file_${doc.key}`]} />
                       ))}
@@ -1155,26 +1164,25 @@ export default function DemandeAgrementPage() {
                     </p>
                     <div className="flex items-center gap-3">
                       {currentStep > 0 && (
-                        <Button type="button" variant="outline" size="lg" onClick={handlePrevious}>
+                        <Button type="button" variant="outline" size="lg" className="!rounded-none" onClick={handlePrevious}>
                           Précédent
                         </Button>
                       )}
                       {currentStep < STEPS.length - 1 ? (
-                        <Button type="button" size="lg" className="bg-accent hover:bg-accent/90 text-white" onClick={handleNext}>
+                        <Button type="button" size="lg" className="!rounded-none bg-accent hover:bg-accent/90 text-white" onClick={handleNext}>
                           Suivant
                         </Button>
                       ) : (
                         <Button type="submit" size="lg" disabled={submitting}
-                                className="bg-accent hover:bg-accent/90 text-white disabled:opacity-60">
-                          <Mail className="mr-2" size={20} />
+                                className="!rounded-none bg-accent hover:bg-accent/90 text-white disabled:opacity-60">
                           {submitting ? "Envoi en cours…" : "Envoyer la demande"}
                         </Button>
                       )}
                     </div>
                   </div>
                 </form>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -1196,7 +1204,7 @@ function FileRow({
 }) {
   return (
     <div
-      className={`flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-lg border transition-colors ${
+      className={`flex flex-col sm:flex-row sm:items-center gap-3 p-3 border transition-colors ${
         file        ? "border-accent/40 bg-accent/5"
         : hasError  ? "border-red-400 bg-red-50"
         :             "border-gray-200 bg-gray-50"
@@ -1225,13 +1233,12 @@ function FileRow({
             onChange={e => onFile(doc.key, e.target.files?.[0] ?? null)}
           />
           <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border transition-colors ${
               file
                 ? "border-accent text-accent hover:bg-accent/10"
                 : "border-gray-300 text-gray-600 hover:bg-gray-100"
             }`}
           >
-            <Upload size={12} />
             {file ? "Remplacer" : "Choisir"}
           </span>
         </label>

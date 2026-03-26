@@ -31,7 +31,7 @@ ${t("paragraph5")}`
       <div className="px-2 sm:px-4 lg:px-6">
         <div className="max-w-[98%] mx-auto">
           <div className="mb-4 sm:mb-6 md:mb-8">
-            <SectionLabel title={t("title")} size="small" />
+            <SectionLabel title={t("title")} size="small" variant="overline" />
           </div>
         </div>
       </div>
@@ -51,7 +51,7 @@ ${t("paragraph5")}`
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="relative flex-1 flex flex-col">
-              <div className="pl-0 flex-1 flex flex-col rounded-xl sm:rounded-2xl p-4 sm:p-6 border-l-4 border-accent bg-white shadow-[0_10px_30px_rgba(15,23,42,0.12)]">
+              <div className="pl-0 flex-1 flex flex-col p-4 sm:p-6 border border-neutral-200 border-l-4 border-l-primary bg-white transition-shadow duration-300 hover:shadow-md">
                 <div className="space-y-3 sm:space-y-4">
                   {fullMessage.split("\n\n").map(
                     (paragraph, index) =>
@@ -78,7 +78,7 @@ ${t("paragraph5")}`
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full max-h-full mx-auto max-w-sm lg:max-w-none w-full">
+            <div className="relative aspect-[3/4] overflow-hidden shadow-2xl border-4 border-primary h-full max-h-full mx-auto max-w-sm lg:max-w-none w-full">
               <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent z-10" />
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/newDG-vlKEea6Nf5phcXVU9TAzTT0Wv6g1pX.jpg"
@@ -91,8 +91,7 @@ ${t("paragraph5")}`
             </div>
 
             <motion.div
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 shadow-xl rounded-lg px-4 sm:px-6 lg:px-8 py-3 sm:py-4 border-t-4 border-accent z-20 w-[95%] sm:w-[85%] md:w-[75%] lg:w-[70%] text-center"
-              style={{ backgroundColor: "#f7f8f9" }}
+              className="absolute bottom-4 left-1/2 -translate-x-1/2 shadow-md px-4 sm:px-6 lg:px-8 py-3 sm:py-4 border border-neutral-200 z-20 w-[95%] sm:w-[85%] md:w-[75%] lg:w-[70%] text-center bg-white"
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.6 }}

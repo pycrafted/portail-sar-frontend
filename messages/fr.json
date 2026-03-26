@@ -329,22 +329,27 @@
     "titlePart2": "Valeurs",
     "description": "Les principes qui guident notre action quotidienne",
     "safety": {
+      "label": "HSE",
       "title": "Sécurité",
       "description": "La sécurité est notre priorité absolue dans toutes nos opérations"
     },
     "integrity": {
+      "label": "Éthique",
       "title": "Intégrité",
       "description": "Nous bannissons toute forme de fraude et agissons avec transparence"
     },
     "teamwork": {
+      "label": "Collectif",
       "title": "Esprit d'équipe",
       "description": "La collaboration et l'entraide sont au cœur de notre réussite"
     },
     "responsibility": {
+      "label": "RSE",
       "title": "Responsabilité",
       "description": "Nous assumons pleinement nos engagements envers nos parties prenantes"
     },
     "performance": {
+      "label": "Excellence",
       "title": "Performance",
       "description": "L'excellence opérationnelle guide toutes nos actions"
     }
@@ -709,39 +714,39 @@
       "steps": {
         "step1": {
           "title": "Réception et Préparation du Pétrole Brut",
-          "description": "Le pétrole brut arrive par navires via 2 sea-lines de 3,5 km chacune et est stocké dans des réservoirs d'une capacité totale de 330 000 m³. Le brut chauffé passe dans l'unité de Préflash qui produit l'Essence Totale, puis est stabilisé et traité dans le Dépropaniseur pour séparer le GPL et l'Essence Légère",
-          "details": "Le processus commence par l'arrivée du pétrole brut transporté par un Tanker. Le brut est acheminé via une Sea line vers des Bacs de brut (réservoirs de stockage). Le brut chauffé par le Four distillation atmosphérique passe d'abord dans une unité de Préflash, qui produit de l'Essence Totale. L'Essence Totale est acheminée vers une unité de Stabilisation, puis l'effluent stabilisé est traité dans un Dépropaniseur pour séparer le GPL (Gaz de Pétrole Liquéfié) et l'Essence Légère. Le produit de fond du Préflash est le Brut étêté.",
-          "products": ["Essence Totale", "GPL", "Essence Légère", "Brut étêté"]
+          "description": "La SAR reçoit des navires de pétrole brut d'environ 1 000 000 barils au poste d'amarrage situé à 5,6 km au large de Mbao. Le pétrole brut est acheminé dans des réservoirs de stockage d'une capacité de 275 000 m³ via un sea-line de 24 pouces. Avant la distillation, le brut est dessalé et débarrassé de ses impuretés afin de limiter la corrosion des équipements.",
+          "details": "Le brut est d'abord introduit dans la colonne de préflash où l'on récupère en tête l'essence totale, envoyée ensuite dans le gaz plant pour la production d'essence légère et de butane. Le brut étêté alimente ensuite la colonne de distillation atmosphérique.",
+          "products": ["Essence Totale", "Essence Légère", "Butane", "Brut étêté"]
         },
         "step2": {
           "title": "Distillation atmosphérique",
-          "description": "Séparation des fractions légères et intermédiaires du Brut étêté à pression normale. Capacité : 180 tonnes/heure. Température : jusqu'à 370°C. Produit le Butane directement commercialisable, l'Essence légère, le Naphta, le Kérosène et le Gasoil Atmosphérique",
-          "details": "L'unité de Distillation est composée de la distillation Atmosphérique et celle sous vide. Cette unité d'une capacité de 180 t/h sépare les fractions du pétrole brut. La Distillation Atmosphérique utilise le Brut étêté comme alimentation et sépare les fractions légères et intermédiaires à pression normale (température jusqu'à 370°C). Elle produit : Butane directement commercialisable, Essence Légère, Naphta (alimentation de l'unité de Reformage), Kérosène (Léger et Lourd), Gasoil Atmosphérique. Le produit de fond est le Résidu Atmosphérique.",
+          "description": "D'une capacité de 180 tonnes/heure (32 000 b/j), la distillation atmosphérique sépare le brut étêté en différentes coupes pétrolières : essence lourde (naphta), kérosène, gasoil atmosphérique et résidu atmosphérique.",
+          "details": "La distillation atmosphérique utilise le brut étêté comme alimentation et sépare les fractions légères et intermédiaires à pression normale (température jusqu'à 370°C). Elle produit : butane directement commercialisable, essence légère, naphta (alimentation de l'unité de reformage), kérosène (léger et lourd), gasoil atmosphérique. Le produit de fond est le résidu atmosphérique, dirigé vers l'unité de distillation sous vide.",
           "products": ["Butane", "Essence Légère", "Naphta", "Kérosène", "Gasoil Atmosphérique", "Résidu Atmosphérique"]
         },
         "step3": {
           "title": "Distillation sous vide",
-          "description": "Extraction des fractions lourdes sans dégradation thermique, en utilisant une pression réduite. L'alimentation provient du Résidu Atmosphérique via le Four distillation sous vide. Produit le Gasoil Sous Vide, le Gasoil Lourd et le Feoul (Résidu Sous Vide)",
-          "details": "La Distillation Sous Vide extrait les fractions lourdes sans dégradation thermique, en utilisant une pression réduite. L'alimentation de cette unité provient du Résidu Atmosphérique (via le Four distillation sous vide). L'unité de Distillation Sous Vide produit : Gasoil Sous Vide, Gasoil Lourd, et Résidu Sous Vide (Feoul - le produit le plus lourd).",
+          "description": "Le résidu atmosphérique est fractionné sous vide pour en extraire les fractions lourdes sans dégradation thermique, produisant le distillat sous vide et le fuel lourd (résidu sous vide).",
+          "details": "La distillation sous vide extrait les fractions lourdes sans dégradation thermique en utilisant une pression réduite. L'alimentation provient du résidu atmosphérique via le four de distillation sous vide. L'unité produit le gasoil sous vide, le gasoil lourd et le résidu sous vide (feoul), produit le plus lourd du schéma de raffinage.",
           "products": ["Gasoil Sous Vide", "Gasoil Lourd", "Résidu Sous Vide (Feoul)"]
         },
         "step4": {
           "title": "Reformage catalytique",
-          "description": "D'une capacité de 18 t/h, cette unité permet de transformer le Naphta venant de la Distillation qui a un indice d'octane faible en Reformat à haut indice d'octane obéissant à certaines spécifications",
-          "details": "L'unité de Reformage Catalytique, d'une capacité de 18 t/h, reçoit le Naphta (une fraction de la Distillation Atmosphérique). Elle transforme ce naphta à faible indice d'octane en Reformat à haut indice d'octane obéissant à certaines spécifications. Le Réformat est ensuite mélangé aux autres essences pour produire l'Essence Super et l'Essence Ordinaire.",
-          "products": ["Réformat", "Essence Super", "Essence Ordinaire"]
+          "description": "D'une capacité de 18 tonnes/heure, l'unité de reformage catalytique traite le naphta issu de la distillation atmosphérique. Par transformation catalytique des hydrocarbures, elle augmente l'indice d'octane et produit du réformât, composant principal des essences commerciales.",
+          "details": "Les essences commerciales (Essence Super et Essence Ordinaire) sont obtenues par mélange du réformât et de l'essence légère issue de la distillation.",
+          "products": ["Réformât", "Essence Super", "Essence Ordinaire"]
         },
         "step5": {
           "title": "Unité Mérox",
-          "description": "Cette unité permet de transformer le kérosène recueilli de la Distillation en JET ou carburéacteur avec des spécifications spécifiques",
-          "details": "L'unité Mérox effectue un traitement spécifique sur le kérosène recueilli de la Distillation. Cette unité permet de transformer le kérosène en JET ou carburéacteur (Lampant/Jet A-1) avec des spécifications spécifiques. Ce traitement est essentiel pour produire le carburéacteur conforme aux normes internationales strictes, garantissant la conformité aux standards mondiaux de carburant pour l'aviation civile.",
-          "products": ["JET / Carburéacteur", "Lampant/Jet A-1"]
+          "description": "Le Mérox, ou unité d'oxydation des mercaptans, d'une capacité de 27 T/H, assure le traitement du kérosène issu de la distillation atmosphérique pour le rendre conforme aux spécifications internationales du carburéacteur (Jet-A1).",
+          "details": "Ce traitement est essentiel pour produire un carburéacteur conforme aux normes internationales strictes de l'aviation civile, garantissant la conformité aux standards mondiaux de carburant pour l'aviation civile.",
+          "products": ["Pétrole Lampant / Jet A-1"]
         },
         "step6": {
-          "title": "Contrôle Qualité et Produits Finis",
-          "description": "Le laboratoire certifie la conformité de chaque produit fini aux spécifications requises avant mise sur le marché. Les produits finis comprennent : Butane, Essence Super, Essence Ordinaire, Lampant/Jet A1, Gasoil, Diesel Oil et Fuel Oil",
-          "details": "Après les traitements nécessaires, le laboratoire certifie la conformité de chaque produit fini. Les produits finis identifiés, stockés et prêts pour la mise sur le marché, comprennent : Butane, Essence Super, Essence Ordinaire, Lampant/Jet A1, Gasoil et Diesel Oil (provenant des coupes de gasoil atmosphérique et sous vide), et Fuel Oil. Le processus génère également du Fuel gaz qui est soit acheminé vers le Ballon de combustibles gazeux des fours & chaudières (pour usage interne) soit brûlé à la Torche. Accrédité ISO 17025, garantit la fiabilité des analyses.",
-          "products": ["Butane", "Essence Super", "Essence Ordinaire", "Lampant/Jet A1", "Gasoil", "Diesel Oil", "Fuel Oil", "Fuel gaz"]
+          "title": "Stockage, Contrôle Qualité et Produits Finis",
+          "description": "Les produits finis sont stockés dans des réservoirs adaptés à leurs caractéristiques physico-chimiques. Le laboratoire, accrédité ISO 17025, certifie la conformité de chaque produit avant son acheminement par pipelines vers les dépôts pétroliers des clients de la SAR.",
+          "details": "Le butane est stocké dans des sphères sous pression. Les produits légers (essence légère, réformât, naphta, distillat kérosène) sont stockés dans des bacs à toit flottant. Le gasoil et les produits lourds (gasoil lourd et fuel lourd) dans des bacs à toit fixe. Le processus génère également du fuel gaz, utilisé en interne dans les fours et chaudières ou brûlé à la torche.",
+          "products": ["Butane", "Essence Super", "Essence Ordinaire", "Pétrole Lampant / Jet A1", "Gasoil", "Diesel Oil", "Fuel Oil", "Fuel gaz"]
         }
       }
     },
@@ -880,14 +885,14 @@
     "laboratory": {
       "sectionTitle": "Laboratoire",
       "title": "Laboratoire d'Analyses",
-      "accreditation": "Accrédité ISO 17025:2017 par le SOAC",
+      "accreditation": "Accrédité ISO 17025:2017",
       "description1": "Le laboratoire de la SAR est placé sous la tutelle de la Direction Qualité, Hygiène, Sécurité et Environnement. Il capitalise une longue expérience dans le domaine de l'analyse des produits pétroliers.",
       "description2": "Le laboratoire de la Société Africaine de Raffinage utilise des équipements de pointe pour réaliser une large gamme d'analyses conformes aux spécifications nationales et internationales.",
       "description3": "L'objectif du laboratoire est de fournir des résultats fiables, dans des délais maîtrisés, au service de la raffinerie et de ses clients au niveau national et sous-régional.",
       "externalServices": {
-        "title": "Services d'Analyse pour Entreprises Externes",
-        "subtitle": "Services commerciaux disponibles",
-        "description": "Analyses de qualité pour vos produits pétroliers.",
+        "title": "Vous êtes une entreprise externe ?",
+        "subtitle": "Nos services sont ouverts aux tiers",
+        "description": "Notre laboratoire, accrédité ISO 17025:2017, réalise des analyses pour des clients externes sur les produits suivants : Butane, Essence Super, Essence Pirogue, Kérosène, Pétrole lampant, Gasoil/Diesel et Fuel Oil. Contactez-nous pour soumettre vos échantillons.",
         "commercialBadge": "Service commercial disponible"
       },
       "butane": {
@@ -940,19 +945,19 @@
       "sectionTitle": "Responsabilité Sociale",
       "skills": {
         "title": "Développement des compétences",
-        "description": "La SAR investit dans l'éducation et la formation : soutien aux établissements scolaires et universitaires, formation continue et évolution de carrière pour ses collaborateurs."
+        "description": "La SAR investit dans l'éducation et la formation afin de favoriser un accès équitable à un enseignement de qualité, notamment pour les jeunes issus de zones défavorisées. Cet engagement se traduit par un appui aux établissements scolaires et universitaires, ainsi que par des programmes de formation continue et de renforcement des compétences, visant à accompagner l'évolution professionnelle de ses collaborateurs."
       },
       "health": {
         "title": "Santé et sécurité",
-        "description": "La SAR place la santé et la sécurité au cœur de ses priorités : prévention des accidents, actions de santé au bénéfice des employés et des communautés."
+        "description": "La SAR place la santé et la sécurité au cœur de ses priorités. Elle œuvre à la prévention des accidents et met en œuvre des actions de santé au bénéfice de ses employés comme des communautés. Elle s'engage également à promouvoir le bien-être des populations en facilitant l'accès à des soins de santé de qualité."
       },
       "environment": {
         "title": "Protection environnementale",
-        "description": "La SAR s'engage pour un raffinage responsable : maîtrise des impacts, conformité réglementaire et prévention des risques environnementaux."
+        "description": "La SAR s'engage en faveur d'un raffinage responsable, fondé sur la maîtrise de ses impacts, le respect des exigences réglementaires et la prévention des risques environnementaux. Elle contribue activement à la préservation de l'environnement et à la lutte contre le changement climatique, notamment à travers la promotion d'initiatives durables et innovantes."
       },
       "social": {
         "title": "Actions sociales",
-        "description": "La SAR agit en solidarité avec les communautés : soutien en cas de crise, initiatives locales et cadre de vie pour ses employés."
+        "description": "La SAR s'engage aux côtés des communautés pour améliorer durablement leurs conditions de vie, en particulier celles riveraines du site de raffinage ainsi qu'à l'échelle nationale. Elle intervient notamment à travers des actions de soutien en période de crise, le développement d'initiatives locales, ainsi que l'amélioration du cadre de vie de ses collaborateurs."
       },
       "discoverMore": "Découvrir nos actions"
     }

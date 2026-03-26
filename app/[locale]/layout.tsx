@@ -10,7 +10,6 @@ import Footer from "@/components/footer"
 import Loader from "@/components/loader"
 import ScrollProgress from "@/components/scroll-progress"
 import AnimatedBackground from "@/components/animated-background"
-import CustomCursor from "@/components/custom-cursor"
 import HtmlLangUpdater from "@/components/html-lang-updater"
 import UpcomingEventCard from "@/components/upcoming-event-card"
 import { LoadingProvider } from "@/components/loading-context"
@@ -90,7 +89,6 @@ export default async function LocaleLayout({
           <Loader />
           <ScrollProgress />
           <AnimatedBackground />
-          <CustomCursor />
           <Navbar />
           <UpcomingEventCard />
           <div className="flex-1 flex flex-col">

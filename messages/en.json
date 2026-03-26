@@ -326,22 +326,27 @@
     "titlePart2": "Values",
     "description": "The principles that guide our daily actions",
     "safety": {
+      "label": "HSE",
       "title": "Safety",
       "description": "Safety is our absolute priority in all our operations"
     },
     "integrity": {
+      "label": "Ethics",
       "title": "Integrity",
       "description": "We ban all forms of fraud and act with transparency"
     },
     "teamwork": {
+      "label": "Collective",
       "title": "Teamwork",
       "description": "Collaboration and mutual support are at the heart of our success"
     },
     "responsibility": {
+      "label": "CSR",
       "title": "Responsibility",
       "description": "We fully assume our commitments to our stakeholders"
     },
     "performance": {
+      "label": "Excellence",
       "title": "Performance",
       "description": "Operational excellence guides all our actions"
     }
@@ -883,14 +888,14 @@
     "laboratory": {
       "sectionTitle": "Laboratory",
       "title": "Analysis Laboratory",
-      "accreditation": "Accredited ISO 17025:2017 by SOAC",
+      "accreditation": "Accredited ISO 17025:2017",
       "description1": "SAR's laboratory is under the supervision of the Quality, Health, Safety and Environment Directorate. It builds on long-standing experience in petroleum product analysis.",
       "description2": "The African Refining Company laboratory uses state-of-the-art equipment to deliver a wide range of analyses in line with national and international specifications.",
       "description3": "The laboratory's objective is to provide reliable results within controlled timeframes, serving the refinery and its clients at national and sub-regional levels.",
       "externalServices": {
-        "title": "Analysis Services for External Companies",
-        "subtitle": "Commercial services available",
-        "description": "Quality analysis services for your petroleum products.",
+        "title": "Are you an external company?",
+        "subtitle": "Our services are open to third parties",
+        "description": "Our ISO 17025:2017 accredited laboratory performs analyses for external clients on the following products: Butane, Super Gasoline, Pirogue Gasoline, Kerosene, Lamp Oil, Gasoil/Diesel and Fuel Oil. Contact us to submit your samples.",
         "commercialBadge": "Commercial service available"
       },
       "butane": {

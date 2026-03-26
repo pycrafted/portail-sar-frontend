@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { useTranslations } from "next-intl"
-import StatsBanner from "@/components/stats-banner"
 import { useLoading } from "@/components/loading-context"
+import { Phone, Mail, MapPin, AlertCircle, Linkedin, Facebook, Youtube } from "lucide-react"
 
 const DEFAULT_IMAGES = [
   "/bateau.jpg",
@@ -68,7 +68,7 @@ interface HeroProps {
 
 export default function Hero({ latestNews, loadingNews }: HeroProps) {
   const { isLoaded } = useLoading()
-  const tStats = useTranslations("statsBanner")
+  const tNav = useTranslations("navbar")
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [particles, setParticles] = useState<ParticleConfig[]>([])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
@@ -139,7 +139,7 @@ export default function Hero({ latestNews, loadingNews }: HeroProps) {
     <section className={`relative min-h-[65vh] sm:min-h-[50vh] md:min-h-[55vh] lg:min-h-[calc(60vh+80px)] flex items-center justify-start overflow-hidden ${isLoaded ? 'bg-gradient-to-br from-primary via-primary/95 to-primary/90' : 'bg-black'}`}>
       {/* Background carousel avec transition tranche par tranche */}
       {isLoaded && (
-      <div className="absolute left-0 right-0 bottom-0 z-0 top-[92px] sm:top-[100px] md:top-[116px] lg:top-[100px]">
+      <div className="absolute left-0 right-0 bottom-0 z-0 top-[56px] sm:top-[64px] md:top-[64px] lg:top-[64px]">
         {/* Image précédente qui reste visible jusqu'à ce que les tranches la remplacent */}
         {backgroundImages.map((image, index) => {
           const prevIndex = currentImageIndex === 0 
@@ -313,23 +313,137 @@ export default function Hero({ latestNews, loadingNews }: HeroProps) {
         ))}
       </div>
 
-      {/* Bande \"Actus SAR\" intégrée au hero, en bas, pleine largeur */}
+      {/* Bande de contact intégrée au hero, en bas, pleine largeur */}
       {isLoaded && (
         <div className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
-          <div className="bg-[#1e3a5f]/40 text-white pointer-events-auto overflow-hidden">
-            {loadingNews ? (
-              <div className="py-2 sm:py-3 md:py-4 text-center">
-                <p className="text-white/80 text-xs sm:text-sm">
-                  {tStats("loadingNews")}
-                </p>
+          <div className="bg-[#1e3a5f]/80 text-white pointer-events-auto h-[36px] md:h-[52px] lg:h-[36px] overflow-hidden">
+            <div className="max-w-[98%] mx-auto px-3 sm:px-4 lg:px-6 h-full flex items-center">
+
+              {/* xs/mobile < 640px : numéros uniquement, centrés */}
+              <div className="sm:hidden flex items-center justify-center gap-4 w-full text-[11px] min-[400px]:text-xs">
+                <a href="tel:800003434" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+                  <AlertCircle size={12} className="flex-shrink-0" />
+                  <span className="font-bold whitespace-nowrap">800 00 34 34</span>
+                </a>
+                <div className="w-px h-3.5 bg-white/40 flex-shrink-0" />
+                <a href="tel:+221338398439" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+                  <Phone size={12} className="flex-shrink-0" />
+                  <span className="font-bold whitespace-nowrap">33 839 84 39</span>
+                </a>
               </div>
-            ) : latestNews.length > 0 ? (
-              <StatsBanner
-                news={latestNews}
-                speed={40}
-                direction="right"
-              />
-            ) : null}
+
+              {/* sm 640–767px : icônes | numéros avec labels | email */}
+              <div className="hidden sm:flex md:hidden items-center justify-between w-full text-xs">
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <a href="https://www.linkedin.com/company/sar-senegal" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors" aria-label="LinkedIn">
+                    <Linkedin size={14} />
+                  </a>
+                  <a href="https://www.facebook.com/sar.senegal" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors" aria-label="Facebook">
+                    <Facebook size={14} />
+                  </a>
+                  <a href="https://www.youtube.com/@sar-senegal" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors" aria-label="YouTube">
+                    <Youtube size={14} />
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <a href="tel:800003434" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+                    <AlertCircle size={13} className="flex-shrink-0" />
+                    <span className="font-semibold">{tNav('greenNumber')}</span>
+                    <span className="font-bold whitespace-nowrap">800 00 34 34</span>
+                  </a>
+                  <div className="w-px h-3 bg-white/40 flex-shrink-0" />
+                  <a href="tel:+221338398439" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+                    <Phone size={13} className="flex-shrink-0" />
+                    <span className="font-semibold">{tNav('contactUs')}</span>
+                    <span className="font-bold whitespace-nowrap">33 839 84 39</span>
+                  </a>
+                </div>
+                <a href="mailto:sar@sar.sn" className="flex items-center gap-1.5 hover:text-white/80 transition-colors flex-shrink-0">
+                  <Mail size={13} className="flex-shrink-0" />
+                  <span className="font-semibold">sar@sar.sn</span>
+                </a>
+              </div>
+
+              {/* md 768–1023px : 2 rangées */}
+              <div className="hidden md:flex lg:hidden flex-col gap-y-1 w-full text-xs">
+                <div className="flex items-center justify-center gap-5">
+                  <a href="tel:800003434" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+                    <AlertCircle size={13} className="flex-shrink-0" />
+                    <span className="font-semibold">{tNav('greenNumber')}</span>
+                    <span className="font-bold">800 00 34 34</span>
+                  </a>
+                  <div className="w-px h-3.5 bg-white/40 flex-shrink-0" />
+                  <a href="tel:+221338398439" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+                    <Phone size={13} className="flex-shrink-0" />
+                    <span className="font-semibold">{tNav('contactUs')}</span>
+                    <span className="font-bold">33 839 84 39</span>
+                  </a>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <a href="https://www.linkedin.com/company/sar-senegal" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors" aria-label="LinkedIn">
+                      <Linkedin size={14} />
+                    </a>
+                    <a href="https://www.facebook.com/sar.senegal" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors" aria-label="Facebook">
+                      <Facebook size={14} />
+                    </a>
+                    <a href="https://www.youtube.com/@sar-senegal" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors" aria-label="YouTube">
+                      <Youtube size={14} />
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-1.5">
+                      <MapPin size={13} className="flex-shrink-0" />
+                      <span>{tNav('addressShort')}</span>
+                    </div>
+                    <a href="mailto:sar@sar.sn" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+                      <Mail size={13} className="flex-shrink-0" />
+                      <span className="font-semibold">sar@sar.sn</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* lg+ 1024px : ligne complète */}
+              <div className="hidden lg:flex items-center justify-between gap-x-6 w-full text-sm">
+                <div className="flex items-center gap-4 flex-shrink-0">
+                  <a href="https://www.linkedin.com/company/sar-senegal" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-white/80 transition-colors" aria-label="LinkedIn">
+                    <Linkedin size={16} />
+                  </a>
+                  <a href="https://www.facebook.com/sar.senegal" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-white/80 transition-colors" aria-label="Facebook">
+                    <Facebook size={16} />
+                  </a>
+                  <a href="https://www.youtube.com/@sar-senegal" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-white/80 transition-colors" aria-label="YouTube">
+                    <Youtube size={16} />
+                  </a>
+                </div>
+                <div className="flex items-center gap-6">
+                  <a href="tel:800003434" className="flex items-center gap-2 hover:text-white/80 transition-colors flex-shrink-0">
+                    <AlertCircle size={16} className="flex-shrink-0" />
+                    <span className="font-semibold">{tNav('greenNumber')}</span>
+                    <span className="font-bold whitespace-nowrap">800 00 34 34</span>
+                    <span className="text-white/90">{tNav('greenNumberDesc')}</span>
+                  </a>
+                  <div className="w-px h-4 bg-white/40 flex-shrink-0" />
+                  <a href="tel:+221338398439" className="flex items-center gap-2 hover:text-white/80 transition-colors flex-shrink-0">
+                    <Phone size={16} className="flex-shrink-0" />
+                    <span className="font-semibold">{tNav('contactUs')}</span>
+                    <span className="font-bold whitespace-nowrap">33 839 84 39</span>
+                  </a>
+                </div>
+                <div className="flex items-center gap-4 flex-shrink-0">
+                  <div className="flex items-center gap-2">
+                    <MapPin size={16} className="flex-shrink-0" />
+                    <span>{tNav('address')}</span>
+                  </div>
+                  <a href="mailto:sar@sar.sn" className="flex items-center gap-2 hover:text-white/80 transition-colors">
+                    <Mail size={16} className="flex-shrink-0" />
+                    <span className="font-semibold">sar@sar.sn</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       )}

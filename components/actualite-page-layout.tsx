@@ -3,11 +3,12 @@
 import { useTranslations, useLocale } from "next-intl"
 import Link from "next/link"
 import Image from "next/image"
-import { ChevronRight, ChevronLeft, Search, X } from "lucide-react"
+import { ChevronRight, ChevronLeft } from "lucide-react"
 import type { SocialAction } from "@/lib/actualites-data"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { ExternalLink } from "lucide-react"
-import { useState, useMemo } from "react"
+import { useMemo } from "react"
+import SectionLabel from "@/components/section-label"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 
@@ -73,12 +74,12 @@ export default function ActualitePageLayout({
   const tNav = useTranslations("navbar")
   const locale = useLocale()
   const isEn = locale === "en"
-  const [searchTerm, setSearchTerm] = useState("")
+  const searchTerm = ""
 
   // Filtrer les actions en fonction de la recherche
   const filteredActions = useMemo(() => {
     if (!searchTerm.trim()) return actions
-    
+
     const term = searchTerm.toLowerCase()
     return actions.filter((action) => {
       const title = isEn ? action.titleEn : action.title
@@ -88,44 +89,17 @@ export default function ActualitePageLayout({
   }, [actions, searchTerm, isEn])
 
   return (
-    <main className="pt-24 min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
-        <div className="flex flex-col md:flex-row gap-8 md:gap-12">
-          {/* Sidebar gauche - Champ de recherche */}
-          <aside className="w-full md:w-56 lg:w-64 flex-shrink-0">
-            <div className="bg-white border border-gray-200 md:sticky md:top-24 p-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder={isEn ? "Search news..." : "Rechercher une actualité..."}
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-8 py-2.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                />
-                {searchTerm && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchTerm("")}
-                    className="absolute right-3 top-3 text-gray-400 hover:text-gray-600"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-              {searchTerm && (
-                <p className="text-xs text-gray-500 mt-3 px-1">
-                  {filteredActions.length} {filteredActions.length === 1 ? "résultat" : "résultats"}
-                </p>
-              )}
-            </div>
-          </aside>
-
+    <main className="pt-20 min-h-screen bg-white">
+      <section className="pt-8 pb-10 md:pb-16 bg-white">
+        <div className="max-w-[98%] mx-auto px-3 sm:px-4 lg:px-6">
+          <div className="max-w-[98%] mx-auto">
+            <SectionLabel title={t("sectionLabel")} size="small" variant="overline" />
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 md:mt-12">
+        <div className="flex flex-col">
           {/* Contenu principal */}
           <div className="flex-1 min-w-0">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 uppercase tracking-tight">
-              {t("sectionLabel")}
-            </h1>
 
             {loading && (
               <div className="space-y-6">
@@ -228,13 +202,13 @@ export default function ActualitePageLayout({
             {!loading && searchTerm && filteredActions.length === 0 && (
               <div className="py-12 text-center">
                 <p className="text-gray-500 text-base">
-                  {t("noResults") || "Aucun résultat trouvé pour votre recherche"}
+                  {t("noResults", { query: searchTerm })}
                 </p>
               </div>
             )}
 
             {/* Pagination */}
-            {!loading && totalPages > 1 && onPageChange && (
+            {!loading && !searchTerm && totalPages > 1 && onPageChange && (
               <nav
                 className="mt-10 flex items-center justify-center gap-2"
                 aria-label="Pagination"
@@ -264,7 +238,8 @@ export default function ActualitePageLayout({
             )}
           </div>
         </div>
-      </div>
+        </div>
+      </section>
 
       <Dialog open={!!modalLinkedInUrl} onOpenChange={(open) => !open && onCloseModal()}>
         <DialogContent className="sm:max-w-[90vw] md:max-w-4xl h-[85vh] flex flex-col p-0 gap-0">

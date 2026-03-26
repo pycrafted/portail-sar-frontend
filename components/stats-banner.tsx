@@ -3,21 +3,20 @@
 import { motion, useMotionValue, animate } from "framer-motion"
 import { useLayoutEffect, useRef, useState, useEffect } from "react"
 import { ChevronRight } from "lucide-react"
-
-interface NewsItem {
-  title: string
-}
+import type { ReactNode } from "react"
 
 interface StatsBannerProps {
-  news: NewsItem[]
+  items: ReactNode[]
   speed?: number
   direction?: "left" | "right"
+  label?: string
 }
 
 export default function StatsBanner({
-  news,
+  items,
   speed = 30,
   direction = "right",
+  label,
 }: StatsBannerProps) {
   const firstSeriesRef = useRef<HTMLDivElement>(null)
   const [contentWidth, setContentWidth] = useState(0)
@@ -53,7 +52,7 @@ export default function StatsBanner({
       resizeObserver.disconnect()
       window.removeEventListener("resize", measureWidth)
     }
-  }, [news])
+  }, [items])
 
   // Animer le défilement avec la largeur mesurée
   // Pour direction "right", on commence hors écran à gauche (-contentWidth) et on va vers 0
@@ -91,15 +90,15 @@ export default function StatsBanner({
     }
   }, [contentWidth, speed, direction, x])
 
-  // Fonction pour rendre une série d'actualités avec séparateurs
-  const renderNewsSeries = (prefix: string, ref?: React.RefObject<HTMLDivElement>) => {
+  // Fonction pour rendre une série d'items avec séparateurs
+  const renderItemsSeries = (prefix: string, ref?: React.RefObject<HTMLDivElement | null>) => {
     return (
       <div ref={ref} className="inline-flex items-center">
-        {news.map((item, index) => {
+        {items.map((item, index) => {
           return (
             <div key={`${prefix}-${index}`} className="flex items-center">
-              <div className="px-6 sm:px-8">
-                <span className="text-base sm:text-lg md:text-xl font-semibold">{item.title}</span>
+              <div className="px-6 sm:px-8 flex items-center gap-2 text-base sm:text-lg md:text-xl font-semibold text-white">
+                {item}
               </div>
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white/80 mx-2" />
             </div>
@@ -111,12 +110,14 @@ export default function StatsBanner({
 
   return (
     <div className="overflow-hidden whitespace-nowrap flex items-center">
-      {/* Texte fixe "Actus SAR" */}
-      <div className="flex items-center shrink-0 px-4 sm:px-6">
-        <span className="text-base sm:text-lg md:text-xl font-bold">Actus SAR</span>
-        {/* Trait vertical séparateur */}
-        <div className="h-6 sm:h-8 w-px bg-white/60 mx-4 sm:mx-6"></div>
-      </div>
+      {/* Texte fixe label */}
+      {label && (
+        <div className="flex items-center shrink-0 px-4 sm:px-6">
+          <span className="text-base sm:text-lg md:text-xl font-bold">{label}</span>
+          {/* Trait vertical séparateur */}
+          <div className="h-6 sm:h-8 w-px bg-white/60 mx-4 sm:mx-6"></div>
+        </div>
+      )}
       
       {/* Contenu défilant */}
       <div className="overflow-hidden whitespace-nowrap flex-1">
@@ -125,9 +126,9 @@ export default function StatsBanner({
           style={{ x }}
         >
           {/* Première série pour continuité - avec ref pour mesurer */}
-          {renderNewsSeries("first", firstSeriesRef)}
+          {renderItemsSeries("first", firstSeriesRef)}
           {/* Deuxième série (dupliquée pour effet infini) */}
-          {renderNewsSeries("second")}
+          {renderItemsSeries("second")}
         </motion.div>
       </div>
     </div>

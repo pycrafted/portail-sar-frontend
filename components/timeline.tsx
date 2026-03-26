@@ -1,6 +1,6 @@
 "use client"
 
-import { Calendar, ChevronLeft, ChevronRight, Flame } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import { useState, useEffect } from "react"
@@ -118,7 +118,7 @@ export default function Timeline() {
 
       <div className="px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="max-w-[98%] mx-auto">
-          <SectionLabel title={t('title')} size="small" />
+          <SectionLabel title={t('title')} size="small" variant="overline" />
         </div>
       </div>
 
@@ -156,7 +156,6 @@ export default function Timeline() {
                   className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6 xl:gap-8"
                 >
                   {visibleEvents.slice(0, 3).map((event, index) => {
-                    const globalIndex = currentIndex * itemsPerView + index
                     const isEven = index % 2 === 0
 
                     return (
@@ -210,56 +209,23 @@ export default function Timeline() {
 
                         {/* Event Card */}
                         <motion.div
-                          className={`bg-white border border-gray-200 rounded-xl sm:rounded-2xl p-3 sm:p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-500 group relative overflow-hidden ${
-                            isEven 
-                              ? "mt-10 mb-4 sm:mt-20 md:mt-24 sm:mb-0" 
+                          className={`bg-white border border-neutral-200 border-l-4 border-l-primary p-3 sm:p-6 md:p-8 transition-shadow duration-300 hover:shadow-md ${
+                            isEven
+                              ? "mt-10 mb-4 sm:mt-20 md:mt-24 sm:mb-0"
                               : "mt-4 mb-10 sm:mt-0 md:mt-0 sm:mb-20 md:mb-24"
                           }`}
-                          whileHover={{ y: -8, scale: 1.02 }}
                         >
-                          {/* Accent Top Border */}
-                          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent via-accent/80 to-accent" />
-
-                          {/* Decorative Corner */}
-                          <div className="absolute top-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                            <Flame className="w-8 h-8 text-accent" />
+                          <div className="mb-3">
+                            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">{event.year}</p>
+                            <div className="h-0.5 w-10 bg-primary/70 rounded-full mt-1 mb-3" aria-hidden />
+                            <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                              {t(`events.${event.eventKey}.title`)}
+                            </h3>
                           </div>
 
-                          {/* Content */}
-                          <div className="relative z-10">
-                            <div className="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
-                              <motion.div
-                                className="p-2 sm:p-3 bg-gradient-to-br from-accent/10 to-accent/5 rounded-lg sm:rounded-xl border border-accent/20 flex-shrink-0"
-                                whileHover={{ rotate: 360, scale: 1.1 }}
-                                transition={{ duration: 0.5 }}
-                              >
-                                <Calendar className="text-accent" size={20} />
-                              </motion.div>
-                              <div className="flex-1">
-                                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-2 group-hover:text-accent transition-colors duration-300">
-                                  {t(`events.${event.eventKey}.title`)}
-                                </h3>
-                              </div>
-                            </div>
-
-                            <p className="text-gray-600 leading-relaxed text-xs sm:text-sm">
-                              {t(`events.${event.eventKey}.description`)}
-                            </p>
-
-                            {/* Bottom Accent Line */}
-                            <motion.div
-                              className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent/50 to-transparent"
-                              initial={{ scaleX: 0 }}
-                              whileInView={{ scaleX: 1 }}
-                              transition={{ delay: 0.5, duration: 0.6 }}
-                            />
-                          </div>
-
-                          {/* Hover Gradient Overlay */}
-                          <motion.div
-                            className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"
-                            initial={false}
-                          />
+                          <p className="text-gray-600 leading-relaxed text-xs sm:text-sm">
+                            {t(`events.${event.eventKey}.description`)}
+                          </p>
                         </motion.div>
                       </motion.div>
                     )
@@ -273,7 +239,7 @@ export default function Timeline() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="pointer-events-auto absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 md:-translate-x-16 lg:-translate-x-20 xl:-translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
+                className="pointer-events-auto absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 md:-translate-x-16 lg:-translate-x-20 xl:-translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 !rounded-none bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
                 onClick={prevSlide}
                 aria-label="Précédent"
               >
@@ -282,7 +248,7 @@ export default function Timeline() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="pointer-events-auto absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 md:translate-x-16 lg:translate-x-20 xl:translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
+                className="pointer-events-auto absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 md:translate-x-16 lg:translate-x-20 xl:translate-x-24 w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 !rounded-none bg-white shadow-2xl border-2 border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300 z-30 group"
                 onClick={nextSlide}
                 aria-label="Suivant"
               >
@@ -295,7 +261,7 @@ export default function Timeline() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="w-10 h-10 rounded-full bg-white shadow-xl border border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300"
+                className="w-10 h-10 !rounded-none bg-white shadow-xl border border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300"
                 onClick={prevSlide}
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -303,7 +269,7 @@ export default function Timeline() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="w-10 h-10 rounded-full bg-white shadow-xl border border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300"
+                className="w-10 h-10 !rounded-none bg-white shadow-xl border border-gray-200 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300"
                 onClick={nextSlide}
               >
                 <ChevronRight className="h-5 w-5" />

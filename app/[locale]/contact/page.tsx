@@ -1,11 +1,9 @@
 "use client"
 
-import { Phone, Mail, Clock, CheckCircle, AlertCircle, Loader2 } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"
 import SectionLabel from "@/components/section-label"
@@ -64,274 +62,175 @@ export default function ContactPage() {
 
   return (
     <main className="pt-20 min-h-screen bg-white">
-      {/* Contact Info & Form */}
-      <section className="py-10 sm:py-14 md:py-16 lg:py-20 xl:py-24 bg-white relative overflow-hidden" ref={ref2}>
+      <section className="pt-8 pb-10 sm:pb-14 md:pb-16 lg:pb-20 xl:pb-24 bg-white relative overflow-hidden" ref={ref2}>
         <div className="max-w-[98%] mx-auto px-3 sm:px-4 lg:px-6">
           <div className="max-w-[98%] mx-auto">
-            <SectionLabel
-              title={t('title')}
-              size="small"
-            />
+            <SectionLabel title={t('title')} size="small" variant="overline" />
           </div>
         </div>
+
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-8 sm:mt-10 md:mt-12 lg:mt-16">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 items-stretch">
-            {/* Contact Cards */}
-            <div className="flex flex-col h-full gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 sm:gap-8 lg:gap-10 items-stretch">
+
+            {/* ── Colonne info ── */}
+            <div className="flex flex-col gap-4 sm:gap-5">
+
+              {/* Téléphone */}
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={inView2 ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="flex-1 flex flex-col"
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="border border-neutral-200 border-l-4 border-l-primary bg-white transition-shadow duration-300 hover:shadow-md p-4 sm:p-5"
               >
-                <motion.div
-                  animate={inView2 ? {
-                    scale: [1, 1.02, 1],
-                  } : {}}
-                  transition={{
-                    duration: 3,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                  }}
-                  className="flex-1 flex flex-col"
-                >
-                  <Card className="border-2 border-gray-200 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-xl flex-1 flex flex-col">
-                  <CardContent className="p-5 flex-1 flex flex-col">
-                    <div className="flex items-start gap-3 flex-1">
-                      <div className="flex-shrink-0 p-2.5 bg-accent/10 rounded-lg">
-                        <Phone className="text-accent" size={20} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-sm mb-2 text-gray-900">{t('phone')}</h3>
-                        <div className="space-y-1.5">
-                          <div>
-                            <Badge className="mb-1 text-xs bg-accent/10 text-accent border-accent/30">{t('standard')}</Badge>
-                            <p className="font-semibold text-sm text-gray-900">+221 33 839 84 39</p>
-                          </div>
-                          <div>
-                            <Badge className="mb-1 text-xs bg-accent/10 text-accent border-accent/30">{t('greenNumber')}</Badge>
-                            <p className="font-semibold text-sm text-accent">800 00 34 34</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                </motion.div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">{t('phone')}</p>
+                <div className="h-0.5 w-10 bg-primary/70 mt-1 mb-3" aria-hidden />
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-0.5">{t('standard')}</p>
+                    <p className="text-sm font-semibold text-gray-900">+221 33 839 84 39</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-0.5">{t('greenNumber')}</p>
+                    <p className="text-sm font-semibold text-primary">800 00 34 34</p>
+                  </div>
+                </div>
               </motion.div>
 
+              {/* E-mail */}
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={inView2 ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="flex-1 flex flex-col"
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="border border-neutral-200 border-l-4 border-l-primary bg-white transition-shadow duration-300 hover:shadow-md p-4 sm:p-5"
               >
-                <motion.div
-                  animate={inView2 ? {
-                    scale: [1, 1.02, 1],
-                  } : {}}
-                  transition={{
-                    duration: 3,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                  }}
-                  className="flex-1 flex flex-col"
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">{t('email')}</p>
+                <div className="h-0.5 w-10 bg-primary/70 mt-1 mb-3" aria-hidden />
+                <a
+                  href="mailto:sar@sar.sn"
+                  className="text-sm font-semibold text-gray-900 hover:text-primary transition-colors"
                 >
-                  <Card className="border-2 border-gray-200 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-xl flex-1 flex flex-col">
-                  <CardContent className="p-5 flex-1 flex flex-col">
-                    <div className="flex items-start gap-3 flex-1">
-                      <div className="flex-shrink-0 p-2.5 bg-accent/10 rounded-lg">
-                        <Mail className="text-accent" size={20} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-sm mb-2 text-gray-900">{t('email')}</h3>
-                        <Badge className="mb-1 text-xs bg-accent/10 text-accent border-accent/30">{t('generalContact')}</Badge>
-                        <a href="mailto:sar@sar.sn" className="font-semibold text-sm text-gray-900 hover:text-accent hover:underline block mt-1.5">
-                          sar@sar.sn
-                        </a>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                </motion.div>
+                  sar@sar.sn
+                </a>
               </motion.div>
 
+              {/* Horaires */}
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={inView2 ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex-1 flex flex-col"
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="border border-neutral-200 border-l-4 border-l-primary bg-white transition-shadow duration-300 hover:shadow-md p-4 sm:p-5"
               >
-              <motion.div
-                  animate={inView2 ? {
-                    scale: [1, 1.02, 1],
-                  } : {}}
-                  transition={{
-                    duration: 3,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                  }}
-                  className="flex-1 flex flex-col"
-              >
-                  <Card className="border-2 border-gray-200 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-xl flex-1 flex flex-col">
-                  <CardContent className="p-5 flex-1 flex flex-col">
-                    <div className="flex items-start gap-3 flex-1">
-                      <div className="flex-shrink-0 p-2.5 bg-accent/10 rounded-lg">
-                        <Clock className="text-accent" size={20} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-sm mb-2 text-gray-900">{t('officeHours')}</h3>
-                        <div className="space-y-1.5">
-                          <div>
-                            <Badge className="mb-1 text-xs bg-accent/10 text-accent border-accent/30">{t('mondayThursday')}</Badge>
-                            <p className="font-semibold text-sm text-gray-900">{t('hoursText')}</p>
-                          </div>
-                          <div>
-                            <Badge className="mb-1 text-xs bg-accent/10 text-accent border-accent/30">{t('friday')}</Badge>
-                            <p className="font-semibold text-sm text-gray-900">{t('fridayHours')}</p>
-                          </div>
-                          <p className="text-xs font-semibold text-gray-700 mt-2 pt-2 border-t border-gray-200">{t('plantHours')}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                </motion.div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">{t('officeHours')}</p>
+                <div className="h-0.5 w-10 bg-primary/70 mt-1 mb-3" aria-hidden />
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-0.5">{t('mondayThursday')}</p>
+                    <p className="text-sm font-semibold text-gray-900">{t('hoursText')}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-0.5">{t('friday')}</p>
+                    <p className="text-sm font-semibold text-gray-900">{t('fridayHours')}</p>
+                  </div>
+                  <div className="pt-2 border-t border-gray-100">
+                    <p className="text-xs text-gray-600 leading-relaxed">{t('plantHours')}</p>
+                  </div>
+                </div>
               </motion.div>
             </div>
 
-            {/* Contact Form */}
-            <div className="lg:col-span-2 flex flex-col h-full mt-8 lg:mt-0">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView2 ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="flex-1 flex flex-col"
-              >
-                <Card className="border-2 border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 flex-1 flex flex-col">
-                  <CardContent className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-                      {t('sendMessage')}
-                    </h2>
+            {/* ── Formulaire ── */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={inView2 ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="border border-neutral-200 border-l-4 border-l-primary bg-white transition-shadow duration-300 hover:shadow-md p-5 sm:p-6 md:p-8 flex flex-col"
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">{t('sendMessage')}</p>
+              <div className="h-0.5 w-10 bg-primary/70 mt-1 mb-3" aria-hidden />
 
-                    {submitSuccess ? (
-                      <div className="flex flex-col items-center justify-center flex-1 gap-4 py-12 text-center">
-                        <CheckCircle className="text-green-500" size={56} />
-                        <p className="text-lg font-semibold text-gray-800">
-                          {tForm('successMessage')}
-                        </p>
-                        <Button
-                          variant="outline"
-                          onClick={() => setSubmitSuccess(false)}
-                          className="mt-2"
-                        >
-                          {tForm('sendAnother')}
-                        </Button>
-                      </div>
-                    ) : (
-                      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5 md:space-y-6 flex-1 flex flex-col">
-                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                          <div>
-                            <label className="block text-sm font-medium mb-2">{tForm('firstName')} *</label>
-                            <Input
-                              name="first_name"
-                              value={form.first_name}
-                              onChange={handleChange}
-                              placeholder={tForm('firstNamePlaceholder')}
-                              required
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-sm font-medium mb-2">{tForm('lastName')} *</label>
-                            <Input
-                              name="last_name"
-                              value={form.last_name}
-                              onChange={handleChange}
-                              placeholder={tForm('lastNamePlaceholder')}
-                              required
-                            />
-                          </div>
-                        </div>
+              {submitSuccess ? (
+                <div className="flex-1 flex flex-col items-center justify-center py-12 text-center border border-emerald-200 border-l-4 border-l-emerald-500 bg-emerald-50 space-y-3">
+                  <div className="flex h-12 w-12 items-center justify-center bg-emerald-600 text-white text-xl font-bold">✓</div>
+                  <p className="text-base font-semibold text-emerald-900">{tForm('successMessage')}</p>
+                  <Button
+                    variant="outline"
+                    onClick={() => setSubmitSuccess(false)}
+                    className="mt-2 !rounded-none"
+                  >
+                    {tForm('sendAnother')}
+                  </Button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-4 sm:space-y-5 flex-1 flex flex-col [&_input]:!rounded-none [&_textarea]:!rounded-none [&_input]:placeholder:text-gray-300 [&_textarea]:placeholder:text-gray-300"
+                >
+                  <div className="grid md:grid-cols-2 gap-4 sm:gap-5">
+                    <div>
+                      <label className="block text-sm font-medium mb-1.5">{tForm('firstName')} <span className="text-red-500">*</span></label>
+                      <Input name="first_name" value={form.first_name} onChange={handleChange} placeholder={tForm('firstNamePlaceholder')} required />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1.5">{tForm('lastName')} <span className="text-red-500">*</span></label>
+                      <Input name="last_name" value={form.last_name} onChange={handleChange} placeholder={tForm('lastNamePlaceholder')} required />
+                    </div>
+                  </div>
 
-                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                          <div>
-                            <label className="block text-sm font-medium mb-2">{tForm('email')} *</label>
-                            <Input
-                              type="email"
-                              name="email"
-                              value={form.email}
-                              onChange={handleChange}
-                              placeholder={tForm('emailPlaceholder')}
-                              required
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-sm font-medium mb-2">{tForm('phone')}</label>
-                            <Input
-                              type="tel"
-                              name="phone"
-                              value={form.phone}
-                              onChange={handleChange}
-                              placeholder={tForm('phonePlaceholder')}
-                            />
-                          </div>
-                        </div>
+                  <div className="grid md:grid-cols-2 gap-4 sm:gap-5">
+                    <div>
+                      <label className="block text-sm font-medium mb-1.5">{tForm('email')} <span className="text-red-500">*</span></label>
+                      <Input type="email" name="email" value={form.email} onChange={handleChange} placeholder={tForm('emailPlaceholder')} required />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1.5">{tForm('phone')}</label>
+                      <Input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder={tForm('phonePlaceholder')} />
+                    </div>
+                  </div>
 
-                        <div>
-                          <label className="block text-sm font-medium mb-2">{tForm('subject')} *</label>
-                          <Input
-                            name="subject"
-                            value={form.subject}
-                            onChange={handleChange}
-                            placeholder={tForm('subjectPlaceholder')}
-                            required
-                          />
-                        </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1.5">{tForm('subject')} <span className="text-red-500">*</span></label>
+                    <Input name="subject" value={form.subject} onChange={handleChange} placeholder={tForm('subjectPlaceholder')} required />
+                  </div>
 
-                        <div className="flex-1 flex flex-col">
-                          <label className="block text-sm font-medium mb-2">{tForm('message')} *</label>
-                          <Textarea
-                            name="message"
-                            value={form.message}
-                            onChange={handleChange}
-                            placeholder={tForm('messagePlaceholder')}
-                            rows={8}
-                            required
-                            className="flex-1"
-                          />
-                        </div>
+                  <div className="flex-1 flex flex-col">
+                    <label className="block text-sm font-medium mb-1.5">{tForm('message')} <span className="text-red-500">*</span></label>
+                    <Textarea
+                      name="message"
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder={tForm('messagePlaceholder')}
+                      rows={8}
+                      required
+                      className="flex-1 !rounded-none"
+                    />
+                  </div>
 
-                        {submitError && (
-                          <div className="flex items-center gap-2 text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-sm">
-                            <AlertCircle size={16} className="flex-shrink-0" />
-                            <span>{submitError}</span>
-                          </div>
-                        )}
+                  {submitError && (
+                    <div className="border-l-4 border-l-red-500 bg-red-50 px-4 py-3 text-sm text-red-700">
+                      {submitError}
+                    </div>
+                  )}
 
-                        <Button
-                          type="submit"
-                          disabled={submitting}
-                          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-base sm:text-lg py-4 sm:py-5"
-                        >
-                          {submitting ? (
-                            <span className="flex items-center gap-2 justify-center">
-                              <Loader2 size={18} className="animate-spin" />
-                              {tForm('sending')}
-                            </span>
-                          ) : tForm('send')}
-                        </Button>
-                      </form>
-                    )}
+                  <Button
+                    type="submit"
+                    disabled={submitting}
+                    className="!rounded-none w-full bg-accent hover:bg-accent/90 text-accent-foreground py-5 text-sm font-semibold disabled:opacity-60"
+                  >
+                    {submitting ? (
+                      <span className="flex items-center gap-2 justify-center">
+                        <Loader2 size={16} className="animate-spin" />
+                        {tForm('sending')}
+                      </span>
+                    ) : tForm('send')}
+                  </Button>
 
-                    {!submitSuccess && (
-                      <p className="text-sm text-muted-foreground mt-4 sm:mt-6 text-center">
-                        * {tForm('requiredFields')}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </div>
+                  <p className="text-xs text-gray-400 text-center">
+                    * {tForm('requiredFields')}
+                  </p>
+                </form>
+              )}
+            </motion.div>
+
           </div>
         </div>
       </section>

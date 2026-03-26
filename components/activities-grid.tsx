@@ -48,7 +48,7 @@ function CircularActivityCard({ activity, index, t, locale, daysWithoutAccident 
       >
         <div className="absolute inset-0 rounded-full bg-white border-2 sm:border-3 md:border-4 border-primary shadow-xl group-hover:border-accent transition-all duration-300" />
 
-        <div className={`absolute inset-4 rounded-full ${activity.bgColor} overflow-hidden shadow-2xl group-hover:shadow-[0_0_30px_rgba(229,38,33,0.5)] transition-all duration-500`}>
+        <div className={`absolute inset-4 rounded-full ${activity.bgColor} overflow-hidden shadow-2xl transition-all duration-500`}>
           {activity.image ? (
             <>
               <div className="absolute inset-0 opacity-20 z-0"
@@ -110,14 +110,6 @@ function CircularActivityCard({ activity, index, t, locale, daysWithoutAccident 
           whileHover={{ scale: 1.05 }}
         >
           {t(activity.titleKey)}
-          <motion.div
-            className={`absolute -bottom-1 left-0 right-0 h-0.5 sm:h-1 bg-gradient-to-r ${activity.color} rounded-full`}
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.15 + 0.4, duration: 0.6 }}
-            whileHover={{ scaleX: 1.2, height: "4px" }}
-          />
         </motion.h3>
       </motion.div>
 
@@ -204,19 +196,7 @@ export default function ActivitiesGrid() {
   ]
 
   return (
-    <section className="pt-12 pb-12 bg-white overflow-hidden relative">
-      <motion.div
-        className="absolute top-0 left-0 w-72 h-72 bg-accent/5 rounded-full blur-3xl"
-        animate={{
-          x: [0, 100, 0],
-          y: [0, 50, 0],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "linear",
-        }}
-      />
+    <section className="pt-12 pb-12 bg-slate-100 overflow-hidden relative">
       <motion.div
         className="absolute bottom-0 right-0 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-primary/5 rounded-full blur-3xl"
         animate={{
@@ -232,7 +212,7 @@ export default function ActivitiesGrid() {
 
       <div className="px-2 sm:px-4 lg:px-6">
         <div className="max-w-[98%] mx-auto relative z-10">
-          <SectionLabel title={t('title')} size="small" />
+          <SectionLabel title={t('title')} size="small" variant="overline" />
         </div>
       </div>
       <div className="w-full px-2 sm:px-4 lg:px-6 relative z-10">
